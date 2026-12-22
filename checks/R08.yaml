@@ -1,0 +1,16 @@
+id: R08
+title: "nodes/proxy permission (direct kubelet API access)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.namespace == '' && item.apiGroups.exists(g, g in ['', '*']) && item.verbs.exists(v, v in ['get', 'create', '*']) && item.resources.exists(r, r in ['nodes/proxy', 'nodes/*', '*'])
+mitre: ["execution", "lateral-movement"]
+owasp: ["K02"]
+remediation: "Remove nodes/proxy. nodes/metrics and nodes/stats are enough for metrics collection."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["nodes/proxy"], "verbs": ["get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["nodes"], "verbs": ["get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

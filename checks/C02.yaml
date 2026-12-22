@@ -1,0 +1,16 @@
+id: C02
+title: "API server authorization-mode includes AlwaysAllow"
+severity: critical
+input: apiserver
+match: >
+  'AlwaysAllow' in item.authorizationModes
+mitre: ["privilege-escalation"]
+owasp: ["K07"]
+remediation: "Set --authorization-mode=Node,RBAC."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+tests:
+  match:
+    - {"name": "kube-apiserver", "authorizationModes": ["AlwaysAllow"]}
+  nomatch:
+    - {"name": "kube-apiserver", "authorizationModes": ["Node", "RBAC"]}

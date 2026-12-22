@@ -1,0 +1,473 @@
+// kubepicket finds what is open in a Kubernetes cluster and shows how it leads to cluster-admin.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"slices"
+	"strings"
+	"time"
+
+	"sigs.k8s.io/yaml"
+
+	"github.com/spro1/kubepicket/check"
+	"github.com/spro1/kubepicket/checks"
+	"github.com/spro1/kubepicket/collect"
+	"github.com/spro1/kubepicket/cve"
+	"github.com/spro1/kubepicket/graph"
+	"github.com/spro1/kubepicket/report"
+	"github.com/spro1/kubepicket/snapshot"
+)
+
+// version is set by the release build (-ldflags "-X main.version=...").
+var version = "dev"
+
+const usage = `kubepicket - find what is open in a Kubernetes cluster and how it leads to cluster-admin (read-only)
+
+  kubepicket scan                        collect from the current kubeconfig context, check, report
+  kubepicket scan --pod                  from inside a pod: where can an attacker go from here
+  kubepicket scan --remote <host|CIDR>   from outside, without credentials (--active to confirm)
+  kubepicket collect -o snap.json        save a snapshot only
+  kubepicket analyze a.json [b.json]     analyze saved snapshots offline; several viewpoints merge into one graph
+  kubepicket diff old.json new.json      what changed between two snapshots
+  kubepicket paths --from <subject> [--to <target>] [snap.json]
+  kubepicket checks                      list checks
+  kubepicket explain <check-id>          what a check looks for, why it matters and how to fix it
+  kubepicket version
+
+Flags: kubepicket <command> -h
+Use only on clusters you own or are authorized to test.
+`
+
+func main() {
+	code, err := run(os.Args[1:], os.Stdout)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "kubepicket:", err)
+	}
+	os.Exit(code)
+}
+
+type options struct {
+	kubeconfig, kctx, remote, namespaces, baseline, cveFeed, from, to string
+	only                                                              []string        // --namespace
+	ignore                                                            map[string]bool // fingerprints accepted in the config file
+	secrets, pod, active, yes, all, nodeConfigz, ignorePolicies       bool
+	checks                                                            []*check.Check
+}
+
+// run returns the exit code: 0 ok, 1 --fail-on matched, 2 error.
+func run(args []string, out io.Writer) (int, error) {
+	if len(args) == 0 {
+		fmt.Fprint(out, usage)
+		return 2, nil
+	}
+	cmd := args[0]
+	var o options
+	fs := flag.NewFlagSet("kubepicket "+cmd, flag.ContinueOnError)
+	fs.StringVar(&o.kubeconfig, "kubeconfig", "", "path to kubeconfig (default: KUBECONFIG or ~/.kube/config)")
+	fs.StringVar(&o.kctx, "context", "", "kubeconfig context (default: current context)")
+	fs.BoolVar(&o.secrets, "include-secrets", false, "collect metadata of service account token Secrets (needs list secrets; values are never requested)")
+	fs.BoolVar(&o.nodeConfigz, "node-configz", false, "read each kubelet's live configuration (needs get on nodes/proxy, which the minimal ClusterRole does not grant)")
+	fs.BoolVar(&o.pod, "pod", false, "pod mode: assume this pod is compromised")
+	fs.StringVar(&o.namespaces, "namespaces", "", "--pod: extra namespaces to review permissions in (comma separated); a pod usually cannot list namespaces")
+	fs.StringVar(&o.remote, "remote", "", "remote mode: hosts or CIDRs to look at without credentials (comma separated)")
+	fs.BoolVar(&o.active, "active", false, "active validation: send one unauthenticated read to each endpoint found (experimental)")
+	fs.BoolVar(&o.yes, "yes", false, "skip the --remote authorization question")
+	fs.StringVar(&o.baseline, "baseline", "", "earlier JSON report; findings in it are reported as SUPPRESSED")
+	fs.StringVar(&o.cveFeed, "cve-feed", "", "CVE data file to use instead of the embedded one (see hack/cvegen)")
+	fs.BoolVar(&o.ignorePolicies, "ignore-policies", false, "judge namespaces by Pod Security Admission only, as if Kyverno and Gatekeeper policies were absent")
+	fs.BoolVar(&o.all, "all", false, "also show paths that start from system components")
+	fs.StringVar(&o.from, "from", "", "paths: start subject (e.g. ServiceAccount/ci/ci-bot)")
+	fs.StringVar(&o.to, "to", "", "paths: target cluster-admin|node-root|all-secrets")
+	nsFilter := fs.String("namespace", "", "report only findings and paths of these namespaces (comma separated); cluster-scoped findings are left out")
+	format := fs.String("format", "table", "output format: table|json|markdown|sarif|junit|html|mermaid|dot")
+	output := fs.String("o", "", "output file (default: stdout)")
+	severity := fs.String("severity", "low", "show findings at or above: low|medium|high|critical")
+	failOn := fs.String("fail-on", "", "exit 1 if an OPEN finding at or above this severity exists")
+	only := fs.String("checks", "", "check IDs to run (comma separated)")
+	skip := fs.String("skip", "", "check IDs to skip (comma separated)")
+	checksDir := fs.String("checks-dir", "", "directory with additional check YAML files")
+
+	config := fs.String("config", "", "settings file (default: .kubepicket.yaml in the current directory, if present)")
+	if err := o.config(fs, args[1:]); err != nil {
+		return 2, err
+	}
+
+	// flag stops at the first positional argument; keep parsing so flags may follow it.
+	var pos []string
+	for rest := args[1:]; ; {
+		if err := fs.Parse(rest); err != nil {
+			return 2, nil
+		}
+		if fs.NArg() == 0 {
+			break
+		}
+		pos, rest = append(pos, fs.Arg(0)), fs.Args()[1:]
+	}
+	_ = config // read by o.config before parsing, so the command line overrides the file
+	for _, n := range strings.Split(*nsFilter, ",") {
+		if n = strings.TrimSpace(n); n != "" {
+			o.only = append(o.only, n)
+		}
+	}
+	if !slices.Contains([]string{"table", "json", "sarif", "junit", "html", "mermaid", "dot", "markdown"}, *format) { // before anything is collected
+		return 2, fmt.Errorf("unknown format %q (table|json|markdown|sarif|junit|html|mermaid|dot)", *format)
+	}
+	for _, lvl := range []string{*severity, *failOn} {
+		if lvl != "" && check.Rank(lvl) < 0 {
+			return 2, fmt.Errorf("unknown severity %q", lvl)
+		}
+	}
+
+	all, err := check.Load(checks.FS)
+	if err != nil {
+		return 2, err
+	}
+	if *checksDir != "" {
+		extra, err := check.Load(os.DirFS(*checksDir))
+		if err != nil {
+			return 2, err
+		}
+		have := map[string]bool{}
+		for _, c := range all {
+			have[c.ID] = true
+		}
+		for _, c := range extra {
+			if have[c.ID] {
+				return 2, fmt.Errorf("%s: check ID %s is already taken by a built-in check", *checksDir, c.ID)
+			}
+			all = append(all, c)
+		}
+	}
+	for _, c := range all {
+		if (*only == "" || listed(*only, c.ID)) && !listed(*skip, c.ID) {
+			o.checks = append(o.checks, c)
+		}
+	}
+
+	w := out
+	if *output != "" && cmd != "collect" {
+		f, err := os.OpenFile(*output, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+		if err != nil {
+			return 2, err
+		}
+		defer f.Close()
+		w = f
+	}
+
+	switch cmd {
+	case "version":
+		fmt.Fprintln(out, version)
+		return 0, nil
+	case "checks":
+		if *format == "markdown" { // the check reference in docs/ is generated from this
+			fmt.Fprintln(w, "| ID | Severity | Input | Check | Remediation | OWASP |\n| --- | --- | --- | --- | --- | --- |")
+		}
+		for _, c := range o.checks {
+			title, fix := c.Title, c.Remediation
+			if *format == "markdown" {
+				fmt.Fprintf(w, "| %s | %s | `%s` | %s | %s | %s |\n", c.ID, c.Severity, c.Input, title, fix, strings.Join(c.Owasp, " "))
+			} else {
+				fmt.Fprintf(w, "%-5s %-9s %-11s %s\n", c.ID, c.Severity, c.Input, title)
+			}
+		}
+		return 0, nil
+	case "explain":
+		for _, c := range all {
+			if len(pos) == 1 && strings.EqualFold(c.ID, pos[0]) {
+				title, fix := c.Title, c.Remediation
+				fmt.Fprintf(w, "%s  %s  [%s]\n\n", c.ID, title, c.Severity)
+				fmt.Fprintf(w, "%-12s %s\n%-12s %s\n%-12s %s\n", "Fix", fix,
+					"Looks at", c.Input, "Rule (CEL)", strings.TrimSpace(c.Match))
+				fmt.Fprintf(w, "%-12s OWASP Kubernetes Top 10 %s · %s\n", "Mapping", strings.Join(c.Owasp, " "), strings.Join(c.Mitre, ", "))
+				for _, ref := range c.References {
+					fmt.Fprintf(w, "%-12s %s\n", "Reference", ref)
+				}
+				return 0, nil
+			}
+		}
+		return 2, fmt.Errorf("explain needs a check ID (see: kubepicket checks)")
+	case "collect":
+		if *output == "" {
+			return 2, fmt.Errorf("collect needs -o <file>")
+		}
+		s, err := o.collect()
+		if err != nil {
+			return 2, err
+		}
+		if err := snapshot.Save(*output, s); err != nil {
+			return 2, err
+		}
+		fmt.Fprintln(os.Stderr, fmt.Sprintf("warning: a snapshot describes the cluster's permission structure. Saved with mode 0600: %s", *output))
+		return 0, nil
+	case "diff":
+		if len(pos) != 2 {
+			return 2, fmt.Errorf("diff needs two snapshot files: old new")
+		}
+		var reps [2]*report.Report
+		for i, f := range pos {
+			s, err := snapshot.Load(f)
+			if err != nil {
+				return 2, err
+			}
+			if reps[i], err = o.analyze(s); err != nil {
+				return 2, err
+			}
+		}
+		d := report.Compare(reps[0], reps[1])
+		if *format == "json" {
+			enc := json.NewEncoder(w)
+			enc.SetIndent("", " ")
+			err = enc.Encode(d)
+		} else {
+			reps[1].DiffTable(w, d)
+		}
+		if err == nil && *failOn != "" && d.Fails(*failOn) {
+			return 1, nil
+		}
+		return code(err), err
+	case "analyze":
+		if len(pos) == 0 {
+			return 2, fmt.Errorf("analyze needs a snapshot file")
+		}
+	case "paths":
+		if o.from == "" && o.to == "" {
+			return 2, fmt.Errorf("paths needs --from <subject> or --to <target>")
+		}
+	case "scan":
+		pos = nil
+	default:
+		fmt.Fprint(out, usage)
+		return 2, fmt.Errorf("unknown command %q", cmd)
+	}
+
+	s, err := o.load(pos)
+	if err != nil {
+		return 2, err
+	}
+	r, err := o.analyze(s)
+	if err != nil {
+		return 2, err
+	}
+	if cmd == "paths" {
+		r.Findings = nil
+	}
+	if err := render(r, *format, w, *severity); err != nil {
+		return 2, err
+	}
+	if *failOn != "" && r.Fails(*failOn) {
+		return 1, nil
+	}
+	return 0, nil
+}
+
+// load reads the given snapshot files, or the cluster when there are none.
+// Several snapshots of one cluster (kubeconfig, pod, remote) become one graph.
+func (o *options) load(files []string) (*snapshot.Snapshot, error) {
+	if len(files) == 0 {
+		return o.collect()
+	}
+	var snaps []*snapshot.Snapshot
+	for _, f := range files {
+		one, err := snapshot.Load(f)
+		if err != nil {
+			return nil, err
+		}
+		snaps = append(snaps, one)
+	}
+	if len(snaps) == 1 {
+		return snaps[0], nil
+	}
+	return snapshot.Merge(snaps...)
+}
+
+func render(r *report.Report, format string, w io.Writer, severity string) error {
+	switch format {
+	case "json":
+		return r.JSON(w)
+	case "table":
+		r.Table(w, severity, 10)
+	case "markdown":
+		r.Markdown(w, severity)
+	case "sarif":
+		return r.SARIF(w, version)
+	case "junit":
+		return r.JUnit(w)
+	case "html":
+		return r.HTML(w)
+	case "mermaid":
+		r.Mermaid(w)
+	case "dot":
+		r.DOT(w)
+	}
+	return nil
+}
+
+// config applies a settings file as flag defaults. Only settings that shape the report are
+// accepted: a file found in the working directory must not be able to choose scan targets.
+func (o *options) config(fs *flag.FlagSet, args []string) error {
+	path, explicit := ".kubepicket.yaml", false
+	for i, a := range args {
+		if v, ok := strings.CutPrefix(strings.TrimLeft(a, "-"), "config="); ok && strings.HasPrefix(a, "-") {
+			path, explicit = v, true
+		} else if (a == "--config" || a == "-config") && i+1 < len(args) {
+			path, explicit = args[i+1], true
+		}
+	}
+	b, err := os.ReadFile(path)
+	if err != nil {
+		if explicit {
+			return err
+		}
+		return nil
+	}
+	var cfg struct {
+		Checks    []string `json:"checks"`
+		Skip      []string `json:"skip"`
+		Namespace []string `json:"namespace"`
+		Severity  string   `json:"severity"`
+		FailOn    string   `json:"failOn"`
+		Ignore    []struct {
+			Fingerprint string `json:"fingerprint"`
+			Reason      string `json:"reason"`
+		} `json:"ignore"`
+	}
+	if err := yaml.UnmarshalStrict(b, &cfg); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	for name, v := range map[string]string{"checks": strings.Join(cfg.Checks, ","), "skip": strings.Join(cfg.Skip, ","),
+		"namespace": strings.Join(cfg.Namespace, ","), "severity": cfg.Severity, "fail-on": cfg.FailOn} {
+		if v != "" {
+			fs.Set(name, v)
+		}
+	}
+	o.ignore = map[string]bool{}
+	for _, ig := range cfg.Ignore {
+		if ig.Fingerprint == "" || ig.Reason == "" { // an exception nobody can explain later is not accepted
+			return fmt.Errorf("%s: every ignore entry needs a fingerprint and a reason", path)
+		}
+		o.ignore[ig.Fingerprint] = true
+	}
+	return nil
+}
+
+func code(err error) int {
+	if err != nil {
+		return 2
+	}
+	return 0
+}
+
+// collect reads the cluster from the viewpoint the flags select.
+func (o *options) collect() (*snapshot.Snapshot, error) {
+	var s *snapshot.Snapshot
+	var err error
+	switch ctx := context.Background(); {
+	case o.remote != "":
+		var hosts []string
+		if hosts, err = collect.Expand(strings.Split(o.remote, ",")); err != nil {
+			return nil, err
+		}
+		if !o.yes && !o.confirm(hosts) {
+			return nil, fmt.Errorf("cancelled")
+		}
+		s = collect.Remote(ctx, hosts, o.active)
+	case o.pod:
+		s, err = collect.Pod(ctx, o.active, strings.Split(o.namespaces, ","))
+	default:
+		s, err = collect.Kubeconfig(ctx, o.kubeconfig, o.kctx, o.secrets, o.nodeConfigz)
+	}
+	if err != nil {
+		return nil, err
+	}
+	s.ToolVersion = version
+	return s, nil
+}
+
+// analyze runs everything that does not touch the cluster: CVE matching, checks, graph.
+func (o *options) analyze(s *snapshot.Snapshot) (*report.Report, error) {
+	if st, tried := s.Collected["grants"]; s.Mode == "kubeconfig" && tried && st != snapshot.OK {
+		return nil, fmt.Errorf("%s", fmt.Sprintf("cannot read RBAC (%s). The permissions in deploy/clusterrole.yaml are required", st))
+	}
+	if s.ClusterVersion != "" { // matched now, not at collection time, so an old snapshot is judged by current CVE data
+		data, err := cve.Load(o.cveFeed)
+		if err != nil {
+			return nil, err
+		}
+		if age := int(time.Since(data.Generated).Hours() / 24); age > 90 {
+			fmt.Fprintln(os.Stderr, fmt.Sprintf("warning: the embedded CVE data is %d days old; pass a newer file with --cve-feed", age))
+		}
+		var kubelets []string
+		for _, n := range s.Nodes {
+			if n.KubeletVersion != "" {
+				kubelets = append(kubelets, n.KubeletVersion)
+			}
+		}
+		s.CVEs, s.Collected["cves"] = data.Match(s.ClusterVersion, kubelets), snapshot.OK
+	}
+	if o.ignorePolicies { // policies are recognised heuristically; this is the view that trusts none of them
+		for i := range s.Namespaces {
+			if n := &s.Namespaces[i]; n.PodPolicy != "" {
+				n.PodPolicy, n.AllowsPrivileged = "", n.PSAEnforce == "" || n.PSAEnforce == "privileged"
+			}
+		}
+	}
+	known := map[string]bool{}
+	if o.baseline != "" {
+		b, err := os.ReadFile(o.baseline)
+		if err != nil {
+			return nil, err
+		}
+		var old report.Report
+		if err := json.Unmarshal(b, &old); err != nil {
+			return nil, fmt.Errorf("%s: %w", o.baseline, err)
+		}
+		for _, f := range old.Findings {
+			known[f.Fingerprint] = true
+		}
+	}
+	for fp := range o.ignore {
+		known[fp] = true
+	}
+	findings, err := check.Run(o.checks, s, known, o.only)
+	if err != nil {
+		return nil, err
+	}
+	g := graph.Build(s)
+	if len(o.only) > 0 { // footholds inside the chosen namespaces; where they lead is not limited
+		g.Entries = slices.DeleteFunc(g.Entries, func(e graph.Entry) bool {
+			p := strings.Split(e.Label, "/")
+			return len(p) != 3 || !slices.Contains(o.only, p[1])
+		})
+	}
+	res, err := g.Analyze(o.from, o.to, o.all)
+	if err != nil {
+		return nil, err
+	}
+	return report.New(s, findings, res), nil
+}
+
+// confirm states the scope and asks before any packet leaves: scanning hosts you do not own may be illegal.
+func (o *options) confirm(hosts []string) bool {
+	fmt.Fprintln(os.Stderr, fmt.Sprintf("Connecting to ports %v on %d targets (%s ...).", collect.Ports, len(hosts), hosts[0]))
+	if o.active {
+		fmt.Fprintln(os.Stderr, "--active: one unauthenticated read (GET) is sent to each open endpoint.")
+	}
+	fmt.Fprint(os.Stderr, "Do you own these targets or have permission to test them? [y/N] ")
+	var answer string
+	fmt.Fscanln(os.Stdin, &answer)
+	return strings.EqualFold(answer, "y") || strings.EqualFold(answer, "yes")
+}
+
+func listed(csv, id string) bool {
+	for _, x := range strings.Split(csv, ",") {
+		if strings.EqualFold(strings.TrimSpace(x), id) {
+			return true
+		}
+	}
+	return false
+}

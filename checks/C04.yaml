@@ -1,0 +1,16 @@
+id: C04
+title: "kubelet read-only port open (10255)"
+severity: high
+input: kubelet
+match: >
+  item.readOnlyPort > 0
+mitre: ["discovery"]
+owasp: ["K06"]
+remediation: "Set readOnlyPort to 0 in KubeletConfiguration."
+references:
+  - https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/
+tests:
+  match:
+    - {"name": "kubelet", "readOnlyPort": 10255}
+  nomatch:
+    - {"name": "kubelet"}

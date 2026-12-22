@@ -1,0 +1,6 @@
+# Control plane and worker are separate nodes so that "escape to a worker, take the tokens of its pods" shows up.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker

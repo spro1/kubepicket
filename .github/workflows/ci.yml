@@ -1,0 +1,30 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version-file: go.mod}
+      - run: test -z "$(gofmt -l .)"
+      - run: make test
+      - run: make vuln
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:   # the Kubernetes minors still receiving patches; add a line when a new minor ships
+        node: ["kindest/node:v1.37.0", "kindest/node:v1.36.4", "kindest/node:v1.35.8", "kindest/node:v1.34.11"]
+    env:
+      KIND_IMAGE: ${{ matrix.node }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version-file: go.mod}
+      # kind and kubectl are preinstalled on GitHub's ubuntu runners.
+      - run: make e2e

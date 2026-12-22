@@ -1,0 +1,175 @@
+# WARNING: deliberately misconfigured. Apply only to a throwaway kind cluster.
+# WARNING: deliberately insecure. Apply to a throwaway kind cluster only, never to a real one.
+apiVersion: v1
+kind: Namespace
+metadata: {name: ci, labels: {pod-security.kubernetes.io/enforce: restricted}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: monitoring}   # no PSA: whoever may create pods here may create privileged ones
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: ops}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: shop, labels: {pod-security.kubernetes.io/enforce: baseline}}
+---
+# Path 1: the CI bot may only create pods in monitoring (R06 + W06)
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ci-bot, namespace: ci}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: deployer, namespace: monitoring}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [create, get, list]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ci-deploy, namespace: monitoring}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: deployer}
+subjects: [{kind: ServiceAccount, name: ci-bot, namespace: ci}]
+---
+# Where paths end: a controller bound to cluster-admin (R01)
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ops-controller, namespace: ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: ops-admin}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin}
+subjects: [{kind: ServiceAccount, name: ops-controller, namespace: ops}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ops-controller, namespace: ops}
+spec:
+  selector: {matchLabels: {app: ops-controller}}
+  template:
+    metadata: {labels: {app: ops-controller}}
+    spec:
+      serviceAccountName: ops-controller
+      containers: [{name: main, image: registry.k8s.io/pause:3.10}]
+---
+# Path 2: privileged DaemonSet (W01). Compromising this pod is node root
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: node-agent, namespace: monitoring}
+spec:
+  selector: {matchLabels: {app: node-agent}}
+  template:
+    metadata: {labels: {app: node-agent}}
+    spec:
+      automountServiceAccountToken: false
+      tolerations: [{operator: Exists}]
+      containers:
+        - name: main
+          image: registry.k8s.io/pause:3.10
+          securityContext: {privileged: true}
+---
+# Path 3: backup pod that mounts the host root (W03)
+apiVersion: v1
+kind: Pod
+metadata: {name: backup-0, namespace: ops}
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: main
+      image: registry.k8s.io/pause:3.10
+      volumeMounts: [{name: host, mountPath: /host}]
+  volumes: [{name: host, hostPath: {path: /}}]
+---
+# Path 4: every Secret readable without authentication (R02 + R04)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: view-all}
+rules:
+  - {apiGroups: [""], resources: [pods, secrets, configmaps], verbs: [get, list]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: legacy-view-all}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view-all}
+subjects: [{apiGroup: rbac.authorization.k8s.io, kind: Group, name: "system:unauthenticated"}]
+---
+# Path 5: the web app's service account may exec in the ops namespace (R05)
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: web, namespace: shop}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: debug, namespace: ops}
+rules:
+  - {apiGroups: [""], resources: [pods/exec], verbs: [create]}
+  - {apiGroups: [""], resources: [pods], verbs: [get, list]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: web-debug, namespace: ops}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: debug}
+subjects: [{kind: ServiceAccount, name: web, namespace: shop}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: shop}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      serviceAccountName: web
+      containers: [{name: main, image: registry.k8s.io/pause:3.10}]
+---
+# Control group: must produce no path
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: idle, namespace: shop}
+---
+# Path 6: another service account can read the CI bot's long-lived token Secret (R12). Visible only with --include-secrets
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ci-bot-token
+  namespace: ci
+  annotations: {kubernetes.io/service-account.name: ci-bot}
+type: kubernetes.io/service-account-token
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: report, namespace: shop}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: secret-reader, namespace: ci}
+rules:
+  - {apiGroups: [""], resources: [secrets], verbs: [get, list]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: report-secrets, namespace: ci}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: secret-reader}
+subjects: [{kind: ServiceAccount, name: report, namespace: shop}]
+---
+# N03: management UI published outside the cluster
+apiVersion: v1
+kind: Service
+metadata: {name: grafana, namespace: monitoring}
+spec:
+  type: NodePort
+  selector: {app: grafana}
+  ports: [{port: 3000}]
+---
+# The shop front end is published outside the cluster: paths that start there are listed first.
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: shop}
+spec:
+  type: NodePort
+  selector: {app: web}
+  ports: [{port: 80}]

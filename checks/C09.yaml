@@ -1,0 +1,16 @@
+id: C09
+title: "Secret encryption at rest not configured"
+severity: medium
+input: apiserver
+match: >
+  !item.encryptionConfig
+mitre: ["credential-access"]
+owasp: ["K03"]
+remediation: "Use --encryption-provider-config to encrypt Secrets in etcd."
+references:
+  - https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+tests:
+  match:
+    - {"name": "kube-apiserver"}
+  nomatch:
+    - {"name": "kube-apiserver", "encryptionConfig": true}

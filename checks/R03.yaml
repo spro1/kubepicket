@@ -1,0 +1,18 @@
+id: R03
+title: "Role with wildcard verbs and resources"
+severity: high
+input: grants
+match: >
+  item.wildcard && !(item.role == 'ClusterRole/cluster-admin' && item.namespace == '')
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Replace the wildcards with the verbs and resources actually used."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "wildcard": true}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "dev", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/cluster-admin", "binding": "ClusterRoleBinding/x", "wildcard": true}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/cluster-admin", "binding": "ClusterRoleBinding/x", "wildcard": true}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

@@ -1,0 +1,31 @@
+# The least privilege kubepicket scan needs: get/list only, no Secrets.
+# Bind both roles to the identity that runs the scan, for example a service account:
+#   kubectl create clusterrolebinding kubepicket --clusterrole=kubepicket --serviceaccount=<ns>:<sa>
+#   kubectl create rolebinding kubepicket-kubelet-config -n kube-system \
+#     --role=kubepicket-kubelet-config --serviceaccount=<ns>:<sa>
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: kubepicket}
+rules:
+  - {apiGroups: [""], resources: [namespaces, nodes, pods, serviceaccounts], verbs: [get, list]}
+  - {apiGroups: [rbac.authorization.k8s.io], resources: [roles, rolebindings, clusterroles, clusterrolebindings], verbs: [get, list]}
+  - {apiGroups: [""], resources: [services], verbs: [get, list]}
+  # Which workloads are published outside the cluster. Without it only NodePort and LoadBalancer Services count.
+  - {apiGroups: [networking.k8s.io], resources: [ingresses], verbs: [get, list]}
+  # N01: only metadata of network policies is read. The Cilium and Calico lines are unused where those are not installed.
+  - {apiGroups: [networking.k8s.io], resources: [networkpolicies], verbs: [get, list]}
+  - {apiGroups: [cilium.io], resources: [ciliumnetworkpolicies, ciliumclusterwidenetworkpolicies], verbs: [get, list]}
+  - {apiGroups: [crd.projectcalico.org], resources: [networkpolicies, globalnetworkpolicies], verbs: [get, list]}
+  - {apiGroups: [policy.networking.k8s.io], resources: [adminnetworkpolicies], verbs: [get, list]}
+  # Policy engines: whether Kyverno or Gatekeeper denies privileged pods where Pod Security Admission is not set.
+  # Unused where they are not installed. Without these lines such namespaces are reported as unprotected.
+  - {apiGroups: [kyverno.io], resources: [clusterpolicies, policies], verbs: [get, list]}
+  - {apiGroups: [policies.kyverno.io], resources: [validatingpolicies], verbs: [get, list]}
+  - {apiGroups: [constraints.gatekeeper.sh], resources: ["*"], verbs: [get, list]}
+---
+# C03, C04: the one ConfigMap in which kubeadm publishes the kubelet configuration.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: kubepicket-kubelet-config, namespace: kube-system}
+rules:
+  - {apiGroups: [""], resources: [configmaps], resourceNames: [kubelet-config], verbs: [get]}

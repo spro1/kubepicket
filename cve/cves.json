@@ -1,0 +1,1969 @@
+{
+ "generated": "2026-12-22T02:18:55Z",
+ "records": [
+  {
+   "id": "CVE-2026-126533",
+   "summary": "crafted owner references can disclose the garbage collector's service account token",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/144790",
+   "product": "kube-controller-manager",
+   "ranges": [
+    {
+     "from": "1.37.0",
+     "to": "1.37.4"
+    },
+    {
+     "from": "1.36.0",
+     "to": "1.36.8"
+    },
+    {
+     "from": "1.35.0",
+     "to": "1.35.12"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.35.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-124275",
+   "summary": "kube-apiserver remote code execution via data race",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/144789",
+   "product": "kube-apiserver",
+   "ranges": [
+    {
+     "from": "1.37.0",
+     "to": "1.37.4"
+    },
+    {
+     "from": "1.36.0",
+     "to": "1.36.8"
+    },
+    {
+     "from": "1.35.0",
+     "to": "1.35.12"
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.35.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-76654",
+   "summary": "Subpath symlinking on Windows nodes permits NTLM coercion",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/142098",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.34.0",
+     "to": "v1.34.11",
+     "inclusive": true
+    },
+    {
+     "from": "v1.35.0",
+     "to": "v1.35.8",
+     "inclusive": true
+    },
+    {
+     "from": "v1.36.0",
+     "to": "v1.36.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.37.0",
+     "to": "v1.37.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-2270",
+   "summary": "StatefulSet and ControllerRevision write permissions allow cross-namespace pod creation",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/142097",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.34.0",
+     "to": "v1.34.11",
+     "inclusive": true
+    },
+    {
+     "from": "v1.35.0",
+     "to": "v1.35.8",
+     "inclusive": true
+    },
+    {
+     "from": "v1.36.0",
+     "to": "v1.36.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.37.0",
+     "to": "v1.37.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-19444",
+   "summary": "kubectl cp path traversal on Windows allows arbitrary file writes",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/141294",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.36.0",
+     "to": "v1.36.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.35.0",
+     "to": "v1.35.8",
+     "inclusive": true
+    },
+    {
+     "from": "v1.34.0",
+     "to": "v1.34.11",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-13281",
+   "summary": "Portworx Half-Blind SSRF in kube-controller-manager",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/135525",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.30.0",
+     "to": "v1.30.14",
+     "inclusive": true
+    },
+    {
+     "from": "v1.31.0",
+     "to": "v1.31.14",
+     "inclusive": true
+    },
+    {
+     "from": "v1.32.0",
+     "to": "v1.32.9",
+     "inclusive": true
+    },
+    {
+     "from": "v1.33.0",
+     "to": "v1.33.5",
+     "inclusive": true
+    },
+    {
+     "from": "v1.34.0",
+     "to": "v1.34.1",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-5187",
+   "summary": "Nodes can delete themselves by adding an OwnerReference",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/133471",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.31.0",
+     "to": "v1.31.11",
+     "inclusive": true
+    },
+    {
+     "from": "v1.32.0",
+     "to": "v1.32.7",
+     "inclusive": true
+    },
+    {
+     "from": "v1.33.0",
+     "to": "v1.33.3",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-4563",
+   "summary": "Nodes can bypass dynamic resource allocation authorization checks",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/132151",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.32.0 - v1.32.5",
+     "to": ""
+    },
+    {
+     "from": "v1.33.0 - v1.33.1",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-1767",
+   "summary": "GitRepo Volume Inadvertent Local Repository Access",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/130786",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "\u003c=v1.32.2",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-0426",
+   "summary": "Node Denial of Service via kubelet Checkpoint API",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/130016",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "1.32.0",
+     "to": "1.32.1",
+     "inclusive": true
+    },
+    {
+     "from": "1.31.0",
+     "to": "1.31.5",
+     "inclusive": true
+    },
+    {
+     "from": "1.30.0",
+     "to": "1.30.9",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-9042",
+   "summary": "Command Injection affecting Windows nodes via nodes/*/logs/query API",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/129654",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "\u003c=v1.29.12",
+     "to": ""
+    },
+    {
+     "from": "v1.30",
+     "to": "v1.30.8",
+     "inclusive": true
+    },
+    {
+     "from": "v1.31",
+     "to": "v1.31.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.32",
+     "to": "v1.32.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-10220",
+   "summary": "Arbitrary command execution through gitRepo volume",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/128885",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "1.28.11",
+     "inclusive": true
+    },
+    {
+     "from": "1.29.0",
+     "to": "1.29.6",
+     "inclusive": true
+    },
+    {
+     "from": "1.30.0",
+     "to": "1.30.2",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-7598",
+   "summary": "Network restriction bypass via race condition during namespace termination",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/126587",
+   "product": "kube-apiserver",
+   "ranges": [
+    {
+     "from": "1.3.0",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-5321",
+   "summary": "Incorrect permissions on Windows containers logs",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/126161",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "1.27.0",
+     "to": "1.27.15",
+     "inclusive": true
+    },
+    {
+     "from": "1.28.0",
+     "to": "1.28.11",
+     "inclusive": true
+    },
+    {
+     "from": "1.29.0",
+     "to": "1.29.6",
+     "inclusive": true
+    },
+    {
+     "from": "1.30.0",
+     "to": "1.30.2",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-3177",
+   "summary": "Bypassing mountable secrets policy imposed by the ServiceAccount admission plugin",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/124336",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "1.27.12",
+     "inclusive": true
+    },
+    {
+     "from": "v1.28.0 - v1.28.8",
+     "to": ""
+    },
+    {
+     "from": "v1.29.0 - v1.29.3",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-5528",
+   "summary": "Insufficient input sanitization in in-tree storage plugin leads to privilege escalation on Windows nodes",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/121879",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "v1.28.0",
+     "to": "v1.28.3",
+     "inclusive": true
+    },
+    {
+     "from": "v1.27.0",
+     "to": "v1.27.7",
+     "inclusive": true
+    },
+    {
+     "from": "v1.26.0",
+     "to": "v1.26.10",
+     "inclusive": true
+    },
+    {
+     "from": "0",
+     "to": "v1.25.15",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-3955",
+   "summary": "Insufficient input sanitization on Windows nodes leads to privilege escalation",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/119595",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "v1.28.0",
+     "to": ""
+    },
+    {
+     "from": "v1.27.0",
+     "to": "v1.27.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.26.0",
+     "to": "v1.26.7",
+     "inclusive": true
+    },
+    {
+     "from": "v1.25.0",
+     "to": "v1.25.12",
+     "inclusive": true
+    },
+    {
+     "from": "0",
+     "to": "v1.24.16",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-3676",
+   "summary": "Insufficient input sanitization on Windows nodes leads to privilege escalation",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/119339",
+   "product": "kubelet",
+   "ranges": [
+    {
+     "from": "v1.28.0",
+     "to": ""
+    },
+    {
+     "from": "v1.27.0",
+     "to": "v1.27.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.26.0",
+     "to": "v1.26.7",
+     "inclusive": true
+    },
+    {
+     "from": "v1.25.0",
+     "to": "v1.25.12",
+     "inclusive": true
+    },
+    {
+     "from": "0",
+     "to": "v1.24.16",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-2431",
+   "summary": "Bypass of seccomp profile enforcement",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/118690",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "v1.24.14"
+    },
+    {
+     "from": "v1.25.0",
+     "to": "v1.25.9"
+    },
+    {
+     "from": "v1.26.0",
+     "to": "v1.26.4"
+    },
+    {
+     "from": "v1.27.0",
+     "to": "v1.27.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-2728",
+   "summary": "Bypassing policies imposed by the ImagePolicyWebhook and bypassing mountable secrets policy imposed by the ServiceAccount admission plugin",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/118640",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.24.14",
+     "to": "\u003c=",
+     "inclusive": true
+    },
+    {
+     "from": "v1.25.0 - v1.25.10",
+     "to": ""
+    },
+    {
+     "from": "v1.26.0 - v1.26.5",
+     "to": ""
+    },
+    {
+     "from": "v1.27.0 - v1.27.2",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-2727",
+   "summary": "Bypassing policies imposed by the ImagePolicyWebhook and bypassing mountable secrets policy imposed by the ServiceAccount admission plugin",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/118640",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.24.14",
+     "to": "\u003c=",
+     "inclusive": true
+    },
+    {
+     "from": "v1.25.0 - v1.25.10",
+     "to": ""
+    },
+    {
+     "from": "v1.26.0 - v1.26.5",
+     "to": ""
+    },
+    {
+     "from": "v1.27.0 - v1.27.2",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-3294",
+   "summary": "Node address isn't always verified when proxying",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/113757",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "v1.25.3",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.24.7",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.23.13",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.22.15",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-3162",
+   "summary": "Unauthorized read of Custom Resources",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/113756",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "v1.25.3",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.24.7",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.23.13",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.22.15",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-3172",
+   "summary": "Aggregated API server can cause clients to be redirected (SSRF)",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/112513",
+   "product": "kube-apiserver",
+   "ranges": [
+    {
+     "from": "v1.25.0",
+     "to": ""
+    },
+    {
+     "from": "v1.24.0",
+     "to": "v1.24.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.23.0",
+     "to": "v1.23.10",
+     "inclusive": true
+    },
+    {
+     "from": "v1.22.0",
+     "to": "v1.22.13",
+     "inclusive": true
+    },
+    {
+     "from": "0",
+     "to": "v1.21.14",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25749",
+   "summary": "`runAsNonRoot` logic bypass for Windows containers",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/112192",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "kubelet v1.22.0 - v1.22.13",
+     "to": "v1.22.14"
+    },
+    {
+     "from": "kubelet v1.23.0 - v1.23.10",
+     "to": "v1.23.11"
+    },
+    {
+     "from": "kubelet v1.24.0 - v1.24.4",
+     "to": "v1.24.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25741",
+   "summary": "Symlink Exchange Can Allow Host Filesystem Access",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/104980",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "1.19.14",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.20.10",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.21.4",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.22.1",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8561",
+   "summary": "Webhook redirect in kube-apiserver",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/104720",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "*"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25740",
+   "summary": "Endpoint \u0026 EndpointSlice permissions allow cross-Namespace forwarding",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/103675",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "*"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25737",
+   "summary": "Holes in EndpointSlice Validation Enable Host Network Hijack",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/102106",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "1.18.18",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.19.10",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.20.6",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.21.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8562",
+   "summary": "Bypass of Kubernetes API Server proxy TOCTOU",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/101493",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "*"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25735",
+   "summary": "Validating Admission Webhook does not observe some previous fields",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/100096",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "1.18.17",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.19.9",
+     "inclusive": true
+    },
+    {
+     "from": "unspecified",
+     "to": "1.20.5",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8554",
+   "summary": "Man in the middle using LoadBalancer or ExternalIPs",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/97076",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "0",
+     "to": "*"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8566",
+   "summary": "Ceph RBD adminSecrets exposed in logs when loglevel \u003e= 4",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/95624",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "\u003c 1.19.3",
+     "to": ""
+    },
+    {
+     "from": "\u003c 1.18.10",
+     "to": ""
+    },
+    {
+     "from": "\u003c 1.17.13",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8565",
+   "summary": "Incomplete fix for CVE-2019-11250 allows for token leak in logs when logLevel \u003e= 9",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/95623",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "\u003c= 1.19.3",
+     "to": ""
+    },
+    {
+     "from": "\u003c= 1.18.10",
+     "to": ""
+    },
+    {
+     "from": "\u003c= 1.17.13",
+     "to": ""
+    },
+    {
+     "from": "\u003c 1.20.0-alpha2",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8564",
+   "summary": "Docker config secrets leaked when file is malformed and log level \u003e= 4",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/95622",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "\u003c 1.19.3",
+     "to": ""
+    },
+    {
+     "from": "\u003c 1.18.10",
+     "to": ""
+    },
+    {
+     "from": "\u003c 1.17.13",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8563",
+   "summary": "Secret leaks in kube-controller-manager when using vSphere provider",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/95621",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "\u003c 1.19.3",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8557",
+   "summary": "Node disk DOS by writing to container /etc/hosts",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/93032",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "1.15",
+     "to": ""
+    },
+    {
+     "from": "1.14",
+     "to": ""
+    },
+    {
+     "from": "1.13",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.3",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.18",
+     "to": "1.18.6"
+    },
+    {
+     "from": "1.17",
+     "to": "1.17.9"
+    },
+    {
+     "from": "1.16",
+     "to": "1.16.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8559",
+   "summary": "Privilege escalation from compromised node to cluster",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/92914",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    },
+    {
+     "from": "1.13",
+     "to": ""
+    },
+    {
+     "from": "1.14",
+     "to": ""
+    },
+    {
+     "from": "1.15",
+     "to": ""
+    },
+    {
+     "from": "1.16",
+     "to": "1.16.12",
+     "inclusive": true
+    },
+    {
+     "from": "1.17",
+     "to": "1.17.8",
+     "inclusive": true
+    },
+    {
+     "from": "1.18",
+     "to": "1.18.5",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8558",
+   "summary": "Node setting allows for neighboring hosts to bypass localhost boundary",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/92315",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.18.4",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.17.7",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.16.11",
+     "to": ""
+    },
+    {
+     "from": "1.15",
+     "to": ""
+    },
+    {
+     "from": "1.14",
+     "to": ""
+    },
+    {
+     "from": "1.13",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.3",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8555",
+   "summary": "Half-Blind SSRF in kube-controller-manager",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/91542",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "1.18.0",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.3",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    },
+    {
+     "from": "1.13",
+     "to": ""
+    },
+    {
+     "from": "1.14",
+     "to": ""
+    },
+    {
+     "from": "1.15",
+     "to": "1.15.12"
+    },
+    {
+     "from": "1.16",
+     "to": "1.16.9"
+    },
+    {
+     "from": "1.17",
+     "to": "1.17.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11254",
+   "summary": "kube-apiserver Denial of Service vulnerability from malicious YAML payloads",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/89535",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.15.10",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.16.7",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.17.3",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.3",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    },
+    {
+     "from": "1.13",
+     "to": ""
+    },
+    {
+     "from": "1.14",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8552",
+   "summary": "apiserver DoS (oom)",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/89378",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "v1.17.3"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.16.7"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.15.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8551",
+   "summary": "Kubelet DoS via API",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/89377",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "v1.17.3"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.16.7"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.15.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11251",
+   "summary": "kubectl cp symlink vulnerability",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/87773",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.13.11",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.14.7",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.15.4",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.3",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1002102",
+   "summary": "Unvalidated redirect",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/85867",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.14",
+     "to": "v1.14.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11253",
+   "summary": "Kubernetes API Server JSON/YAML parsing vulnerable to resource exhaustion attack",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/83253",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.13.12",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.14.8",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.15.5",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.16.2",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.3",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11250",
+   "summary": "Bearer tokens are revealed in logs (audit finding TOB-K8S-001)",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/81114",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.16",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11248",
+   "summary": "/debug/pprof exposed on kubelet's healthz port",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/81023",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.12.10",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.13.8",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.14.4",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11249",
+   "summary": "Incomplete fixes for CVE-2019-1002101 and CVE-2019-11246, kubectl cp potential directory traversal",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/80984",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.13.9",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.14.5",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.15.2",
+     "to": ""
+    },
+    {
+     "from": "1.1",
+     "to": ""
+    },
+    {
+     "from": "1.2",
+     "to": ""
+    },
+    {
+     "from": "1.4",
+     "to": ""
+    },
+    {
+     "from": "1.5",
+     "to": ""
+    },
+    {
+     "from": "1.6",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11247",
+   "summary": "API server allows access to custom resources via wrong scope",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/80983",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "prior to 1.13.9",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.14.5",
+     "to": ""
+    },
+    {
+     "from": "prior to 1.15.2",
+     "to": ""
+    },
+    {
+     "from": "1.7",
+     "to": ""
+    },
+    {
+     "from": "1.8",
+     "to": ""
+    },
+    {
+     "from": "1.9",
+     "to": ""
+    },
+    {
+     "from": "1.10",
+     "to": ""
+    },
+    {
+     "from": "1.11",
+     "to": ""
+    },
+    {
+     "from": "1.12",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11245",
+   "summary": "container uid changes to root after first restart or if image is already pulled to the node",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/78308",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.13.6",
+     "to": ""
+    },
+    {
+     "from": "v1.14.2",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11243",
+   "summary": "rest.AnonymousClientConfig() does not remove the serviceaccount credentials from config created by rest.InClusterConfig()",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/76797",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.12",
+     "to": "v1.12.4",
+     "inclusive": true
+    },
+    {
+     "from": "v1.13",
+     "to": "v1.13.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-11244",
+   "summary": "`kubectl --http-cache=\u003cworld-accessible dir\u003e` creates world-writeable cached schema files",
+   "severity": "low",
+   "url": "https://github.com/kubernetes/kubernetes/issues/76676",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.8.0",
+     "to": "v1.8*"
+    },
+    {
+     "from": "v1.9.0",
+     "to": "v1.9*"
+    },
+    {
+     "from": "v1.10.0",
+     "to": "v1.10*"
+    },
+    {
+     "from": "v1.11.0",
+     "to": "v1.11*"
+    },
+    {
+     "from": "v1.12.0",
+     "to": "v1.12*"
+    },
+    {
+     "from": "v1.13.0",
+     "to": "v1.13*"
+    },
+    {
+     "from": "v1.14.0",
+     "to": "v1.14*"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-1002100",
+   "summary": "json-patch requests can exhaust apiserver resources",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/74534",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.0.x",
+     "to": ""
+    },
+    {
+     "from": "v1.1.x",
+     "to": ""
+    },
+    {
+     "from": "v1.2.x",
+     "to": ""
+    },
+    {
+     "from": "v1.3.x",
+     "to": ""
+    },
+    {
+     "from": "v1.4.x",
+     "to": ""
+    },
+    {
+     "from": "v1.5.x",
+     "to": ""
+    },
+    {
+     "from": "v1.6.x",
+     "to": ""
+    },
+    {
+     "from": "v1.7.x",
+     "to": ""
+    },
+    {
+     "from": "v1.8.x",
+     "to": ""
+    },
+    {
+     "from": "v1.9.x",
+     "to": ""
+    },
+    {
+     "from": "v1.10.x",
+     "to": ""
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.11.8"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.12.6"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.13.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1002105",
+   "summary": "proxy request handling in kube-apiserver can leave vulnerable TCP connections",
+   "severity": "critical",
+   "url": "https://github.com/kubernetes/kubernetes/issues/71411",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.0.x",
+     "to": ""
+    },
+    {
+     "from": "v1.1.x",
+     "to": ""
+    },
+    {
+     "from": "v1.2.x",
+     "to": ""
+    },
+    {
+     "from": "v1.3.x",
+     "to": ""
+    },
+    {
+     "from": "v1.4.x",
+     "to": ""
+    },
+    {
+     "from": "v1.5.x",
+     "to": ""
+    },
+    {
+     "from": "v1.6.x",
+     "to": ""
+    },
+    {
+     "from": "v1.7.x",
+     "to": ""
+    },
+    {
+     "from": "v1.8.x",
+     "to": ""
+    },
+    {
+     "from": "v1.9.x",
+     "to": ""
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.10.11"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.11.5"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.12.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1002101",
+   "summary": "smb mount security issue",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/65750",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "unspecified",
+     "to": "v1.9.10"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.10.6"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.11.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1002100",
+   "summary": "Kubectl copy doesn't check for paths outside of it's destination directory.",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/61297",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.5.x",
+     "to": ""
+    },
+    {
+     "from": "v1.6.x",
+     "to": ""
+    },
+    {
+     "from": "v1.7.x",
+     "to": ""
+    },
+    {
+     "from": "v1.8.x",
+     "to": ""
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.9.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2017-1002102",
+   "summary": "atomic writer volume handling allows arbitrary file deletion in host filesystem",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/60814",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.3.x",
+     "to": ""
+    },
+    {
+     "from": "v1.4.x",
+     "to": ""
+    },
+    {
+     "from": "v1.5.x",
+     "to": ""
+    },
+    {
+     "from": "v1.6.x",
+     "to": ""
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.7.14"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.8.9"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.9.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2017-1002101",
+   "summary": "subpath volume mount handling allows arbitrary file access in host filesystem",
+   "severity": "high",
+   "url": "https://github.com/kubernetes/kubernetes/issues/60813",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.3.x",
+     "to": ""
+    },
+    {
+     "from": "v1.4.x",
+     "to": ""
+    },
+    {
+     "from": "v1.5.x",
+     "to": ""
+    },
+    {
+     "from": "v1.6.x",
+     "to": ""
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.7.14"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.8.9"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.9.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2017-1002100",
+   "summary": "Azure PV should be Private scope not Container scope",
+   "severity": "medium",
+   "url": "https://github.com/kubernetes/kubernetes/issues/47611",
+   "product": "kubernetes",
+   "ranges": [
+    {
+     "from": "v1.6.0",
+     "to": "unspecified"
+    },
+    {
+     "from": "unspecified",
+     "to": "v1.6.5",
+     "inclusive": true
+    }
+   ]
+  }
+ ]
+}

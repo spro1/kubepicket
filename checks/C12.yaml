@@ -1,0 +1,17 @@
+id: C12
+title: "etcd does not require client certificates"
+severity: critical
+input: etcd
+match: >
+  !item.clientCertAuth
+
+mitre: ["credential-access"]
+owasp: ["K08"]
+remediation: "Set --client-cert-auth=true (and --peer-client-cert-auth=true) on etcd."
+references:
+  - https://etcd.io/docs/latest/op-guide/security/
+tests:
+  match:
+    - {"name": "etcd"}
+  nomatch:
+    - {"name": "etcd", "clientCertAuth": true}

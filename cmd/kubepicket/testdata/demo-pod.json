@@ -1,0 +1,198 @@
+{
+ "schemaVersion": "1",
+ "toolVersion": "dev",
+ "clusterUID": "",
+ "clusterVersion": "v1.37.0",
+ "context": "pod shop/foothold",
+ "mode": "pod",
+ "collectedAt": "2026-12-22T04:37:41.180927793Z",
+ "collected": {
+  "endpoints": "ok",
+  "grants": "ok",
+  "workloads": "ok"
+ },
+ "grants": [
+  {
+   "subject": "ServiceAccount/shop/web",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "selfsubjectaccessreviews",
+    "selfsubjectrulesreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "Binding/unknown",
+   "role": "Role/unknown",
+   "wildcard": false,
+   "system": false
+  },
+  {
+   "subject": "ServiceAccount/shop/web",
+   "namespace": "",
+   "apiGroups": [
+    "authentication.k8s.io"
+   ],
+   "resources": [
+    "selfsubjectreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "Binding/unknown",
+   "role": "Role/unknown",
+   "wildcard": false,
+   "system": false
+  },
+  {
+   "subject": "ServiceAccount/shop/web",
+   "namespace": "",
+   "apiGroups": [
+    "certificates.k8s.io"
+   ],
+   "resources": [
+    "clustertrustbundles"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "Binding/unknown",
+   "role": "Role/unknown",
+   "wildcard": false,
+   "system": false
+  },
+  {
+   "subject": "ServiceAccount/shop/web",
+   "namespace": "ops",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/exec"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "Binding/unknown",
+   "role": "Role/unknown",
+   "wildcard": false,
+   "system": false
+  },
+  {
+   "subject": "ServiceAccount/shop/web",
+   "namespace": "ops",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list"
+   ],
+   "nonResourceURLs": null,
+   "binding": "Binding/unknown",
+   "role": "Role/unknown",
+   "wildcard": false,
+   "system": false
+  }
+ ],
+ "workloads": [
+  {
+   "ref": "Pod/shop/foothold",
+   "kind": "Pod",
+   "namespace": "shop",
+   "name": "foothold",
+   "serviceAccount": "shop/web",
+   "automountToken": true,
+   "serviceAccountGrants": 5,
+   "privileged": false,
+   "hostPID": false,
+   "hostNetwork": false,
+   "hostIPC": false,
+   "capabilities": null,
+   "hostPaths": null,
+   "sensitiveHostPaths": null,
+   "onControlPlane": false,
+   "exposedBy": null,
+   "runsAsRoot": false,
+   "privilegeEscalation": false,
+   "noLimits": false,
+   "hostPorts": null,
+   "unpinnedImages": null,
+   "system": false,
+   "pods": [
+    {
+     "name": "foothold",
+     "node": "(this pod's node)"
+    }
+   ]
+  }
+ ],
+ "namespaces": null,
+ "nodes": [
+  {
+   "name": "(this pod's node)",
+   "controlPlane": false,
+   "addresses": null,
+   "kubeletVersion": ""
+  }
+ ],
+ "components": null,
+ "secrets": null,
+ "services": null,
+ "endpoints": [
+  {
+   "ref": "Endpoint/10.244.1.1:10250",
+   "host": "10.244.1.1",
+   "port": 10250,
+   "kind": "kubelet",
+   "version": "",
+   "confirmed": false
+  }
+ ],
+ "requests": [
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://169.254.169.254:80",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.244.1.1:10250",
+   "status": 1
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.244.1.1:10255",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.244.1.1:2379",
+   "status": 0
+  }
+ ],
+ "serviceAccounts": [
+  "shop/web"
+ ]
+}

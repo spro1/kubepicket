@@ -1,0 +1,19 @@
+id: N01
+title: "Namespace without a NetworkPolicy"
+severity: medium
+input: namespaces
+match: >
+  item.networkPolicies == 0 && !item.clusterPolicy
+requires: ["network"]
+aggregate: true
+mitre: ["lateral-movement"]
+owasp: ["K05"]
+remediation: "Add a default-deny NetworkPolicy to each namespace and allow only the traffic needed."
+references:
+  - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+tests:
+  match:
+    - {"name": "shop"}
+  nomatch:
+    - {"name": "shop", "networkPolicies": 1}
+    - {"name": "shop", "clusterPolicy": true}

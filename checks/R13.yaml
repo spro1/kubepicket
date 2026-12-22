@@ -1,0 +1,16 @@
+id: R13
+title: "Permission to read secrets in kube-system"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.namespace == 'kube-system' && item.apiGroups.exists(g, g in ['', '*']) && item.verbs.exists(v, v in ['get', 'list', 'watch', '*']) && item.resources.exists(r, r in ['secrets', '*'])
+mitre: ["credential-access"]
+owasp: ["K02"]
+remediation: "Remove Secret access in kube-system or set resourceNames."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "kube-system", "apiGroups": [""], "resources": ["secrets"], "verbs": ["get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "dev", "apiGroups": [""], "resources": ["secrets"], "verbs": ["get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

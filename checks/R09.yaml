@@ -1,0 +1,16 @@
+id: R09
+title: "Permission to create serviceaccounts/token"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['', '*']) && item.verbs.exists(v, v in ['create', '*']) && item.resources.exists(r, r in ['serviceaccounts/token', 'serviceaccounts/*', '*'])
+mitre: ["credential-access"]
+owasp: ["K02"]
+remediation: "Remove token creation or name the target service accounts in resourceNames."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["serviceaccounts/token"], "verbs": ["create"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["serviceaccounts"], "verbs": ["create"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

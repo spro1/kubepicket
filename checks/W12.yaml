@@ -1,0 +1,17 @@
+id: W12
+title: "Container without a memory limit"
+severity: low
+input: workloads
+match: >
+  item.noLimits
+aggregate: true
+mitre: ["impact"]
+owasp: ["K01"]
+remediation: "Set resources.limits.memory, or a LimitRange for the namespace."
+references:
+  - https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+tests:
+  match:
+    - {"ref": "Deployment/app/web", "noLimits": true}
+  nomatch:
+    - {"ref": "Deployment/app/web"}

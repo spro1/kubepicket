@@ -1,0 +1,16 @@
+id: N06
+title: "kubelet read-only port reachable (10255)"
+severity: high
+input: endpoints
+match: >
+  item.kind == 'kubelet-readonly'
+mitre: ["discovery"]
+owasp: ["K06"]
+remediation: "Set readOnlyPort to 0 in KubeletConfiguration."
+references:
+  - https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10255, "kind": "kubelet-readonly"}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet"}

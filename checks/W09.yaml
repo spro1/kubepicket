@@ -1,0 +1,17 @@
+id: W09
+title: "Container does not set allowPrivilegeEscalation: false"
+severity: low
+input: workloads
+match: >
+  item.privilegeEscalation
+aggregate: true
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "Set allowPrivilegeEscalation: false so setuid binaries cannot raise privileges."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "Deployment/app/web", "privilegeEscalation": true}
+  nomatch:
+    - {"ref": "Deployment/app/web"}

@@ -1,0 +1,17 @@
+id: R18
+title: "Permission to modify namespaces (remove pod-security enforcement labels)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.namespace == '' && item.resourceNames.size() == 0 && item.apiGroups.exists(g, g in ['', '*']) && item.resources.exists(r, r in ['namespaces', '*']) && item.verbs.exists(v, v in ['update', 'patch', '*'])
+
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Remove update and patch on namespaces, or name the namespaces in resourceNames."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": [""], "resources": ["namespaces"], "verbs": ["patch"]}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": [""], "resources": ["namespaces"], "verbs": ["get", "list"]}

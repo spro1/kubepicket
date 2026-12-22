@@ -1,0 +1,16 @@
+id: C07
+title: "Known CVE in the running Kubernetes version"
+severity: high
+input: cves
+match: >
+  item.id != ''
+mitre: ["exploitation"]
+owasp: ["K07"]
+remediation: "Upgrade to a release that contains the fix."
+references:
+  - https://kubernetes.io/docs/reference/issues-security/official-cve-feed/
+tests:
+  match:
+    - {"id": "CVE-2026-0001", "component": "kube-apiserver", "version": "v1.37.0", "severity": "high"}
+  nomatch:
+    - {"component": "kube-apiserver"}

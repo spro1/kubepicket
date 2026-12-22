@@ -1,0 +1,17 @@
+id: W11
+title: "Image without a fixed tag or digest (no tag, or latest)"
+severity: low
+input: workloads
+match: >
+  item.unpinnedImages.size() > 0
+aggregate: true
+mitre: ["persistence"]
+owasp: ["K02"]
+remediation: "Pin images to a version tag or, better, a digest."
+references:
+  - https://kubernetes.io/docs/concepts/containers/images/
+tests:
+  match:
+    - {"ref": "Deployment/app/web", "unpinnedImages": ["nginx"]}
+  nomatch:
+    - {"ref": "Deployment/app/web"}

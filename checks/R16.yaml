@@ -1,0 +1,18 @@
+id: R16
+title: "Permissions bound to every authenticated user or every service account"
+severity: high
+input: grants
+match: >
+  item.subject in ['Group/system:authenticated', 'Group/system:serviceaccounts'] && item.resources.size() > 0
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Bind the role to the specific users, groups or service accounts that need it."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/#least-privilege
+tests:
+  match:
+    - {"subject": "Group/system:serviceaccounts", "namespace": "", "apiGroups": [""], "resources": ["pods"], "verbs": ["list"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "Group/system:authenticated", "namespace": "ops", "apiGroups": [""], "resources": ["configmaps"], "verbs": ["get"], "role": "Role/ops/x", "binding": "RoleBinding/ops/x"}
+  nomatch:
+    - {"subject": "Group/system:serviceaccounts:ops", "namespace": "ops", "apiGroups": [""], "resources": ["pods"], "verbs": ["list"], "role": "Role/ops/x", "binding": "RoleBinding/ops/x"}
+    - {"subject": "Group/system:authenticated", "namespace": "", "nonResourceURLs": ["/healthz"], "verbs": ["get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

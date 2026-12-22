@@ -1,0 +1,17 @@
+id: R11
+title: "Permission to approve CertificateSigningRequests"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['certificates.k8s.io', '*']) && ((item.verbs.exists(v, v in ['approve', '*']) && item.resources.exists(r, r in ['signers', '*'])) || (item.verbs.exists(v, v in ['update', 'patch', '*']) && item.resources.exists(r, r in ['certificatesigningrequests/approval', '*'])))
+mitre: ["credential-access"]
+owasp: ["K02"]
+remediation: "Remove CSR approval or name the signers in resourceNames."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["certificates.k8s.io"], "resources": ["signers"], "verbs": ["approve"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["certificates.k8s.io"], "resources": ["certificatesigningrequests/approval"], "verbs": ["update"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["certificates.k8s.io"], "resources": ["certificatesigningrequests"], "verbs": ["create", "get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

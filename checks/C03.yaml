@@ -1,0 +1,17 @@
+id: C03
+title: "kubelet allows anonymous auth or AlwaysAllow (10250)"
+severity: critical
+input: kubelet
+match: >
+  item.anonymousAuth || 'AlwaysAllow' in item.authorizationModes
+mitre: ["execution", "lateral-movement"]
+owasp: ["K09"]
+remediation: "In KubeletConfiguration set authentication.anonymous.enabled=false and authorization.mode=Webhook."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/
+tests:
+  match:
+    - {"name": "kubelet", "anonymousAuth": true, "authorizationModes": ["Webhook"]}
+    - {"name": "kubelet", "authorizationModes": ["AlwaysAllow"]}
+  nomatch:
+    - {"name": "kubelet", "authorizationModes": ["Webhook"]}

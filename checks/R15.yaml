@@ -1,0 +1,18 @@
+id: R15
+title: "Permission to create and read Secrets (mint a token for any service account in scope)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.resourceNames.size() == 0 && item.apiGroups.exists(g, g in ['', '*']) && item.resources.exists(r, r in ['secrets', '*']) && item.verbs.exists(v, v in ['create', '*']) && item.verbs.exists(v, v in ['get', 'list', 'watch', '*'])
+mitre: ["credential-access", "privilege-escalation"]
+owasp: ["K02"]
+remediation: "Split the role: whoever creates Secrets should not read them back, and limit it to the namespaces that need it."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/#secrets
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "ops", "apiGroups": [""], "resources": ["secrets"], "verbs": ["create", "get"]}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "ops", "apiGroups": [""], "resources": ["secrets"], "verbs": ["create"]}
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "ops", "apiGroups": [""], "resources": ["secrets"], "verbs": ["get", "list"]}
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "ops", "apiGroups": [""], "resources": ["secrets"], "resourceNames": ["tls"], "verbs": ["create", "get"]}

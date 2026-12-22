@@ -1,0 +1,18 @@
+id: W05
+title: "Token auto-mounted for a ServiceAccount with no permissions (heuristic)"
+severity: low
+input: workloads
+match: >
+  item.automountToken && item.serviceAccountGrants == 0
+aggregate: true
+mitre: ["credential-access"]
+owasp: ["K01"]
+remediation: "Set automountServiceAccountToken: false on the pod or the ServiceAccount."
+references:
+  - https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+tests:
+  match:
+    - {"ref": "Deployment/shop/web", "automountToken": true}
+  nomatch:
+    - {"ref": "Deployment/shop/web", "automountToken": true, "serviceAccountGrants": 2}
+    - {"ref": "Pod/ops/b"}

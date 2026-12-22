@@ -1,0 +1,18 @@
+id: R10
+title: "Permissions bound to a default ServiceAccount"
+severity: medium
+input: grants
+match: >
+  item.subject.matches('^ServiceAccount/[^/]+/default$') && item.binding != 'Binding/unknown'
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Create a dedicated ServiceAccount per workload and grant nothing to default."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/shop/default", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/shop/default", "binding": "Binding/unknown", "apiGroups": [""], "resources": [], "verbs": []}
+    - {"subject": "ServiceAccount/shop/web", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/default/web", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

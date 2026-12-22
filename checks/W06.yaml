@@ -1,0 +1,17 @@
+id: W06
+title: "Namespace without Pod Security Admission, or set to privileged"
+severity: medium
+input: namespaces
+match: >
+  item.allowsPrivileged
+aggregate: true
+mitre: ["privilege-escalation"]
+owasp: ["K04"]
+remediation: "Set pod-security.kubernetes.io/enforce to baseline or stricter. If another policy engine (Kyverno, Gatekeeper) blocks privileged pods, add this finding to the baseline."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+tests:
+  match:
+    - {"name": "dev", "allowsPrivileged": true}
+  nomatch:
+    - {"name": "prod", "psaEnforce": "restricted"}

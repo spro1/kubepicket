@@ -1,0 +1,16 @@
+id: N07
+title: "API server version disclosed"
+severity: low
+input: endpoints
+match: >
+  item.kind == 'apiserver' && item.version != ''
+mitre: ["discovery"]
+owasp: ["K06"]
+remediation: "Do not expose the API server outside the trusted network. /version is public to anonymous users by default."
+references:
+  - https://kubernetes.io/docs/concepts/security/controlling-access/
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "apiserver", "version": "v1.33.2"}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet"}

@@ -1,0 +1,16 @@
+id: C11
+title: "API server accepts static tokens from a file"
+severity: high
+input: apiserver
+match: >
+  item.staticTokenFile
+mitre: ["credential-access", "persistence"]
+owasp: ["K06"]
+remediation: "Remove --token-auth-file. Static tokens never expire and cannot be revoked without a restart."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/authentication/#static-token-file
+tests:
+  match:
+    - {"name": "kube-apiserver", "staticTokenFile": true}
+  nomatch:
+    - {"name": "kube-apiserver"}

@@ -1,0 +1,17 @@
+id: R19
+title: "Permission to create PersistentVolumes (a hostPath volume behind a claim is not checked by Pod Security Admission)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.namespace == '' && item.resourceNames.size() == 0 && item.apiGroups.exists(g, g in ['', '*']) && item.resources.exists(r, r in ['persistentvolumes', '*']) && item.verbs.exists(v, v in ['create', '*'])
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Leave PersistentVolume creation to the storage provisioner; let users create claims only."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": [""], "resources": ["persistentvolumes"], "verbs": ["create", "delete"]}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": [""], "resources": ["persistentvolumes"], "verbs": ["get", "list", "watch"]}
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": [""], "resources": ["persistentvolumeclaims"], "verbs": ["create"]}

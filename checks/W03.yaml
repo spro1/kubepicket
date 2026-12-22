@@ -1,0 +1,16 @@
+id: W03
+title: "Sensitive hostPath mount"
+severity: critical
+input: workloads
+match: >
+  size(item.sensitiveHostPaths) > 0
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "Remove the hostPath or replace it with a narrow read-only path."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "Pod/ops/backup", "hostPaths": ["/"], "sensitiveHostPaths": ["/"]}
+  nomatch:
+    - {"ref": "Pod/m/c", "hostPaths": ["/data/cache"]}

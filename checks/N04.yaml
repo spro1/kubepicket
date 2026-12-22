@@ -1,0 +1,18 @@
+id: N04
+title: "kubelet or etcd port reachable"
+severity: medium
+input: endpoints
+match: >
+  item.kind in ['kubelet', 'etcd'] && !item.confirmed
+mitre: ["discovery"]
+owasp: ["K05"]
+remediation: "Block traffic to node ports 10250 and 2379 with a NetworkPolicy or firewall. Use --active to learn whether anonymous access works."
+references:
+  - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet"}
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 2379, "kind": "etcd"}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet", "confirmed": true}
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "apiserver"}

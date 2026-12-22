@@ -1,0 +1,17 @@
+id: R20
+title: "Permission to modify ConfigMaps in kube-system (cluster DNS and component configuration)"
+severity: medium
+input: grants
+match: >
+  !item.wildcard && item.namespace in ['', 'kube-system'] && item.resourceNames.size() == 0 && item.apiGroups.exists(g, g in ['', '*']) && item.resources.exists(r, r in ['configmaps', '*']) && item.verbs.exists(v, v in ['update', 'patch', '*'])
+mitre: ["credential-access", "lateral-movement"]
+owasp: ["K02"]
+remediation: "Name the ConfigMaps in resourceNames. Whoever edits the CoreDNS Corefile redirects every name the cluster resolves."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "kube-system", "apiGroups": [""], "resources": ["configmaps"], "verbs": ["patch"], "role": "Role/kube-system/x", "binding": "RoleBinding/kube-system/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "shop", "apiGroups": [""], "resources": ["configmaps"], "verbs": ["patch"], "role": "Role/shop/x", "binding": "RoleBinding/shop/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "kube-system", "apiGroups": [""], "resources": ["configmaps"], "resourceNames": ["my-config"], "verbs": ["patch"], "role": "Role/kube-system/x", "binding": "RoleBinding/kube-system/x"}

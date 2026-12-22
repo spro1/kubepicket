@@ -1,0 +1,16 @@
+id: C05
+title: "etcd answers without a client certificate (2379)"
+severity: critical
+input: endpoints
+match: >
+  item.kind == 'etcd-open'
+mitre: ["credential-access"]
+owasp: ["K06"]
+remediation: "Set --client-cert-auth=true on etcd and block 2379 from outside the control plane."
+references:
+  - https://etcd.io/docs/latest/op-guide/security/
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 2379, "kind": "etcd-open"}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 2379, "kind": "etcd"}

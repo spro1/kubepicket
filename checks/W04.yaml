@@ -1,0 +1,16 @@
+id: W04
+title: "Dangerous capability added"
+severity: high
+input: workloads
+match: >
+  item.capabilities.exists(c, c in ['ALL', 'SYS_ADMIN', 'SYS_PTRACE', 'SYS_MODULE', 'NET_ADMIN', 'DAC_READ_SEARCH', 'BPF'])
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "Remove the capability. Drop ALL, then add only what is needed."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "Pod/m/a", "capabilities": ["SYS_ADMIN"]}
+  nomatch:
+    - {"ref": "Pod/m/c", "capabilities": ["NET_BIND_SERVICE"]}

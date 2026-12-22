@@ -1,0 +1,5 @@
+bin/
+.git/
+docs/
+*.kubeconfig
+snap*.json

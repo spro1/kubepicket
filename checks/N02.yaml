@@ -1,0 +1,16 @@
+id: N02
+title: "Cloud metadata API reachable from the pod"
+severity: high
+input: endpoints
+match: >
+  item.kind == 'metadata'
+mitre: ["credential-access"]
+owasp: ["K08"]
+remediation: "Block 169.254.169.254 with a NetworkPolicy and use IMDSv2 with hop limit 1 or workload identity."
+references:
+  - https://kubernetes.io/docs/concepts/security/
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "169.254.169.254", "port": 80, "kind": "metadata"}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet"}

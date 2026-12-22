@@ -1,0 +1,17 @@
+id: W10
+title: "Container binds a host port"
+severity: low
+input: workloads
+match: >
+  item.hostPorts.size() > 0 && !item.hostNetwork
+
+mitre: ["initial-access"]
+owasp: ["K01"]
+remediation: "Publish the port through a Service instead of hostPort."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "DaemonSet/app/lb", "hostPorts": [8080]}
+  nomatch:
+    - {"ref": "Deployment/app/web"}

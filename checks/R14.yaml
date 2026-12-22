@@ -1,0 +1,17 @@
+id: R14
+title: "Permission to modify existing workloads (swap image and service account)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['apps', 'batch', '*']) && item.verbs.exists(v, v in ['update', 'patch']) && !item.verbs.exists(v, v in ['create', '*']) && item.resources.exists(r, r in ['deployments', 'daemonsets', 'statefulsets', 'replicasets', 'replicationcontrollers', 'jobs', 'cronjobs', '*'])
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Limit update and patch to the namespaces and resourceNames that need it."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["apps"], "resources": ["deployments"], "verbs": ["patch"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["apps"], "resources": ["deployments"], "verbs": ["patch", "create"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["apps"], "resources": ["deployments/scale"], "verbs": ["patch"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

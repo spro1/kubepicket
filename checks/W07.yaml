@@ -1,0 +1,17 @@
+id: W07
+title: "Ordinary workload running on a control plane node"
+severity: medium
+input: workloads
+match: >
+  item.onControlPlane
+aggregate: true
+mitre: ["lateral-movement"]
+owasp: ["K01"]
+remediation: "Keep the control plane taint and remove the toleration from ordinary workloads."
+references:
+  - https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+tests:
+  match:
+    - {"ref": "Deployment/app/web", "onControlPlane": true}
+  nomatch:
+    - {"ref": "Deployment/app/web"}

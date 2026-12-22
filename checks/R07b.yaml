@@ -1,0 +1,16 @@
+id: R07b
+title: "Permission to impersonate other subjects"
+severity: critical
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['', '*']) && item.verbs.exists(v, v in ['impersonate', '*']) && item.resources.exists(r, r in ['users', 'groups', 'serviceaccounts', '*'])
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Remove impersonate or list the subjects that may be impersonated in resourceNames."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["groups"], "verbs": ["impersonate"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["clusterroles"], "verbs": ["impersonate"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

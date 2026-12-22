@@ -1,0 +1,6633 @@
+{
+ "schemaVersion": "1",
+ "toolVersion": "dev",
+ "clusterUID": "5bf27ed3-d892-4407-bdeb-c5b7c6b0f038",
+ "clusterVersion": "v1.34.1+k3s1",
+ "context": "default",
+ "mode": "kubeconfig",
+ "collectedAt": "2026-12-22T03:06:24.676687Z",
+ "collected": {
+  "apiserver": "absent",
+  "grants": "ok",
+  "kubelet": "absent",
+  "namespaces": "ok",
+  "network": "ok",
+  "nodes": "ok",
+  "secrets": "ok",
+  "services": "ok",
+  "workloads": "ok"
+ },
+ "grants": [
+  {
+   "subject": "Group/system:masters",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/cluster-admin",
+   "role": "ClusterRole/cluster-admin",
+   "wildcard": true,
+   "system": true
+  },
+  {
+   "subject": "Group/system:masters",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": [
+    "*"
+   ],
+   "binding": "ClusterRoleBinding/cluster-admin",
+   "role": "ClusterRole/cluster-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:nodes",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "clustercidrs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/clustercidrs-node",
+   "role": "ClusterRole/clustercidrs-node",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/helm-traefik",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/helm-kube-system-traefik",
+   "role": "ClusterRole/cluster-admin",
+   "wildcard": true,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/helm-traefik",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": [
+    "*"
+   ],
+   "binding": "ClusterRoleBinding/helm-kube-system-traefik",
+   "role": "ClusterRole/cluster-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/helm-traefik-crd",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/helm-kube-system-traefik-crd",
+   "role": "ClusterRole/cluster-admin",
+   "wildcard": true,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/helm-traefik-crd",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": [
+    "*"
+   ],
+   "binding": "ClusterRoleBinding/helm-kube-system-traefik-crd",
+   "role": "ClusterRole/cluster-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "create",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/status",
+    "services/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services",
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "serviceaccounts"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "namespaces"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "daemonsets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager",
+   "role": "ClusterRole/k3s-cloud-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "authentication.k8s.io"
+   ],
+   "resources": [
+    "tokenreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager-auth-delegator",
+   "role": "ClusterRole/system:auth-delegator",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "subjectaccessreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/k3s-cloud-controller-manager-auth-delegator",
+   "role": "ClusterRole/system:auth-delegator",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/kube-apiserver",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/kube-apiserver-kubelet-admin",
+   "role": "ClusterRole/system:kubelet-api-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/kube-apiserver",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "proxy"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/kube-apiserver-kubelet-admin",
+   "role": "ClusterRole/system:kubelet-api-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/kube-apiserver",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/log",
+    "nodes/metrics",
+    "nodes/proxy",
+    "nodes/stats"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/kube-apiserver-kubelet-admin",
+   "role": "ClusterRole/system:kubelet-api-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/kube-apiserver",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/configz",
+    "nodes/healthz",
+    "nodes/pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/kube-apiserver-kubelet-admin",
+   "role": "ClusterRole/system:kubelet-api-admin",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/local-path-provisioner-service-account",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes",
+    "persistentvolumeclaims",
+    "configmaps",
+    "pods/log"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/local-path-provisioner-bind",
+   "role": "ClusterRole/local-path-provisioner-role",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/local-path-provisioner-service-account",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints",
+    "persistentvolumes",
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "*"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/local-path-provisioner-bind",
+   "role": "ClusterRole/local-path-provisioner-role",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/local-path-provisioner-service-account",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/local-path-provisioner-bind",
+   "role": "ClusterRole/local-path-provisioner-role",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/local-path-provisioner-service-account",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "storageclasses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/local-path-provisioner-bind",
+   "role": "ClusterRole/local-path-provisioner-role",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/metrics-server",
+   "namespace": "",
+   "apiGroups": [
+    "authentication.k8s.io"
+   ],
+   "resources": [
+    "tokenreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/metrics-server:system:auth-delegator",
+   "role": "ClusterRole/system:auth-delegator",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/metrics-server",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "subjectaccessreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/metrics-server:system:auth-delegator",
+   "role": "ClusterRole/system:auth-delegator",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:authenticated",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "selfsubjectaccessreviews",
+    "selfsubjectrulesreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:basic-user",
+   "role": "ClusterRole/system:basic-user",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:authenticated",
+   "namespace": "",
+   "apiGroups": [
+    "authentication.k8s.io"
+   ],
+   "resources": [
+    "selfsubjectreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:basic-user",
+   "role": "ClusterRole/system:basic-user",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims",
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "volumeattachments"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "csidrivers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/attachdetach-controller",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "csinodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:attachdetach-controller",
+   "role": "ClusterRole/system:controller:attachdetach-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/certificate-controller",
+   "namespace": "",
+   "apiGroups": [
+    "certificates.k8s.io"
+   ],
+   "resources": [
+    "certificatesigningrequests"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:certificate-controller",
+   "role": "ClusterRole/system:controller:certificate-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/certificate-controller",
+   "namespace": "",
+   "apiGroups": [
+    "certificates.k8s.io"
+   ],
+   "resources": [
+    "certificatesigningrequests/approval",
+    "certificatesigningrequests/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:certificate-controller",
+   "role": "ClusterRole/system:controller:certificate-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/certificate-controller",
+   "namespace": "",
+   "apiGroups": [
+    "certificates.k8s.io"
+   ],
+   "resources": [
+    "signers"
+   ],
+   "resourceNames": [
+    "kubernetes.io/kube-apiserver-client-kubelet"
+   ],
+   "verbs": [
+    "approve"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:certificate-controller",
+   "role": "ClusterRole/system:controller:certificate-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/certificate-controller",
+   "namespace": "",
+   "apiGroups": [
+    "certificates.k8s.io"
+   ],
+   "resources": [
+    "signers"
+   ],
+   "resourceNames": [
+    "kubernetes.io/kube-apiserver-client",
+    "kubernetes.io/kube-apiserver-client-kubelet",
+    "kubernetes.io/kubelet-serving",
+    "kubernetes.io/legacy-unknown"
+   ],
+   "verbs": [
+    "sign"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:certificate-controller",
+   "role": "ClusterRole/system:controller:certificate-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/certificate-controller",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "subjectaccessreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:certificate-controller",
+   "role": "ClusterRole/system:controller:certificate-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/certificate-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:certificate-controller",
+   "role": "ClusterRole/system:controller:certificate-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/clusterrole-aggregation-controller",
+   "namespace": "",
+   "apiGroups": [
+    "rbac.authorization.k8s.io"
+   ],
+   "resources": [
+    "clusterroles"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "escalate",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:clusterrole-aggregation-controller",
+   "role": "ClusterRole/system:controller:clusterrole-aggregation-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cronjob-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "cronjobs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:cronjob-controller",
+   "role": "ClusterRole/system:controller:cronjob-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cronjob-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "jobs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:cronjob-controller",
+   "role": "ClusterRole/system:controller:cronjob-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cronjob-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "cronjobs/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:cronjob-controller",
+   "role": "ClusterRole/system:controller:cronjob-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cronjob-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "cronjobs/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:cronjob-controller",
+   "role": "ClusterRole/system:controller:cronjob-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cronjob-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:cronjob-controller",
+   "role": "ClusterRole/system:controller:cronjob-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cronjob-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:cronjob-controller",
+   "role": "ClusterRole/system:controller:cronjob-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "daemonsets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "daemonsets/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "daemonsets/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "list",
+    "patch",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/binding"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "controllerrevisions"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/daemon-set-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:daemon-set-controller",
+   "role": "ClusterRole/system:controller:daemon-set-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/deployment-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "deployments"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:deployment-controller",
+   "role": "ClusterRole/system:controller:deployment-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/deployment-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "deployments/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:deployment-controller",
+   "role": "ClusterRole/system:controller:deployment-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/deployment-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "deployments/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:deployment-controller",
+   "role": "ClusterRole/system:controller:deployment-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/deployment-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "replicasets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:deployment-controller",
+   "role": "ClusterRole/system:controller:deployment-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/deployment-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:deployment-controller",
+   "role": "ClusterRole/system:controller:deployment-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/deployment-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:deployment-controller",
+   "role": "ClusterRole/system:controller:deployment-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "deployments"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "replicasets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "replicationcontrollers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "policy"
+   ],
+   "resources": [
+    "poddisruptionbudgets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "statefulsets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "policy"
+   ],
+   "resources": [
+    "poddisruptionbudgets/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*/scale"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/disruption-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:disruption-controller",
+   "role": "ClusterRole/system:controller:disruption-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpoint-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods",
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpoint-controller",
+   "role": "ClusterRole/system:controller:endpoint-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpoint-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpoint-controller",
+   "role": "ClusterRole/system:controller:endpoint-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpoint-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints/restricted"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpoint-controller",
+   "role": "ClusterRole/system:controller:endpoint-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpoint-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpoint-controller",
+   "role": "ClusterRole/system:controller:endpoint-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslice-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes",
+    "pods",
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslice-controller",
+   "role": "ClusterRole/system:controller:endpointslice-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslice-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslice-controller",
+   "role": "ClusterRole/system:controller:endpointslice-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslice-controller",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslice-controller",
+   "role": "ClusterRole/system:controller:endpointslice-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslice-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslice-controller",
+   "role": "ClusterRole/system:controller:endpointslice-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslicemirroring-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints",
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslicemirroring-controller",
+   "role": "ClusterRole/system:controller:endpointslicemirroring-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslicemirroring-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslicemirroring-controller",
+   "role": "ClusterRole/system:controller:endpointslicemirroring-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslicemirroring-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslicemirroring-controller",
+   "role": "ClusterRole/system:controller:endpointslicemirroring-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslicemirroring-controller",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslicemirroring-controller",
+   "role": "ClusterRole/system:controller:endpointslicemirroring-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/endpointslicemirroring-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:endpointslicemirroring-controller",
+   "role": "ClusterRole/system:controller:endpointslicemirroring-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ephemeral-volume-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ephemeral-volume-controller",
+   "role": "ClusterRole/system:controller:ephemeral-volume-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ephemeral-volume-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ephemeral-volume-controller",
+   "role": "ClusterRole/system:controller:ephemeral-volume-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ephemeral-volume-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ephemeral-volume-controller",
+   "role": "ClusterRole/system:controller:ephemeral-volume-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ephemeral-volume-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ephemeral-volume-controller",
+   "role": "ClusterRole/system:controller:ephemeral-volume-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/expand-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:expand-controller",
+   "role": "ClusterRole/system:controller:expand-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/expand-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:expand-controller",
+   "role": "ClusterRole/system:controller:expand-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/expand-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:expand-controller",
+   "role": "ClusterRole/system:controller:expand-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/expand-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:expand-controller",
+   "role": "ClusterRole/system:controller:expand-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/expand-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:expand-controller",
+   "role": "ClusterRole/system:controller:expand-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/generic-garbage-collector",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:generic-garbage-collector",
+   "role": "ClusterRole/system:controller:generic-garbage-collector",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/generic-garbage-collector",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:generic-garbage-collector",
+   "role": "ClusterRole/system:controller:generic-garbage-collector",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "autoscaling"
+   ],
+   "resources": [
+    "horizontalpodautoscalers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "autoscaling"
+   ],
+   "resources": [
+    "horizontalpodautoscalers/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*/scale"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "metrics.k8s.io"
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "custom.metrics.k8s.io"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "external.metrics.k8s.io"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/horizontal-pod-autoscaler",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:horizontal-pod-autoscaler",
+   "role": "ClusterRole/system:controller:horizontal-pod-autoscaler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/job-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "jobs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:job-controller",
+   "role": "ClusterRole/system:controller:job-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/job-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "jobs/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:job-controller",
+   "role": "ClusterRole/system:controller:job-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/job-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "jobs/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:job-controller",
+   "role": "ClusterRole/system:controller:job-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/job-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "list",
+    "patch",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:job-controller",
+   "role": "ClusterRole/system:controller:job-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/job-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:job-controller",
+   "role": "ClusterRole/system:controller:job-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/legacy-service-account-token-cleaner",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "kube-apiserver-legacy-service-account-token-tracking"
+   ],
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:legacy-service-account-token-cleaner",
+   "role": "ClusterRole/system:controller:legacy-service-account-token-cleaner",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/legacy-service-account-token-cleaner",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "patch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:legacy-service-account-token-cleaner",
+   "role": "ClusterRole/system:controller:legacy-service-account-token-cleaner",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/namespace-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "namespaces"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:namespace-controller",
+   "role": "ClusterRole/system:controller:namespace-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/namespace-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "namespaces/finalize",
+    "namespaces/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:namespace-controller",
+   "role": "ClusterRole/system:controller:namespace-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/namespace-controller",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "deletecollection",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:namespace-controller",
+   "role": "ClusterRole/system:controller:namespace-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/node-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:node-controller",
+   "role": "ClusterRole/system:controller:node-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/node-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:node-controller",
+   "role": "ClusterRole/system:controller:node-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/node-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:node-controller",
+   "role": "ClusterRole/system:controller:node-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/node-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:node-controller",
+   "role": "ClusterRole/system:controller:node-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/node-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:node-controller",
+   "role": "ClusterRole/system:controller:node-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "storageclasses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/persistent-volume-binder",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:persistent-volume-binder",
+   "role": "ClusterRole/system:controller:persistent-volume-binder",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pod-garbage-collector",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pod-garbage-collector",
+   "role": "ClusterRole/system:controller:pod-garbage-collector",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pod-garbage-collector",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pod-garbage-collector",
+   "role": "ClusterRole/system:controller:pod-garbage-collector",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pod-garbage-collector",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pod-garbage-collector",
+   "role": "ClusterRole/system:controller:pod-garbage-collector",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pv-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pv-protection-controller",
+   "role": "ClusterRole/system:controller:pv-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pv-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pv-protection-controller",
+   "role": "ClusterRole/system:controller:pv-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pvc-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pvc-protection-controller",
+   "role": "ClusterRole/system:controller:pvc-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pvc-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pvc-protection-controller",
+   "role": "ClusterRole/system:controller:pvc-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/pvc-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:pvc-protection-controller",
+   "role": "ClusterRole/system:controller:pvc-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replicaset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "replicasets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replicaset-controller",
+   "role": "ClusterRole/system:controller:replicaset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replicaset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "replicasets/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replicaset-controller",
+   "role": "ClusterRole/system:controller:replicaset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replicaset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "replicasets/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replicaset-controller",
+   "role": "ClusterRole/system:controller:replicaset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replicaset-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "list",
+    "patch",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replicaset-controller",
+   "role": "ClusterRole/system:controller:replicaset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replicaset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replicaset-controller",
+   "role": "ClusterRole/system:controller:replicaset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replication-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "replicationcontrollers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replication-controller",
+   "role": "ClusterRole/system:controller:replication-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replication-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "replicationcontrollers/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replication-controller",
+   "role": "ClusterRole/system:controller:replication-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replication-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "replicationcontrollers/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replication-controller",
+   "role": "ClusterRole/system:controller:replication-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replication-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "list",
+    "patch",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replication-controller",
+   "role": "ClusterRole/system:controller:replication-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/replication-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:replication-controller",
+   "role": "ClusterRole/system:controller:replication-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resource-claim-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resource-claim-controller",
+   "role": "ClusterRole/system:controller:resource-claim-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resource-claim-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resource-claim-controller",
+   "role": "ClusterRole/system:controller:resource-claim-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resource-claim-controller",
+   "namespace": "",
+   "apiGroups": [
+    "resource.k8s.io"
+   ],
+   "resources": [
+    "resourceclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resource-claim-controller",
+   "role": "ClusterRole/system:controller:resource-claim-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resource-claim-controller",
+   "namespace": "",
+   "apiGroups": [
+    "resource.k8s.io"
+   ],
+   "resources": [
+    "resourceclaims",
+    "resourceclaims/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resource-claim-controller",
+   "role": "ClusterRole/system:controller:resource-claim-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resource-claim-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resource-claim-controller",
+   "role": "ClusterRole/system:controller:resource-claim-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resource-claim-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resource-claim-controller",
+   "role": "ClusterRole/system:controller:resource-claim-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resourcequota-controller",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resourcequota-controller",
+   "role": "ClusterRole/system:controller:resourcequota-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resourcequota-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "resourcequotas/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resourcequota-controller",
+   "role": "ClusterRole/system:controller:resourcequota-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/resourcequota-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:resourcequota-controller",
+   "role": "ClusterRole/system:controller:resourcequota-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/root-ca-cert-publisher",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:root-ca-cert-publisher",
+   "role": "ClusterRole/system:controller:root-ca-cert-publisher",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/root-ca-cert-publisher",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:root-ca-cert-publisher",
+   "role": "ClusterRole/system:controller:root-ca-cert-publisher",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/route-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:route-controller",
+   "role": "ClusterRole/system:controller:route-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/route-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:route-controller",
+   "role": "ClusterRole/system:controller:route-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/route-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:route-controller",
+   "role": "ClusterRole/system:controller:route-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/selinux-warning-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:selinux-warning-controller",
+   "role": "ClusterRole/system:controller:selinux-warning-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/selinux-warning-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:selinux-warning-controller",
+   "role": "ClusterRole/system:controller:selinux-warning-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/selinux-warning-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:selinux-warning-controller",
+   "role": "ClusterRole/system:controller:selinux-warning-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/selinux-warning-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:selinux-warning-controller",
+   "role": "ClusterRole/system:controller:selinux-warning-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/selinux-warning-controller",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "csidrivers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:selinux-warning-controller",
+   "role": "ClusterRole/system:controller:selinux-warning-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-account-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "serviceaccounts"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-account-controller",
+   "role": "ClusterRole/system:controller:service-account-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-account-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-account-controller",
+   "role": "ClusterRole/system:controller:service-account-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-cidrs-controller",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "servicecidrs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-cidrs-controller",
+   "role": "ClusterRole/system:controller:service-cidrs-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-cidrs-controller",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "servicecidrs/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-cidrs-controller",
+   "role": "ClusterRole/system:controller:service-cidrs-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-cidrs-controller",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "servicecidrs/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-cidrs-controller",
+   "role": "ClusterRole/system:controller:service-cidrs-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-cidrs-controller",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "ipaddresses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-cidrs-controller",
+   "role": "ClusterRole/system:controller:service-cidrs-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-cidrs-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-cidrs-controller",
+   "role": "ClusterRole/system:controller:service-cidrs-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-controller",
+   "role": "ClusterRole/system:controller:service-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-controller",
+   "role": "ClusterRole/system:controller:service-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-controller",
+   "role": "ClusterRole/system:controller:service-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/service-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:service-controller",
+   "role": "ClusterRole/system:controller:service-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "statefulsets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "statefulsets/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "statefulsets/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "controllerrevisions"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/statefulset-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:statefulset-controller",
+   "role": "ClusterRole/system:controller:statefulset-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ttl-after-finished-controller",
+   "namespace": "",
+   "apiGroups": [
+    "batch"
+   ],
+   "resources": [
+    "jobs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ttl-after-finished-controller",
+   "role": "ClusterRole/system:controller:ttl-after-finished-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ttl-after-finished-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ttl-after-finished-controller",
+   "role": "ClusterRole/system:controller:ttl-after-finished-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ttl-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ttl-controller",
+   "role": "ClusterRole/system:controller:ttl-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/ttl-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:ttl-controller",
+   "role": "ClusterRole/system:controller:ttl-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/validatingadmissionpolicy-status-controller",
+   "namespace": "",
+   "apiGroups": [
+    "admissionregistration.k8s.io"
+   ],
+   "resources": [
+    "validatingadmissionpolicies"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:validatingadmissionpolicy-status-controller",
+   "role": "ClusterRole/system:controller:validatingadmissionpolicy-status-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/validatingadmissionpolicy-status-controller",
+   "namespace": "",
+   "apiGroups": [
+    "admissionregistration.k8s.io"
+   ],
+   "resources": [
+    "validatingadmissionpolicies/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:validatingadmissionpolicy-status-controller",
+   "role": "ClusterRole/system:controller:validatingadmissionpolicy-status-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/validatingadmissionpolicy-status-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:validatingadmissionpolicy-status-controller",
+   "role": "ClusterRole/system:controller:validatingadmissionpolicy-status-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/volumeattributesclass-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:volumeattributesclass-protection-controller",
+   "role": "ClusterRole/system:controller:volumeattributesclass-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/volumeattributesclass-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:volumeattributesclass-protection-controller",
+   "role": "ClusterRole/system:controller:volumeattributesclass-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/volumeattributesclass-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "volumeattributesclasses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:volumeattributesclass-protection-controller",
+   "role": "ClusterRole/system:controller:volumeattributesclass-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/volumeattributesclass-protection-controller",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:controller:volumeattributesclass-protection-controller",
+   "role": "ClusterRole/system:controller:volumeattributesclass-protection-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/coredns",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints",
+    "services",
+    "pods",
+    "namespaces"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:coredns",
+   "role": "ClusterRole/system:coredns",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/coredns",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:coredns",
+   "role": "ClusterRole/system:coredns",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:authenticated",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": [
+    "/api",
+    "/api/*",
+    "/apis",
+    "/apis/*",
+    "/healthz",
+    "/livez",
+    "/openapi",
+    "/openapi/*",
+    "/readyz",
+    "/version",
+    "/version/"
+   ],
+   "binding": "ClusterRoleBinding/system:discovery",
+   "role": "ClusterRole/system:discovery",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:k3s-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:k3s-controller",
+   "role": "ClusterRole/system:k3s-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:k3s-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:k3s-controller",
+   "role": "ClusterRole/system:k3s-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:k3s-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "namespaces"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:k3s-controller",
+   "role": "ClusterRole/system:k3s-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:k3s-controller",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "networkpolicies",
+    "clustercidrs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:k3s-controller",
+   "role": "ClusterRole/system:k3s-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:k3s-controller",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints",
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "get",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:k3s-controller",
+   "role": "ClusterRole/system:k3s-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:k3s-controller",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "get",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:k3s-controller",
+   "role": "ClusterRole/system:k3s-controller",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": [
+    "kube-controller-manager"
+   ],
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets",
+    "serviceaccounts"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps",
+    "namespaces",
+    "secrets",
+    "serviceaccounts"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets",
+    "serviceaccounts"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "authentication.k8s.io"
+   ],
+   "resources": [
+    "tokenreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "subjectaccessreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    "*"
+   ],
+   "resources": [
+    "*"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "serviceaccounts/token"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-controller-manager",
+   "role": "ClusterRole/system:kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-dns",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints",
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-dns",
+   "role": "ClusterRole/system:kube-dns",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": [
+    "kube-scheduler"
+   ],
+   "verbs": [
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leasecandidates"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "delete",
+    "deletecollection",
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "bindings",
+    "pods/binding"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "replicationcontrollers",
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "apps",
+    "extensions"
+   ],
+   "resources": [
+    "replicasets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "apps"
+   ],
+   "resources": [
+    "statefulsets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "policy"
+   ],
+   "resources": [
+    "poddisruptionbudgets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims",
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "authentication.k8s.io"
+   ],
+   "resources": [
+    "tokenreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "authorization.k8s.io"
+   ],
+   "resources": [
+    "subjectaccessreviews"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "csinodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "volumeattachments"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "namespaces"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "csidrivers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "csistoragecapacities"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "resource.k8s.io"
+   ],
+   "resources": [
+    "deviceclasses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "resource.k8s.io"
+   ],
+   "resources": [
+    "resourceclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "resource.k8s.io"
+   ],
+   "resources": [
+    "resourceclaims/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods/finalizers"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "resource.k8s.io"
+   ],
+   "resources": [
+    "resourceslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:kube-scheduler",
+   "role": "ClusterRole/system:kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/metrics-server",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/metrics"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:metrics-server",
+   "role": "ClusterRole/system:metrics-server",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/metrics-server",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "pods",
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:metrics-server",
+   "role": "ClusterRole/system:metrics-server",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:monitoring",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": [
+    "/healthz",
+    "/healthz/*",
+    "/livez",
+    "/livez/*",
+    "/metrics",
+    "/metrics/slis",
+    "/readyz",
+    "/readyz/*"
+   ],
+   "binding": "ClusterRoleBinding/system:monitoring",
+   "role": "ClusterRole/system:monitoring",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:monitoring",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes/metrics"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:monitoring",
+   "role": "ClusterRole/system:monitoring",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-proxy",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "endpoints",
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:node-proxier",
+   "role": "ClusterRole/system:node-proxier",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-proxy",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:node-proxier",
+   "role": "ClusterRole/system:node-proxier",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-proxy",
+   "namespace": "",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:node-proxier",
+   "role": "ClusterRole/system:node-proxier",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-proxy",
+   "namespace": "",
+   "apiGroups": [
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "servicecidrs"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:node-proxier",
+   "role": "ClusterRole/system:node-proxier",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-proxy",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:node-proxier",
+   "role": "ClusterRole/system:node-proxier",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:authenticated",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": [
+    "/healthz",
+    "/livez",
+    "/readyz",
+    "/version",
+    "/version/"
+   ],
+   "binding": "ClusterRoleBinding/system:public-info-viewer",
+   "role": "ClusterRole/system:public-info-viewer",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:unauthenticated",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": [
+    "/healthz",
+    "/livez",
+    "/readyz",
+    "/version",
+    "/version/"
+   ],
+   "binding": "ClusterRoleBinding/system:public-info-viewer",
+   "role": "ClusterRole/system:public-info-viewer",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "Group/system:serviceaccounts",
+   "namespace": "",
+   "apiGroups": null,
+   "resources": null,
+   "resourceNames": null,
+   "verbs": [
+    "get"
+   ],
+   "nonResourceURLs": [
+    "/.well-known/openid-configuration",
+    "/.well-known/openid-configuration/",
+    "/openid/v1/jwks",
+    "/openid/v1/jwks/"
+   ],
+   "binding": "ClusterRoleBinding/system:service-account-issuer-discovery",
+   "role": "ClusterRole/system:service-account-issuer-discovery",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:volume-scheduler",
+   "role": "ClusterRole/system:volume-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    "storage.k8s.io"
+   ],
+   "resources": [
+    "storageclasses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:volume-scheduler",
+   "role": "ClusterRole/system:volume-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "persistentvolumeclaims"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "patch",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/system:volume-scheduler",
+   "role": "ClusterRole/system:volume-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "nodes"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "services"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    "discovery.k8s.io"
+   ],
+   "resources": [
+    "endpointslices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    "extensions",
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "ingressclasses",
+    "ingresses"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    "extensions",
+    "networking.k8s.io"
+   ],
+   "resources": [
+    "ingresses/status"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/traefik",
+   "namespace": "",
+   "apiGroups": [
+    "traefik.io"
+   ],
+   "resources": [
+    "ingressroutes",
+    "ingressroutetcps",
+    "ingressrouteudps",
+    "middlewares",
+    "middlewaretcps",
+    "serverstransports",
+    "serverstransporttcps",
+    "tlsoptions",
+    "tlsstores",
+    "traefikservices"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "ClusterRoleBinding/traefik-kube-system",
+   "role": "ClusterRole/traefik-kube-system",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/bootstrap-signer",
+   "namespace": "kube-public",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-public/system:controller:bootstrap-signer",
+   "role": "Role/kube-public/system:controller:bootstrap-signer",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/bootstrap-signer",
+   "namespace": "kube-public",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "cluster-info"
+   ],
+   "verbs": [
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-public/system:controller:bootstrap-signer",
+   "role": "Role/kube-public/system:controller:bootstrap-signer",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/bootstrap-signer",
+   "namespace": "kube-public",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-public/system:controller:bootstrap-signer",
+   "role": "Role/kube-public/system:controller:bootstrap-signer",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/k3s-cloud-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "extension-apiserver-authentication"
+   ],
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/k3s-cloud-controller-manager-authentication-reader",
+   "role": "Role/kube-system/extension-apiserver-authentication-reader",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/metrics-server",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "extension-apiserver-authentication"
+   ],
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/metrics-server-auth-reader",
+   "role": "Role/kube-system/extension-apiserver-authentication-reader",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "extension-apiserver-authentication"
+   ],
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::extension-apiserver-authentication-reader",
+   "role": "Role/kube-system/extension-apiserver-authentication-reader",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "extension-apiserver-authentication"
+   ],
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::extension-apiserver-authentication-reader",
+   "role": "Role/kube-system/extension-apiserver-authentication-reader",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "kube-controller-manager"
+   ],
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leasecandidates"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "kube-controller-manager"
+   ],
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-controller-manager",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leasecandidates"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/leader-election-controller",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/leader-election-controller",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "kube-controller-manager"
+   ],
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/leader-election-controller",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/leader-election-controller",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leasecandidates"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-controller-manager",
+   "role": "Role/kube-system/system::leader-locking-kube-controller-manager",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "kube-scheduler"
+   ],
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "User/system:kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leasecandidates"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": [
+    "kube-scheduler"
+   ],
+   "verbs": [
+    "get",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leases"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/kube-scheduler",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "coordination.k8s.io"
+   ],
+   "resources": [
+    "leasecandidates"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "update",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system::leader-locking-kube-scheduler",
+   "role": "Role/kube-system/system::leader-locking-kube-scheduler",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/bootstrap-signer",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system:controller:bootstrap-signer",
+   "role": "Role/kube-system/system:controller:bootstrap-signer",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/cloud-provider",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "configmaps"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system:controller:cloud-provider",
+   "role": "Role/kube-system/system:controller:cloud-provider",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/token-cleaner",
+   "namespace": "kube-system",
+   "apiGroups": [
+    ""
+   ],
+   "resources": [
+    "secrets"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "delete",
+    "get",
+    "list",
+    "watch"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system:controller:token-cleaner",
+   "role": "Role/kube-system/system:controller:token-cleaner",
+   "wildcard": false,
+   "system": true
+  },
+  {
+   "subject": "ServiceAccount/kube-system/token-cleaner",
+   "namespace": "kube-system",
+   "apiGroups": [
+    "",
+    "events.k8s.io"
+   ],
+   "resources": [
+    "events"
+   ],
+   "resourceNames": null,
+   "verbs": [
+    "create",
+    "patch",
+    "update"
+   ],
+   "nonResourceURLs": null,
+   "binding": "RoleBinding/kube-system/system:controller:token-cleaner",
+   "role": "Role/kube-system/system:controller:token-cleaner",
+   "wildcard": false,
+   "system": true
+  }
+ ],
+ "workloads": [
+  {
+   "ref": "DaemonSet/kube-system/svclb-traefik-3ab5def4",
+   "kind": "DaemonSet",
+   "namespace": "kube-system",
+   "name": "svclb-traefik-3ab5def4",
+   "serviceAccount": "kube-system/svclb",
+   "automountToken": false,
+   "serviceAccountGrants": 0,
+   "privileged": false,
+   "hostPID": false,
+   "hostNetwork": false,
+   "hostIPC": false,
+   "capabilities": [
+    "NET_ADMIN"
+   ],
+   "hostPaths": null,
+   "sensitiveHostPaths": null,
+   "onControlPlane": true,
+   "system": true,
+   "pods": [
+    {
+     "name": "svclb-traefik-3ab5def4-9nt7r",
+     "node": "9ebe7f28cb8a"
+    }
+   ]
+  },
+  {
+   "ref": "Deployment/kube-system/coredns",
+   "kind": "Deployment",
+   "namespace": "kube-system",
+   "name": "coredns",
+   "serviceAccount": "kube-system/coredns",
+   "automountToken": true,
+   "serviceAccountGrants": 2,
+   "privileged": false,
+   "hostPID": false,
+   "hostNetwork": false,
+   "hostIPC": false,
+   "capabilities": [
+    "NET_BIND_SERVICE"
+   ],
+   "hostPaths": null,
+   "sensitiveHostPaths": null,
+   "onControlPlane": true,
+   "system": true,
+   "pods": [
+    {
+     "name": "coredns-7896679cc-hs848",
+     "node": "9ebe7f28cb8a"
+    }
+   ]
+  },
+  {
+   "ref": "Deployment/kube-system/local-path-provisioner",
+   "kind": "Deployment",
+   "namespace": "kube-system",
+   "name": "local-path-provisioner",
+   "serviceAccount": "kube-system/local-path-provisioner-service-account",
+   "automountToken": true,
+   "serviceAccountGrants": 4,
+   "privileged": false,
+   "hostPID": false,
+   "hostNetwork": false,
+   "hostIPC": false,
+   "capabilities": null,
+   "hostPaths": null,
+   "sensitiveHostPaths": null,
+   "onControlPlane": true,
+   "system": true,
+   "pods": [
+    {
+     "name": "local-path-provisioner-578895bd58-tsffv",
+     "node": "9ebe7f28cb8a"
+    }
+   ]
+  },
+  {
+   "ref": "Deployment/kube-system/metrics-server",
+   "kind": "Deployment",
+   "namespace": "kube-system",
+   "name": "metrics-server",
+   "serviceAccount": "kube-system/metrics-server",
+   "automountToken": true,
+   "serviceAccountGrants": 5,
+   "privileged": false,
+   "hostPID": false,
+   "hostNetwork": false,
+   "hostIPC": false,
+   "capabilities": null,
+   "hostPaths": null,
+   "sensitiveHostPaths": null,
+   "onControlPlane": true,
+   "system": true,
+   "pods": [
+    {
+     "name": "metrics-server-7b9c9c4b9c-2r94s",
+     "node": "9ebe7f28cb8a"
+    }
+   ]
+  },
+  {
+   "ref": "Deployment/kube-system/traefik",
+   "kind": "Deployment",
+   "namespace": "kube-system",
+   "name": "traefik",
+   "serviceAccount": "kube-system/traefik",
+   "automountToken": true,
+   "serviceAccountGrants": 7,
+   "privileged": false,
+   "hostPID": false,
+   "hostNetwork": false,
+   "hostIPC": false,
+   "capabilities": null,
+   "hostPaths": null,
+   "sensitiveHostPaths": null,
+   "onControlPlane": true,
+   "system": true,
+   "pods": [
+    {
+     "name": "traefik-6f986b958c-654wr",
+     "node": "9ebe7f28cb8a"
+    }
+   ]
+  }
+ ],
+ "namespaces": [
+  {
+   "name": "default",
+   "psaEnforce": "",
+   "allowsPrivileged": true,
+   "networkPolicies": 0,
+   "clusterPolicy": false,
+   "system": false
+  },
+  {
+   "name": "kube-node-lease",
+   "psaEnforce": "",
+   "allowsPrivileged": true,
+   "networkPolicies": 0,
+   "clusterPolicy": false,
+   "system": true
+  },
+  {
+   "name": "kube-public",
+   "psaEnforce": "",
+   "allowsPrivileged": true,
+   "networkPolicies": 0,
+   "clusterPolicy": false,
+   "system": true
+  },
+  {
+   "name": "kube-system",
+   "psaEnforce": "",
+   "allowsPrivileged": true,
+   "networkPolicies": 0,
+   "clusterPolicy": false,
+   "system": true
+  }
+ ],
+ "nodes": [
+  {
+   "name": "9ebe7f28cb8a",
+   "controlPlane": true,
+   "addresses": [
+    "10.88.0.252",
+    "9ebe7f28cb8a"
+   ],
+   "kubeletVersion": "v1.34.1+k3s1"
+  }
+ ],
+ "components": null,
+ "secrets": null,
+ "services": [
+  {
+   "ref": "Service/default/kubernetes",
+   "namespace": "default",
+   "name": "kubernetes",
+   "type": "ClusterIP",
+   "external": false,
+   "ports": [
+    443
+   ],
+   "system": false
+  },
+  {
+   "ref": "Service/kube-system/kube-dns",
+   "namespace": "kube-system",
+   "name": "kube-dns",
+   "type": "ClusterIP",
+   "external": false,
+   "ports": [
+    53,
+    53,
+    9153
+   ],
+   "system": true
+  },
+  {
+   "ref": "Service/kube-system/metrics-server",
+   "namespace": "kube-system",
+   "name": "metrics-server",
+   "type": "ClusterIP",
+   "external": false,
+   "ports": [
+    443
+   ],
+   "system": true
+  },
+  {
+   "ref": "Service/kube-system/traefik",
+   "namespace": "kube-system",
+   "name": "traefik",
+   "type": "LoadBalancer",
+   "external": true,
+   "ports": [
+    80,
+    443
+   ],
+   "system": true
+  }
+ ],
+ "endpoints": null,
+ "requests": null,
+ "serviceAccounts": [
+  "default/default",
+  "kube-node-lease/default",
+  "kube-public/default",
+  "kube-system/attachdetach-controller",
+  "kube-system/certificate-controller",
+  "kube-system/clusterrole-aggregation-controller",
+  "kube-system/coredns",
+  "kube-system/cronjob-controller",
+  "kube-system/daemon-set-controller",
+  "kube-system/default",
+  "kube-system/deployment-controller",
+  "kube-system/disruption-controller",
+  "kube-system/endpoint-controller",
+  "kube-system/endpointslice-controller",
+  "kube-system/endpointslicemirroring-controller",
+  "kube-system/ephemeral-volume-controller",
+  "kube-system/expand-controller",
+  "kube-system/generic-garbage-collector",
+  "kube-system/helm-traefik",
+  "kube-system/helm-traefik-crd",
+  "kube-system/horizontal-pod-autoscaler",
+  "kube-system/job-controller",
+  "kube-system/legacy-service-account-token-cleaner",
+  "kube-system/local-path-provisioner-service-account",
+  "kube-system/metrics-server",
+  "kube-system/namespace-controller",
+  "kube-system/node-controller",
+  "kube-system/persistent-volume-binder",
+  "kube-system/pod-garbage-collector",
+  "kube-system/pv-protection-controller",
+  "kube-system/pvc-protection-controller",
+  "kube-system/replicaset-controller",
+  "kube-system/replication-controller",
+  "kube-system/resource-claim-controller",
+  "kube-system/resourcequota-controller",
+  "kube-system/root-ca-cert-publisher",
+  "kube-system/service-account-controller",
+  "kube-system/service-cidrs-controller",
+  "kube-system/statefulset-controller",
+  "kube-system/svclb",
+  "kube-system/token-cleaner",
+  "kube-system/traefik",
+  "kube-system/ttl-after-finished-controller",
+  "kube-system/ttl-controller",
+  "kube-system/validatingadmissionpolicy-status-controller",
+  "kube-system/volumeattributesclass-protection-controller"
+ ]
+}

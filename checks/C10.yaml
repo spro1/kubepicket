@@ -1,0 +1,17 @@
+id: C10
+title: "NodeRestriction admission plugin not enabled"
+severity: high
+input: apiserver
+match: >
+  !item.admissionPlugins.exists(p, p == 'NodeRestriction')
+mitre: ["lateral-movement"]
+owasp: ["K09"]
+remediation: "Add NodeRestriction to --enable-admission-plugins so a kubelet can only modify its own node and pods."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#noderestriction
+tests:
+  match:
+    - {"name": "kube-apiserver"}
+    - {"name": "kube-apiserver", "admissionPlugins": ["NamespaceLifecycle"]}
+  nomatch:
+    - {"name": "kube-apiserver", "admissionPlugins": ["NodeRestriction", "PodSecurity"]}

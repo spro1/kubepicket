@@ -1,0 +1,16 @@
+id: N05
+title: "kubelet lists pods without authentication (10250)"
+severity: critical
+input: endpoints
+match: >
+  item.kind == 'kubelet' && item.confirmed
+mitre: ["execution", "lateral-movement"]
+owasp: ["K09"]
+remediation: "In KubeletConfiguration set authentication.anonymous.enabled=false and authorization.mode=Webhook."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet", "confirmed": true}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "kubelet"}

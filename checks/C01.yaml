@@ -1,0 +1,17 @@
+id: C01
+title: "API server serves data without authentication"
+severity: critical
+input: endpoints
+match: >
+  item.kind == 'apiserver-insecure' || (item.kind == 'apiserver' && item.confirmed)
+mitre: ["initial-access"]
+owasp: ["K09"]
+remediation: "Set --anonymous-auth=false or remove the bindings of system:anonymous and system:unauthenticated. Close port 8080 and any kubectl proxy."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/authentication/#anonymous-requests
+tests:
+  match:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "apiserver", "confirmed": true}
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "apiserver-insecure"}
+  nomatch:
+    - {"ref": "Endpoint/10.0.0.1:10250", "host": "10.0.0.1", "port": 10250, "kind": "apiserver", "version": "v1.33.2"}

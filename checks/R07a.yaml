@@ -1,0 +1,17 @@
+id: R07a
+title: "RBAC escalation verbs (escalate, bind)"
+severity: critical
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['rbac.authorization.k8s.io', '*']) && item.verbs.exists(v, v in ['escalate', 'bind', '*']) && item.resources.exists(r, r in ['clusterroles', 'roles', '*'])
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Remove the verbs from the Role or narrow them with resourceNames."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["rbac.authorization.k8s.io"], "resources": ["clusterroles"], "verbs": ["bind"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["clusterroles"], "verbs": ["bind"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["rbac.authorization.k8s.io"], "resources": ["clusterroles"], "verbs": ["get"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

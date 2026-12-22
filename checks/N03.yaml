@@ -1,0 +1,17 @@
+id: N03
+title: "Management service exposed through NodePort or LoadBalancer"
+severity: medium
+input: services
+match: >
+  item.external && item.name.matches('(?i)(dashboard|grafana|prometheus|alertmanager|kibana|argocd|jenkins|rancher|longhorn|console|pgadmin|etcd|kubelet)')
+mitre: ["initial-access"]
+owasp: ["K06"]
+remediation: "Keep management UIs on ClusterIP and reach them through an authenticating proxy or port-forward. This check cannot tell whether the UI requires authentication."
+references:
+  - https://kubernetes.io/docs/concepts/services-networking/service/
+tests:
+  match:
+    - {"ref": "Service/mon/grafana", "name": "grafana", "type": "NodePort", "external": true}
+  nomatch:
+    - {"ref": "Service/mon/grafana", "name": "grafana", "type": "ClusterIP"}
+    - {"ref": "Service/shop/web", "name": "web", "type": "LoadBalancer", "external": true}

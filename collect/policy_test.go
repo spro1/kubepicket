@@ -1,0 +1,72 @@
+package collect
+
+import (
+	"os"
+	"strings"
+	"testing"
+
+	"sigs.k8s.io/yaml"
+)
+
+// The fixtures are the published samples of the Kyverno policy library (both policy kinds) and the Gatekeeper library.
+func load(t *testing.T, file string, edit func(string) string) podPolicy {
+	t.Helper()
+	b, err := os.ReadFile("testdata/" + file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var obj map[string]any
+	if err := yaml.Unmarshal([]byte(edit(string(b))), &obj); err != nil {
+		t.Fatal(err)
+	}
+	p, ok := readPolicy(obj)
+	if !ok {
+		p.denies = 0
+	}
+	return p
+}
+
+func same(s string) string { return s }
+
+func TestPolicyEngines(t *testing.T) {
+	// As published, the Kyverno samples only audit: they block nothing.
+	for _, f := range []string{"kyverno-disallow-privileged-containers.yaml", "vpol-disallow-privileged-containers.yaml"} {
+		if p := load(t, f, same); p.denies != 0 {
+			t.Errorf("%s is in audit mode but reads as enforcing", f)
+		}
+	}
+	enforce := func(s string) string {
+		return strings.Replace(strings.Replace(s, "validationFailureAction: Audit", "validationFailureAction: Enforce", 1), "- Audit", "- Deny", 1)
+	}
+	for prefix, engine := range map[string]string{"kyverno-": "Kyverno", "vpol-": "Kyverno"} {
+		var set []podPolicy
+		for _, n := range []string{"disallow-privileged-containers", "disallow-host-path"} {
+			set = append(set, load(t, prefix+n+".yaml", enforce))
+		}
+		if got := protects(set, "shop"); got != "" {
+			t.Errorf("%s: host namespaces are still allowed, yet shop reads as protected by %s", prefix, got)
+		}
+		set = append(set, load(t, prefix+"disallow-host-namespaces.yaml", enforce))
+		if got := protects(set, "shop"); got != engine {
+			t.Errorf("%s: all three denied, protects(shop) = %q", prefix, got)
+		}
+		if got := protects(set, "kube-system"); got != "" {
+			t.Errorf("%s: system namespaces are exempt by engine configuration, got %q", prefix, got)
+		}
+	}
+
+	gk := []podPolicy{load(t, "gk-privileged.yaml", same), load(t, "gk-hostfs.yaml", same), load(t, "gk-hostns.yaml", same)}
+	if got := protects(gk, "shop"); got != "Gatekeeper" {
+		t.Errorf("gatekeeper constraints deny by default: protects(shop) = %q", got)
+	}
+	dry := load(t, "gk-hostns.yaml", func(s string) string { return strings.Replace(s, "spec:", "spec:\n  enforcementAction: dryrun", 1) })
+	if got := protects([]podPolicy{gk[0], gk[1], dry}, "shop"); got != "" {
+		t.Errorf("a dryrun constraint must not count: %q", got)
+	}
+	excluded := load(t, "gk-hostns.yaml", func(s string) string {
+		return strings.Replace(s, "  match:", "  match:\n    excludedNamespaces: [\"sho*\"]", 1)
+	})
+	if got := protects([]podPolicy{gk[0], gk[1], excluded}, "shop"); got != "" {
+		t.Errorf("shop is excluded from one of the three: %q", got)
+	}
+}

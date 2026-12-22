@@ -1,0 +1,16 @@
+id: W01
+title: "Privileged container"
+severity: high
+input: workloads
+match: >
+  item.privileged
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "Remove privileged and add only the capabilities needed."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "DaemonSet/m/a", "privileged": true}
+  nomatch:
+    - {"ref": "Deployment/m/b"}

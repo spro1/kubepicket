@@ -1,0 +1,17 @@
+id: R01
+title: "Subject other than the defaults bound to cluster-admin"
+severity: high
+input: grants
+match: >
+  item.role == 'ClusterRole/cluster-admin' && item.namespace == ''
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Remove the cluster-admin binding and grant a Role with only the permissions needed."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/cluster-admin", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "dev", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/cluster-admin", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/view", "binding": "ClusterRoleBinding/x"}

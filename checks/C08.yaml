@@ -1,0 +1,16 @@
+id: C08
+title: "API server audit logging not configured"
+severity: medium
+input: apiserver
+match: >
+  !item.auditLog
+mitre: ["defense-evasion"]
+owasp: ["K10"]
+remediation: "Set --audit-policy-file and --audit-log-path (or an audit webhook)."
+references:
+  - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+tests:
+  match:
+    - {"name": "kube-apiserver"}
+  nomatch:
+    - {"name": "kube-apiserver", "auditLog": true}

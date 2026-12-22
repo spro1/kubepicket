@@ -1,0 +1,16 @@
+id: R12
+title: "Long-lived ServiceAccount token Secret"
+severity: medium
+input: secrets
+match: >
+  item.serviceAccount != ''
+mitre: ["credential-access"]
+owasp: ["K03"]
+remediation: "Delete the Secret and use short-lived tokens from the TokenRequest API."
+references:
+  - https://kubernetes.io/docs/concepts/security/service-accounts/
+tests:
+  match:
+    - {"ref": "Secret/ci/ci-bot-token", "namespace": "ci", "serviceAccount": "ci/ci-bot"}
+  nomatch:
+    - {"ref": "Secret/ci/x", "namespace": "ci"}

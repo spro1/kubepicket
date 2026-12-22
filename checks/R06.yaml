@@ -1,0 +1,17 @@
+id: R06
+title: "Permission to create pods or workloads (run as another service account; node escape where PSA is absent)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['', 'apps', 'batch', '*']) && item.verbs.exists(v, v in ['create', '*']) && item.resources.exists(r, r in ['pods', 'deployments', 'daemonsets', 'statefulsets', 'replicasets', 'replicationcontrollers', 'jobs', 'cronjobs', '*'])
+mitre: ["privilege-escalation"]
+owasp: ["K02"]
+remediation: "Limit workload creation to the namespaces that need it and enforce PSA baseline or stricter there."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["pods"], "verbs": ["create"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": ["apps"], "resources": ["deployments"], "verbs": ["*"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["pods"], "verbs": ["list"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

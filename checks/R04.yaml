@@ -1,0 +1,17 @@
+id: R04
+title: "Cluster-wide get/list/watch on secrets"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.namespace == '' && item.apiGroups.exists(g, g in ['', '*']) && item.verbs.exists(v, v in ['get', 'list', 'watch', '*']) && item.resources.exists(r, r in ['secrets', '*'])
+mitre: ["credential-access"]
+owasp: ["K02"]
+remediation: "Narrow Secret access to a Role in the namespaces that need it and set resourceNames."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["secrets"], "verbs": ["list"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "dev", "apiGroups": [""], "resources": ["secrets"], "verbs": ["list"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+    - {"subject": "ServiceAccount/ci/ci-bot", "namespace": "", "apiGroups": [""], "resources": ["configmaps"], "verbs": ["list"], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

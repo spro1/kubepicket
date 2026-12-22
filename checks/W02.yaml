@@ -1,0 +1,17 @@
+id: W02
+title: "hostPID, hostNetwork or hostIPC in use"
+severity: high
+input: workloads
+match: >
+  item.hostPID || item.hostNetwork || item.hostIPC
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "Turn off host namespace sharing."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "Pod/m/a", "hostPID": true}
+    - {"ref": "Pod/m/b", "hostNetwork": true}
+  nomatch:
+    - {"ref": "Pod/m/c"}

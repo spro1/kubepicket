@@ -1,0 +1,17 @@
+id: W08
+title: "Container may run as root (neither runAsNonRoot nor a non-zero runAsUser is set)"
+severity: medium
+input: workloads
+match: >
+  item.runsAsRoot
+aggregate: true
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "Set runAsNonRoot: true, or a non-zero runAsUser, in the pod or container securityContext."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "Deployment/app/web", "runsAsRoot": true}
+  nomatch:
+    - {"ref": "Deployment/app/web"}

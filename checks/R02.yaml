@@ -1,0 +1,16 @@
+id: R02
+title: "Permissions bound to system:anonymous or system:unauthenticated"
+severity: critical
+input: grants
+match: >
+  item.subject in ['User/system:anonymous', 'Group/system:unauthenticated']
+mitre: ["initial-access"]
+owasp: ["K02", "K09"]
+remediation: "Remove bindings to anonymous subjects."
+references:
+  - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+tests:
+  match:
+    - {"subject": "Group/system:unauthenticated", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}
+  nomatch:
+    - {"subject": "Group/system:authenticated", "namespace": "", "apiGroups": [""], "resources": [], "verbs": [], "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x"}

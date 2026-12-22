@@ -1,0 +1,132 @@
+{
+ "schemaVersion": "1",
+ "toolVersion": "dev",
+ "clusterUID": "",
+ "clusterVersion": "v1.37.0",
+ "context": "10.89.1.51",
+ "mode": "remote",
+ "collectedAt": "2026-12-22T04:37:41.291265075Z",
+ "collected": {
+  "endpoints": "ok"
+ },
+ "grants": null,
+ "workloads": null,
+ "namespaces": null,
+ "nodes": null,
+ "components": null,
+ "secrets": null,
+ "services": null,
+ "endpoints": [
+  {
+   "ref": "Endpoint/10.89.1.51:10250",
+   "host": "10.89.1.51",
+   "port": 10250,
+   "kind": "kubelet",
+   "version": "",
+   "confirmed": false
+  },
+  {
+   "ref": "Endpoint/10.89.1.51:2379",
+   "host": "10.89.1.51",
+   "port": 2379,
+   "kind": "etcd",
+   "version": "",
+   "confirmed": false
+  },
+  {
+   "ref": "Endpoint/10.89.1.51:6443",
+   "host": "10.89.1.51",
+   "port": 6443,
+   "kind": "apiserver",
+   "version": "v1.37.0",
+   "confirmed": true
+  }
+ ],
+ "requests": [
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:443",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:6443",
+   "status": 1
+  },
+  {
+   "level": "L1",
+   "method": "GET",
+   "url": "https://10.89.1.51:6443/version",
+   "status": 200
+  },
+  {
+   "level": "L2",
+   "method": "GET",
+   "url": "https://10.89.1.51:6443/api/v1/namespaces?limit=1",
+   "status": 403
+  },
+  {
+   "level": "L2",
+   "method": "GET",
+   "url": "https://10.89.1.51:6443/api/v1/pods?limit=1",
+   "status": 200
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:8443",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:8080",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:8001",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:10250",
+   "status": 1
+  },
+  {
+   "level": "L2",
+   "method": "GET",
+   "url": "https://10.89.1.51:10250/pods",
+   "status": 401
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:10255",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "CONNECT",
+   "url": "tcp://10.89.1.51:2379",
+   "status": 1
+  },
+  {
+   "level": "L1",
+   "method": "GET",
+   "url": "https://10.89.1.51:2379/version",
+   "status": 0
+  },
+  {
+   "level": "L1",
+   "method": "GET",
+   "url": "http://10.89.1.51:2379/version",
+   "status": 0
+  }
+ ],
+ "serviceAccounts": null
+}

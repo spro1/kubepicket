@@ -1,0 +1,17 @@
+id: R17
+title: "Permission to modify admission webhook configurations (rewrite or wave through every new pod)"
+severity: high
+input: grants
+match: >
+  !item.wildcard && item.apiGroups.exists(g, g in ['admissionregistration.k8s.io', '*']) && item.verbs.exists(v, v in ['create', 'update', 'patch', 'delete', '*']) && item.resources.exists(r, r in ['mutatingwebhookconfigurations', 'validatingwebhookconfigurations', '*'])
+mitre: ["privilege-escalation", "defense-evasion"]
+owasp: ["K02", "K04"]
+remediation: "Leave webhook configurations to the operator that owns them; name them in resourceNames."
+references:
+  - https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+tests:
+  match:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": ["admissionregistration.k8s.io"], "resources": ["mutatingwebhookconfigurations"], "verbs": ["patch"]}
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": ["admissionregistration.k8s.io"], "resources": ["validatingwebhookconfigurations"], "verbs": ["delete"]}
+  nomatch:
+    - {"subject": "ServiceAccount/ci/ci-bot", "role": "ClusterRole/x", "binding": "ClusterRoleBinding/x", "namespace": "", "apiGroups": ["admissionregistration.k8s.io"], "resources": ["mutatingwebhookconfigurations"], "verbs": ["get", "list", "watch"]}
