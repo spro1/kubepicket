@@ -12,6 +12,9 @@ rules:
   - {apiGroups: [""], resources: [services], verbs: [get, list]}
   # Which workloads are published outside the cluster. Without it only NodePort and LoadBalancer Services count.
   - {apiGroups: [networking.k8s.io], resources: [ingresses], verbs: [get, list]}
+  # Routes that publish a Service the way an Ingress does. Unused where Gateway API or Istio is not installed.
+  - {apiGroups: [gateway.networking.k8s.io], resources: [httproutes, grpcroutes], verbs: [get, list]}
+  - {apiGroups: [networking.istio.io], resources: [virtualservices], verbs: [get, list]}
   # N01: only metadata of network policies is read. The Cilium and Calico lines are unused where those are not installed.
   - {apiGroups: [networking.k8s.io], resources: [networkpolicies], verbs: [get, list]}
   - {apiGroups: [cilium.io], resources: [ciliumnetworkpolicies, ciliumclusterwidenetworkpolicies], verbs: [get, list]}

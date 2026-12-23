@@ -192,6 +192,9 @@ func (r *Report) Table(w io.Writer, minSeverity string, maxPaths int) {
 		if len(p.Exposed) > 0 {
 			fmt.Fprintln(w, "      "+r.t("reachable from outside the cluster: %s", strings.Join(p.Exposed, ", ")))
 		}
+		if p.Verified != "" {
+			fmt.Fprintln(w, "      "+r.t("permissions checked with the API server: %s", p.Verified))
+		}
 		for _, e := range p.Edges {
 			via := e.Type
 			if e.Check != "" {

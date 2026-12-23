@@ -27,7 +27,7 @@ needs the compound reasoning RBAC requires (`bind` is harmless without the right
 
 | Mode | Assumes | Reads |
 | --- | --- | --- |
-| kubeconfig | a read-only auditor | RBAC, workloads, namespaces, nodes, Services, Ingresses, static pod flags, kubelet config |
+| kubeconfig | a read-only auditor | RBAC, workloads, namespaces, nodes, Services, Ingresses, Gateway API routes, Istio VirtualServices, static pod flags, kubelet config |
 | pod | one pod is compromised | SelfSubjectRulesReview for the mounted token, `/proc` for the container's own isolation, the node's ports |
 | remote | an outsider without credentials | a fixed list of ports on hosts you name |
 
@@ -53,7 +53,7 @@ contains every edge; `--all` shows the paths that start from system components.
 ## Safety principles
 
 1. Read-only. A transport guard refuses anything but GET before it is sent. The one exception is the
-   pod mode's SelfSubjectRulesReview, which the API only answers to a POST.
+   pod mode's SelfSubjectRulesReview and `--verify`'s SubjectAccessReview, which the API only answers to a POST.
 2. Secret values are never requested. With `--include-secrets` only object metadata is asked for, and
    the guard refuses any other request for Secrets.
 3. No exploitation: no command execution, no resource creation, no reuse of a token that was found.
@@ -83,8 +83,13 @@ host namespaces there. Policies are recognized by the fields they mention (teste
 published Kyverno and Gatekeeper sample libraries), not evaluated. Audit-mode policies, policies
 scoped by label selectors and system namespaces never count. `--ignore-policies` gives the strict view.
 
+`--verify` asks the API server (SubjectAccessReview) whether the permissions behind each path
+really hold and marks the path `confirmed` or `denied`. It is the second and last write-shaped
+request kubepicket can send, only on request; the server answers it and stores nothing. It confirms
+that RBAC was read correctly, not that the technique built on the permission works.
+
 Known limits: group membership and permissions granted outside RBAC are invisible; Kubernetes
-ValidatingAdmissionPolicy is not read; Gateway API routes are not followed for
-exposure; pod mode reviews permissions per namespace.
+ValidatingAdmissionPolicy is not read; every Gateway and Ingress is taken as reachable from outside,
+including internal-only ones; pod mode reviews permissions per namespace.
 
 Out of scope: image CVE scanning, full CIS compliance, runtime detection, admission control.

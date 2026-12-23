@@ -346,7 +346,8 @@ type Path struct {
 	From        string   `json:"from"`
 	Target      string   `json:"target"`
 	Tier        int      `json:"tier"`
-	Exposed     []string `json:"exposed,omitempty"` // Services that publish the starting workload outside the cluster
+	Exposed     []string `json:"exposed,omitempty"`  // Services that publish the starting workload outside the cluster
+	Verified    string   `json:"verified,omitempty"` // --verify: "confirmed", or "denied: ..." when the API server disagrees
 	Edges       []*Edge  `json:"edges"`
 }
 

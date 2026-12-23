@@ -7,7 +7,7 @@ Do not open a public issue. You will get an answer within 7 days, and a fix or a
 
 In scope:
 
-- kubepicket sending anything other than a GET (the pod mode's SelfSubjectRulesReview is the one documented exception)
+- kubepicket sending anything other than a GET (the documented exceptions: pod mode's SelfSubjectRulesReview, and SubjectAccessReview with `--verify`)
 - kubepicket requesting or storing Secret values, tokens or other credentials
 - a check or data file that makes kubepicket run code or contact a host that was not given as a target
 - output (report, snapshot) that leaks credentials

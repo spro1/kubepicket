@@ -52,11 +52,11 @@ func main() {
 }
 
 type options struct {
-	kubeconfig, kctx, remote, namespaces, baseline, cveFeed, from, to string
-	only                                                              []string        // --namespace
-	ignore                                                            map[string]bool // fingerprints accepted in the config file
-	secrets, pod, active, yes, all, nodeConfigz, ignorePolicies       bool
-	checks                                                            []*check.Check
+	kubeconfig, kctx, remote, namespaces, baseline, cveFeed, from, to   string
+	only                                                                []string        // --namespace
+	ignore                                                              map[string]bool // fingerprints accepted in the config file
+	secrets, pod, active, yes, all, nodeConfigz, ignorePolicies, verify bool
+	checks                                                              []*check.Check
 }
 
 // run returns the exit code: 0 ok, 1 --fail-on matched, 2 error.
@@ -79,6 +79,7 @@ func run(args []string, out io.Writer) (int, error) {
 	fs.BoolVar(&o.yes, "yes", false, "skip the --remote authorization question")
 	fs.StringVar(&o.baseline, "baseline", "", "earlier JSON report; findings in it are reported as SUPPRESSED")
 	fs.StringVar(&o.cveFeed, "cve-feed", "", "CVE data file to use instead of the embedded one (see hack/cvegen)")
+	fs.BoolVar(&o.verify, "verify", false, "ask the API server to confirm the permissions behind each path (sends SubjectAccessReview requests; nothing is stored)")
 	fs.BoolVar(&o.ignorePolicies, "ignore-policies", false, "judge namespaces by Pod Security Admission only, as if Kyverno and Gatekeeper policies were absent")
 	fs.BoolVar(&o.all, "all", false, "also show paths that start from system components")
 	fs.StringVar(&o.from, "from", "", "paths: start subject (e.g. ServiceAccount/ci/ci-bot)")
@@ -253,6 +254,14 @@ func run(args []string, out io.Writer) (int, error) {
 	if err != nil {
 		return 2, err
 	}
+	if o.verify {
+		if len(pos) > 0 || o.pod || o.remote != "" {
+			return 2, fmt.Errorf("--verify needs a live kubeconfig scan")
+		}
+		if err := o.verifyPaths(s, r); err != nil {
+			return 2, err
+		}
+	}
 	if cmd == "paths" {
 		r.Findings = nil
 	}
@@ -263,6 +272,45 @@ func run(args []string, out io.Writer) (int, error) {
 		return 1, nil
 	}
 	return 0, nil
+}
+
+// verifyPaths marks each path whose RBAC steps the API server confirms or denies.
+func (o *options) verifyPaths(s *snapshot.Snapshot, r *report.Report) error {
+	behind := func(e *graph.Edge) (l []snapshot.Grant) {
+		for _, g := range s.Grants {
+			if g.Binding == e.Cause && g.Subject == e.From {
+				l = append(l, g)
+			}
+		}
+		return l
+	}
+	var ask []snapshot.Grant
+	seen := map[string]bool{}
+	for _, p := range r.Paths {
+		for _, e := range p.Edges {
+			if k := e.From + "|" + e.Cause; !seen[k] {
+				seen[k] = true
+				ask = append(ask, behind(e)...)
+			}
+		}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	denied, err := collect.Verify(ctx, o.kubeconfig, o.kctx, ask)
+	if err != nil {
+		return err
+	}
+	for i := range r.Paths {
+		for _, e := range r.Paths[i].Edges {
+			if what, no := denied[e.From+"|"+e.Cause]; no {
+				r.Paths[i].Verified = "denied: " + strings.TrimPrefix(e.From, "ServiceAccount/") + " may not " + what
+				break
+			} else if len(behind(e)) > 0 {
+				r.Paths[i].Verified = "confirmed"
+			}
+		}
+	}
+	return nil
 }
 
 // load reads the given snapshot files, or the cluster when there are none.

@@ -33,14 +33,19 @@ import (
 // and Secrets may only be requested as metadata so their values never leave the API server.
 // The one exception is the pod mode's question "what may I do", which the API only answers to a POST.
 type Guard struct {
-	RT         http.RoundTripper
-	SelfReview bool
+	RT           http.RoundTripper
+	SelfReview   bool // pod mode
+	AccessReview bool // --verify
 }
 
-const selfReview = "/apis/authorization.k8s.io/v1/selfsubjectrulesreviews"
+const (
+	selfReview   = "/apis/authorization.k8s.io/v1/selfsubjectrulesreviews"
+	accessReview = "/apis/authorization.k8s.io/v1/subjectaccessreviews"
+)
 
 func (g Guard) RoundTrip(r *http.Request) (*http.Response, error) {
-	if g.SelfReview && r.Method == http.MethodPost && r.URL.Path == selfReview {
+	// Reviews are questions: the API server answers them and stores nothing.
+	if r.Method == http.MethodPost && ((g.SelfReview && r.URL.Path == selfReview) || (g.AccessReview && r.URL.Path == accessReview)) {
 		return g.RT.RoundTrip(r)
 	}
 	if r.Method != http.MethodGet {
@@ -68,7 +73,7 @@ type collector struct {
 	cluster  bool              // a cluster-wide network policy exists
 	noToken  map[string]bool   // service accounts ("ns/name") with automountServiceAccountToken: false
 	external []external        // selectors of Services published outside the cluster
-	ingress  map[string]string // "ns/service" -> the Ingress that routes to it
+	ingress  map[string]string // "ns/service" -> the Ingress or route that sends outside traffic to it
 	engines  []podPolicy       // enforcing Kyverno and Gatekeeper policies about node access
 }
 
@@ -187,11 +192,26 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 	for _, gvr := range clusterPolicies {
 		steps = append(steps, step{coll: "network", optional: true, list: meta(gvr), each: func(runtime.Object) { c.cluster = true }})
 	}
-	// Policy engines other than Pod Security Admission. Reading them needs the dynamic client: their kinds are CRDs.
+	// Routes and policy engines are CRDs, read through the dynamic client.
 	dc, err := dynamic.NewForConfig(cfg)
 	if err != nil {
 		return nil, err
 	}
+	// Routes go first: like Ingresses, they must be known before the Services they point at.
+	var routes []step
+	for _, gvr := range routeKinds {
+		routes = append(routes, step{coll: "routes", optional: true,
+			list: func(ctx context.Context, o metav1.ListOptions) (runtime.Object, error) {
+				return dc.Resource(gvr).List(ctx, o)
+			},
+			each: func(o runtime.Object) {
+				ref, services := routeBackends(o.(*unstructured.Unstructured).Object)
+				for _, s := range services {
+					c.ingress[s] = ref
+				}
+			}})
+	}
+	steps = slices.Concat(routes, steps)
 	engines := []schema.GroupVersionResource{
 		{Group: "kyverno.io", Version: "v1", Resource: "clusterpolicies"},
 		{Group: "kyverno.io", Version: "v1", Resource: "policies"},

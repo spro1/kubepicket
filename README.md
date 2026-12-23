@@ -57,6 +57,7 @@ kubepicket scan --node-configz                         # read every kubelet's li
 kubepicket scan --format html -o report.html           # also: json, markdown, sarif, junit, mermaid, dot
 kubepicket scan --namespace shop,payments              # only what belongs to these namespaces
 kubepicket explain R06                                 # what a check looks for and how to fix it
+kubepicket scan --verify                               # have the API server confirm the permissions behind each path
 kubepicket scan --ignore-policies                      # trust Pod Security Admission only, not Kyverno or Gatekeeper
 kubepicket scan --baseline report.json --fail-on high  # CI: fail only on new high findings
 kubepicket collect -o snap.json                        # collect in an air-gapped site ...
@@ -94,7 +95,8 @@ Try it on a deliberately vulnerable cluster: `make demo`, then `make demo-clean`
 ## Safety
 
 - Every request to the Kubernetes API passes a transport guard that refuses anything but GET
-  before it is sent. The one exception is pod mode's SelfSubjectRulesReview.
+  before it is sent. The exceptions are two review requests the API only answers to a POST and never stores:
+  pod mode's SelfSubjectRulesReview, and SubjectAccessReview when you pass `--verify`.
 - Secrets are not read. With `--include-secrets` only the metadata of service account token
   Secrets is requested. RBAC has no metadata-only permission, so the role in
   [deploy/clusterrole-secrets.yaml](deploy/clusterrole-secrets.yaml) could read values; the guard is what
@@ -126,6 +128,9 @@ To add one, see [docs/checks.md](docs/checks.md). `--checks-dir` loads checks fr
 ## Limits
 
 - Group membership lives outside the cluster (OIDC, certificates) and is not visible.
+- A workload counts as exposed when a NodePort or LoadBalancer Service, an Ingress, a Gateway API
+  HTTPRoute or GRPCRoute, or an Istio VirtualService bound to a gateway reaches it. Whether that
+  gateway is itself internal-only is not checked.
 - Permissions granted outside RBAC (EKS access entries, GKE IAM) are not visible.
 - Kyverno policies (ClusterPolicy, Policy, ValidatingPolicy) and Gatekeeper constraints are recognized by
   the fields they mention, not evaluated rule by rule. A namespace counts as protected only when
