@@ -252,3 +252,39 @@ func TestPersistentVolumeBypassesPodSecurity(t *testing.T) {
 		t.Errorf("PV + claim + pod: %+v", r.Paths)
 	}
 }
+
+// A workload that runs an add-on version with known vulnerabilities leads its tier, after exposed ones.
+func TestVulnerableWorkloadsComeNext(t *testing.T) {
+	s := demo()
+	for i := range s.Workloads {
+		s.Workloads[i].Privileged = true
+	}
+	n := len(s.Workloads)
+	if n < 3 {
+		t.Skip("demo snapshot has fewer than three workloads")
+	}
+	exposed, vuln := &s.Workloads[n-1], &s.Workloads[n-2]
+	exposed.ExposedBy = []string{"Service/x/y"}
+	s.CVEs = append(s.CVEs, snapshot.CVE{ID: "argo-cd@v3.0.0", Severity: "critical", IDs: []string{"CVE-1", "CVE-2"}, Workloads: []string{vuln.Ref}},
+		snapshot.CVE{ID: "CVE-9", Component: "kube-apiserver"})
+	r, _ := Build(s).Analyze("", "", true)
+	var tier1 []Path
+	for _, p := range r.Paths {
+		if p.Tier == 1 {
+			tier1 = append(tier1, p)
+		}
+	}
+	if len(tier1) < 3 || tier1[0].From != exposed.Ref {
+		t.Fatalf("exposed first: %+v", tier1)
+	}
+	var second *Path
+	for i := range tier1 {
+		if tier1[i].From != exposed.Ref {
+			second = &tier1[i]
+			break
+		}
+	}
+	if second.From != vuln.Ref || len(second.Vulnerable) != 1 || second.Vulnerable[0] != "argo-cd@v3.0.0 (2 known, critical)" {
+		t.Errorf("vulnerable workload should follow: %+v", second)
+	}
+}

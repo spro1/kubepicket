@@ -40,7 +40,8 @@ is reported as UNKNOWN. Snapshots of one cluster from different modes merge into
 - **Targets**: `cluster-admin`, `node-root`, `all-secrets`.
 - **Entries**: anonymous and any authenticated user (tier 0), running workloads (tier 1), service
   accounts no pod uses (tier 2). Workloads published by a NodePort or LoadBalancer Service or an
-  Ingress are listed first within their tier.
+  Ingress are listed first within their tier, then workloads that run an add-on version with known
+  vulnerabilities: a way in from outside and a known flaw make the likelier foothold.
 - **Scope nodes** (`all pods of namespace X`, `any node`, ...) keep the graph at subjects + objects
   edges instead of subjects x objects.
 - **Every edge names its cause**: the binding, workload, namespace, Secret or component to change.

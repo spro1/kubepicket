@@ -31,11 +31,12 @@ type Edge struct {
 
 // Entry is an attacker foothold. A workload is one entry with all its pods as start nodes.
 type Entry struct {
-	Label   string
-	Nodes   []string
-	Tier    int      // 0 unauthenticated/any authenticated user, 1 running workload, 2 unused service account
-	System  bool     // ships with the cluster; hidden unless asked for
-	Exposed []string // Services that publish this workload outside the cluster
+	Label      string
+	Nodes      []string
+	Tier       int      // 0 unauthenticated/any authenticated user, 1 running workload, 2 unused service account
+	System     bool     // ships with the cluster; hidden unless asked for
+	Exposed    []string // Services that publish this workload outside the cluster
+	Vulnerable []string // add-on versions with known vulnerabilities that this workload runs
 }
 
 type Graph struct {
@@ -127,10 +128,16 @@ func Build(s *snapshot.Snapshot) *Graph {
 	for _, sa := range s.ServiceAccounts {
 		sas[sa] = true
 	}
+	vulnerable := map[string][]string{} // workload -> add-on versions with known vulnerabilities
+	for _, c := range s.CVEs {
+		for _, w := range c.Workloads {
+			vulnerable[w] = append(vulnerable[w], fmt.Sprintf("%s (%d known, %s)", c.ID, len(c.IDs), c.Severity))
+		}
+	}
 	used := map[string]bool{}
 	for _, w := range s.Workloads {
 		sas[w.ServiceAccount] = true
-		e := Entry{Label: w.Ref, Tier: 1, System: w.System, Exposed: w.ExposedBy}
+		e := Entry{Label: w.Ref, Tier: 1, System: w.System, Exposed: w.ExposedBy, Vulnerable: vulnerable[w.Ref]}
 		for _, p := range w.Pods {
 			pod := "Pod/" + w.Namespace + "/" + p.Name
 			e.Nodes = append(e.Nodes, pod)
@@ -346,8 +353,9 @@ type Path struct {
 	From        string   `json:"from"`
 	Target      string   `json:"target"`
 	Tier        int      `json:"tier"`
-	Exposed     []string `json:"exposed,omitempty"`  // Services that publish the starting workload outside the cluster
-	Verified    string   `json:"verified,omitempty"` // --verify: "confirmed", or "denied: ..." when the API server disagrees
+	Exposed     []string `json:"exposed,omitempty"`    // Services that publish the starting workload outside the cluster
+	Vulnerable  []string `json:"vulnerable,omitempty"` // add-on versions with known vulnerabilities the starting workload runs
+	Verified    string   `json:"verified,omitempty"`   // --verify: "confirmed", or "denied: ..." when the API server disagrees
 	Edges       []*Edge  `json:"edges"`
 }
 
@@ -434,7 +442,7 @@ func (g *Graph) Analyze(from, to string, all bool) (Result, error) {
 			for _, ed := range edges {
 				ids = append(ids, ed.To)
 			}
-			r.Paths = append(r.Paths, Path{From: e.Label, Target: t, Tier: e.Tier, Exposed: e.Exposed, Edges: edges,
+			r.Paths = append(r.Paths, Path{From: e.Label, Target: t, Tier: e.Tier, Exposed: e.Exposed, Vulnerable: e.Vulnerable, Edges: edges,
 				Fingerprint: fmt.Sprintf("%x", sha256.Sum256([]byte(strings.Join(ids, ">"))))[:12]})
 			hits = append(hits, hit{e, t})
 			if t == ClusterAdmin { // lesser targets add nothing once cluster-admin is reachable
@@ -453,6 +461,9 @@ func (g *Graph) Analyze(from, to string, all bool) (Result, error) {
 		}
 		if (len(a.Exposed) > 0) != (len(b.Exposed) > 0) { // a workload reachable from outside is the likelier foothold
 			return len(a.Exposed) > 0
+		}
+		if (len(a.Vulnerable) > 0) != (len(b.Vulnerable) > 0) { // and so is one with a known way in
+			return len(a.Vulnerable) > 0
 		}
 		return len(a.Edges) < len(b.Edges)
 	})

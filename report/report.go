@@ -192,6 +192,9 @@ func (r *Report) Table(w io.Writer, minSeverity string, maxPaths int) {
 		if len(p.Exposed) > 0 {
 			fmt.Fprintln(w, "      "+r.t("reachable from outside the cluster: %s", strings.Join(p.Exposed, ", ")))
 		}
+		if len(p.Vulnerable) > 0 {
+			fmt.Fprintln(w, "      "+r.t("runs a version with known vulnerabilities: %s", strings.Join(p.Vulnerable, ", ")))
+		}
 		if p.Verified != "" {
 			fmt.Fprintln(w, "      "+r.t("permissions checked with the API server: %s", p.Verified))
 		}

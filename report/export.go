@@ -177,6 +177,9 @@ func (r *Report) Markdown(w io.Writer, minSeverity string) {
 		if len(p.Exposed) > 0 {
 			fmt.Fprintf(w, " · %s", r.t("reachable from outside the cluster: %s", strings.Join(p.Exposed, ", ")))
 		}
+		if len(p.Vulnerable) > 0 {
+			fmt.Fprintf(w, " · %s", r.t("runs a version with known vulnerabilities: %s", strings.Join(p.Vulnerable, ", ")))
+		}
 		if p.Verified != "" {
 			fmt.Fprintf(w, " · %s", r.t("permissions checked with the API server: %s", p.Verified))
 		}
