@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/spro1/kubepicket/check"
+	"github.com/spro1/kubepicket/graph"
 )
 
 // SARIF writes OPEN findings as SARIF 2.1.0. Cluster objects have no file, so each gets a
@@ -125,9 +126,9 @@ body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding
 h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem;border-bottom:1px solid #ccc}h3{font-size:1rem}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e5e5;vertical-align:top}
 ol.path{list-style:none;padding:0;margin:.3rem 0 1rem}ol.path li{padding:.15rem 0 .15rem 1rem;border-left:3px solid #999}
-.via{color:#555;font-size:.85em}code{font-size:.85em;word-break:break-all}
+.via{color:#555;font-size:.85em}.mark{margin:.1rem 0;font-size:.9em;color:#555}h3{margin-bottom:.2rem}code{font-size:.85em;word-break:break-all}
 .sev{font-weight:600;white-space:nowrap}.critical{color:#a40000}.high{color:#b34700}.medium{color:#6b5900}.low,.unknown{color:#444}
-@media(prefers-color-scheme:dark){body{background:#161616;color:#e8e8e8}th,td{border-color:#333}.via{color:#aaa}
+@media(prefers-color-scheme:dark){body{background:#161616;color:#e8e8e8}th,td{border-color:#333}.via,.mark{color:#aaa}
 .critical{color:#ff8a80}.high{color:#ffb074}.medium{color:#e6d36a}.low,.unknown{color:#bbb}}
 </style></head><body>
 <h1>{{t "kubepicket report: %s" .Cluster.Context}}</h1>
@@ -135,7 +136,7 @@ ol.path{list-style:none;padding:0;margin:.3rem 0 1rem}ol.path li{padding:.15rem 
 <p>Critical {{index .Summary "critical"}} · High {{index .Summary "high"}} · Medium {{index .Summary "medium"}} · Low {{index .Summary "low"}} · Unknown {{index .Summary "unknown"}} · {{t "suppressed"}} {{index .Summary "suppressed"}}</p>
 <h2>{{t "Privilege escalation paths"}} ({{len .Paths}}{{if .Hidden}}, {{t "hidden system paths"}} {{.Hidden}}{{end}})</h2>
 {{range .Paths}}<h3>{{.ID}} {{label .From}} → {{label .Target}} ({{t "%d steps" (len .Edges)}})</h3>
-<ol class="path"><li>{{label .From}}</li>{{range .Edges}}<li><span class="via">{{.Type}}{{if .Check}} ({{.Check}}){{end}} →</span> {{label .To}}</li>{{end}}</ol>
+{{range marks .}}<p class="mark">{{.}}</p>{{end}}<ol class="path"><li>{{label .From}}</li>{{range .Edges}}<li><span class="via">{{.Type}}{{if .Check}} ({{.Check}}){{end}} →</span> {{label .To}}</li>{{end}}</ol>
 {{else}}<p>{{t "none"}}</p>{{end}}
 {{if .Chokes}}<h2>{{t "Cut here first"}}</h2>
 <table><tr><th>{{t "Object"}}</th><th>{{t "Paths with no other route"}}</th><th>{{t "Fix"}}</th></tr>
@@ -145,7 +146,7 @@ ol.path{list-style:none;padding:0;margin:.3rem 0 1rem}ol.path li{padding:.15rem 
 {{range .Findings}}{{if ne .Status "SUPPRESSED"}}<tr>
 <td class="sev {{if eq .Status "UNKNOWN"}}unknown{{else}}{{.Severity}}{{end}}">{{if eq .Status "UNKNOWN"}}UNKNOWN{{else}}{{upper .Severity}}{{end}}</td>
 <td>{{.Check}}<br>{{range .Paths}}{{.}} {{end}}</td>
-<td><strong>{{.Title}}</strong><br>{{label .Subject}}{{if .Resource}} ← {{label .Resource}}{{end}}<br><code>{{.Evidence}}</code></td>
+<td><strong>{{.Title}}</strong><br>{{label .Subject}}{{if .AddOn}} ({{t "add-on: %s" .AddOn}}){{end}}{{if .Resource}} ← {{label .Resource}}{{end}}<br><code>{{.Evidence}}</code></td>
 <td>{{.Remediation}}{{if .Reproduce}}<br><code>{{.Reproduce}}</code>{{end}}</td></tr>{{end}}{{end}}</table>
 {{if .Requests}}<h2>{{t "Network probes sent"}} ({{len .Requests}})</h2>
 <table>{{range .Requests}}<tr><td>{{.Level}}</td><td>{{.Method}}</td><td><code>{{.URL}}</code></td><td>{{.Status}}</td></tr>{{end}}</table>{{end}}
@@ -153,8 +154,25 @@ ol.path{list-style:none;padding:0;margin:.3rem 0 1rem}ol.path li{padding:.15rem 
 `
 
 // HTML writes a single self-contained page: no script, no network request.
+// marks are what a reader should know about where a path starts, for the formats that put them on one line.
+func (r *Report) marks(p graph.Path) (out []string) {
+	if len(p.Exposed) > 0 {
+		out = append(out, r.t("reachable from outside the cluster: %s", strings.Join(p.Exposed, ", ")))
+	}
+	if p.AddOn != "" {
+		out = append(out, r.t("add-on: %s", p.AddOn))
+	}
+	if len(p.Vulnerable) > 0 {
+		out = append(out, r.t("runs a version with known vulnerabilities: %s", strings.Join(p.Vulnerable, ", ")))
+	}
+	if p.Verified != "" {
+		out = append(out, r.t("permissions checked with the API server: %s", p.Verified))
+	}
+	return out
+}
+
 func (r *Report) HTML(w io.Writer) error {
-	tpl, err := template.New("r").Funcs(template.FuncMap{"label": r.Label, "hint": r.hint, "upper": strings.ToUpper, "t": r.t}).Parse(page)
+	tpl, err := template.New("r").Funcs(template.FuncMap{"label": r.Label, "hint": r.hint, "upper": strings.ToUpper, "t": r.t, "marks": r.marks}).Parse(page)
 	if err != nil {
 		return err
 	}
@@ -174,17 +192,8 @@ func (r *Report) Markdown(w io.Writer, minSeverity string) {
 	fmt.Fprintf(w, "\n## %s (%d)\n\n", r.t("Privilege escalation paths"), len(r.Paths))
 	for _, p := range r.Paths {
 		fmt.Fprintf(w, "- **%s** %s → **%s**", p.ID, cell(r.Label(p.From)), r.Label(p.Target))
-		if len(p.Exposed) > 0 {
-			fmt.Fprintf(w, " · %s", r.t("reachable from outside the cluster: %s", strings.Join(p.Exposed, ", ")))
-		}
-		if p.AddOn != "" {
-			fmt.Fprintf(w, " · %s", r.t("add-on: %s", p.AddOn))
-		}
-		if len(p.Vulnerable) > 0 {
-			fmt.Fprintf(w, " · %s", r.t("runs a version with known vulnerabilities: %s", strings.Join(p.Vulnerable, ", ")))
-		}
-		if p.Verified != "" {
-			fmt.Fprintf(w, " · %s", r.t("permissions checked with the API server: %s", p.Verified))
+		for _, m := range r.marks(p) {
+			fmt.Fprintf(w, " · %s", m)
 		}
 		fmt.Fprintln(w)
 		for _, e := range p.Edges {

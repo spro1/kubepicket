@@ -1,6 +1,7 @@
 package report
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/spro1/kubepicket/check"
@@ -44,5 +45,21 @@ func TestAddOnLabel(t *testing.T) {
 	}, graph.Result{Paths: []graph.Path{{From: "Deployment/velero/velero"}, {From: "Deployment/shop/web"}}})
 	if r.Findings[0].AddOn != "velero" || r.Findings[1].AddOn != "" || r.Paths[0].AddOn != "velero" || r.Paths[1].AddOn != "" {
 		t.Errorf("findings %q %q paths %q %q", r.Findings[0].AddOn, r.Findings[1].AddOn, r.Paths[0].AddOn, r.Paths[1].AddOn)
+	}
+}
+
+// Every format that lists paths must say the same about where a path starts.
+func TestPathMarksInHTMLAndMarkdown(t *testing.T) {
+	r := New(&snapshot.Snapshot{}, nil, graph.Result{Paths: []graph.Path{{ID: "P-001", From: "Deployment/shop/web", Target: graph.ClusterAdmin,
+		Exposed: []string{"Service/shop/web"}, Vulnerable: []string{"argo-cd@v3.4.4"}, Verified: "confirmed"}}})
+	var html, md strings.Builder
+	if err := r.HTML(&html); err != nil {
+		t.Fatal(err)
+	}
+	r.Markdown(&md, "low")
+	for _, want := range []string{"reachable from outside the cluster: Service/shop/web", "argo-cd@v3.4.4", "confirmed"} {
+		if !strings.Contains(html.String(), want) || !strings.Contains(md.String(), want) {
+			t.Errorf("%q missing: html %v, markdown %v", want, strings.Contains(html.String(), want), strings.Contains(md.String(), want))
+		}
 	}
 }

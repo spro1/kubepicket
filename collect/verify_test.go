@@ -1,7 +1,14 @@
 package collect
 
 import (
+	"context"
+	"fmt"
+	"io"
 	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/spro1/kubepicket/snapshot"
@@ -43,3 +50,39 @@ func TestGuardAccessReview(t *testing.T) {
 type roundTrip func(*http.Request) (*http.Response, error)
 
 func (f roundTrip) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+// The "denied" answer cannot be produced on a healthy cluster, where RBAC and the review agree: a fake
+// API server stands in for one whose answer differs from what was read.
+func TestVerifyReportsDenied(t *testing.T) {
+	var methods []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		methods = append(methods, r.Method+" "+r.URL.Path)
+		body, _ := io.ReadAll(r.Body)
+		allowed := !strings.Contains(string(body), "system:serviceaccount:ci:bot")
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprintf(w, `{"apiVersion":"authorization.k8s.io/v1","kind":"SubjectAccessReview","status":{"allowed":%v}}`, allowed)
+	}))
+	defer srv.Close()
+	kubeconfig := filepath.Join(t.TempDir(), "config")
+	cfg := "apiVersion: v1\nkind: Config\ncurrent-context: c\nclusters: [{name: c, cluster: {server: " + srv.URL + "}}]\n" +
+		"contexts: [{name: c, context: {cluster: c, user: u}}]\nusers: [{name: u, user: {}}]\n"
+	if err := os.WriteFile(kubeconfig, []byte(cfg), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	rule := func(subject, binding string) snapshot.Grant {
+		return snapshot.Grant{Subject: subject, Binding: binding, Namespace: "shop", APIGroups: []string{""}, Resources: []string{"pods"}, Verbs: []string{"create"}}
+	}
+	denied, err := Verify(context.Background(), kubeconfig, "", []snapshot.Grant{
+		rule("ServiceAccount/ci/bot", "RoleBinding/shop/deploy"), rule("ServiceAccount/ops/ctl", "RoleBinding/shop/ops")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(denied) != 1 || denied["ServiceAccount/ci/bot|RoleBinding/shop/deploy"] != "create pods shop" {
+		t.Errorf("denied = %v", denied)
+	}
+	for _, m := range methods {
+		if m != "POST /apis/authorization.k8s.io/v1/subjectaccessreviews" {
+			t.Errorf("unexpected request %s", m)
+		}
+	}
+}
