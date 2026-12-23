@@ -83,7 +83,7 @@ func run(args []string, out io.Writer) (int, error) {
 	fs.StringVar(&o.baseline, "baseline", "", "earlier JSON report; findings in it are reported as SUPPRESSED")
 	fs.StringVar(&o.cveFeed, "cve-feed", "", "CVE data file to use instead of the embedded one (see hack/cvegen)")
 	fs.BoolVar(&o.verify, "verify", false, "ask the API server to confirm the permissions behind each path (sends SubjectAccessReview requests; nothing is stored)")
-	fs.BoolVar(&o.ignorePolicies, "ignore-policies", false, "judge namespaces by Pod Security Admission only, as if Kyverno and Gatekeeper policies were absent")
+	fs.BoolVar(&o.ignorePolicies, "ignore-policies", false, "judge namespaces by Pod Security Admission only, as if Kyverno, Gatekeeper and ValidatingAdmissionPolicy policies were absent")
 	fs.BoolVar(&o.all, "all", false, "also show paths that start from system components")
 	fs.StringVar(&o.from, "from", "", "paths: start subject (e.g. ServiceAccount/ci/ci-bot)")
 	fs.StringVar(&o.assume, "assume-fixed", "", "show the paths left if these objects were fixed (comma separated, as named under \"Cut here first\": ClusterRoleBinding/name, Deployment/ns/name, ...)")

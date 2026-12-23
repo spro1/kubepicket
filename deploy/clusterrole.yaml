@@ -25,6 +25,8 @@ rules:
   - {apiGroups: [kyverno.io], resources: [clusterpolicies, policies], verbs: [get, list]}
   - {apiGroups: [policies.kyverno.io], resources: [validatingpolicies, namespacedvalidatingpolicies], verbs: [get, list]}
   - {apiGroups: [constraints.gatekeeper.sh], resources: ["*"], verbs: [get, list]}
+  # Kubernetes' own admission policies, read the same way.
+  - {apiGroups: [admissionregistration.k8s.io], resources: [validatingadmissionpolicies, validatingadmissionpolicybindings], verbs: [get, list]}
 ---
 # C03, C04: the one ConfigMap in which kubeadm publishes the kubelet configuration.
 apiVersion: rbac.authorization.k8s.io/v1

@@ -80,20 +80,98 @@ func readPolicy(obj map[string]any) (p podPolicy, ok bool) {
 		return p, false
 	}
 	raw, _ := json.Marshal(spec)
-	text := strings.ToLower(kind + string(raw))
+	p.denies = deniesIn(kind + string(raw))
+	return p, p.denies != 0
+}
+
+// deniesIn names the node escapes a policy's text mentions.
+func deniesIn(text string) (denies int) {
+	text = strings.ToLower(text)
 	if strings.Contains(text, "podsecurity") && (strings.Contains(text, `"baseline"`) || strings.Contains(text, `"restricted"`)) {
-		p.denies = denyAll // Kyverno's validate.podSecurity applies the whole standard
+		denies = denyAll // Kyverno's validate.podSecurity applies the whole standard
 	}
 	if strings.Contains(text, "privileged") {
-		p.denies |= denyPrivileged
+		denies |= denyPrivileged
 	}
 	if strings.Contains(text, "hostpath") || strings.Contains(text, "hostfilesystem") {
-		p.denies |= denyHostPath
+		denies |= denyHostPath
 	}
 	if strings.Contains(text, "hostpid") || strings.Contains(text, "hostnamespace") {
-		p.denies |= denyHostNamespaces
+		denies |= denyHostNamespaces
 	}
-	return p, p.denies != 0
+	return denies
+}
+
+// readVAPs interprets Kubernetes ValidatingAdmissionPolicy objects. A policy does nothing by itself:
+// each binding with the Deny action yields one podPolicy, scoped as the binding and the policy say.
+// shortcut: like the engines' policies, the CEL is recognised by the fields it mentions, and
+// matchConditions and parameters are not evaluated. --ignore-policies gives the strict view.
+func readVAPs(policies, bindings []map[string]any) (out []podPolicy) {
+	specs := map[string]map[string]any{}
+	for _, p := range policies {
+		meta, _ := p["metadata"].(map[string]any)
+		name, _ := meta["name"].(string)
+		specs[name], _ = p["spec"].(map[string]any)
+	}
+	for _, b := range bindings {
+		bs, _ := b["spec"].(map[string]any)
+		name, _ := bs["policyName"].(string)
+		spec := specs[name]
+		if spec == nil || !slices.Contains(strs(bs["validationActions"]), "Deny") {
+			continue
+		}
+		raw, _ := json.Marshal(spec["matchConstraints"])
+		if !strings.Contains(string(raw), `"pods"`) && !strings.Contains(string(raw), `"*"`) {
+			continue
+		}
+		p := podPolicy{engine: "ValidatingAdmissionPolicy"}
+		for _, m := range []any{spec["matchConstraints"], bs["matchResources"]} {
+			mm, _ := m.(map[string]any)
+			p.selector = p.selector || nonEmpty(mm["objectSelector"])
+			in, notIn, ok := byName(mm["namespaceSelector"])
+			p.selector = p.selector || !ok
+			p.exclude = append(p.exclude, notIn...)
+			if in != nil {
+				if p.include != nil { // both name a set: only namespaces in both are covered
+					in = slices.DeleteFunc(in, func(ns string) bool { return !slices.Contains(p.include, ns) })
+					p.selector = p.selector || len(in) == 0
+				}
+				p.include = in
+			}
+		}
+		raw, _ = json.Marshal(spec)
+		if p.denies = deniesIn(string(raw)); p.denies != 0 {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+func nonEmpty(v any) bool { m, _ := v.(map[string]any); return len(m) > 0 }
+
+// byName reads a namespace selector that only names namespaces (kubernetes.io/metadata.name In or NotIn),
+// the usual way to leave system namespaces out. ok is false for any other selector.
+func byName(v any) (in, notIn []string, ok bool) {
+	sel, _ := v.(map[string]any)
+	if nonEmpty(sel["matchLabels"]) {
+		return nil, nil, false
+	}
+	exprs, _ := sel["matchExpressions"].([]any)
+	for _, e := range exprs {
+		m, _ := e.(map[string]any)
+		if m["key"] != "kubernetes.io/metadata.name" {
+			return nil, nil, false
+		}
+		switch m["operator"] {
+		case "In":
+			in = append(in, strs(m["values"])...)
+		case "NotIn":
+			notIn = append(notIn, strs(m["values"])...)
+		default:
+			return nil, nil, false
+		}
+	}
+	return in, notIn, true
 }
 
 // protects reports the engines whose enforcing policies together deny every node escape in ns, or "".

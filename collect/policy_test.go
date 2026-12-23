@@ -87,3 +87,39 @@ func TestEngineHomes(t *testing.T) {
 		t.Fatal("legacy policies must not count on Kyverno 1.20")
 	}
 }
+
+func TestValidatingAdmissionPolicy(t *testing.T) {
+	b, err := os.ReadFile("testdata/vap-pod-security.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	read := func(edit func(string) string) []podPolicy {
+		var policy, binding map[string]any
+		docs := strings.Split(edit(string(b)), "\n---\n")
+		if yaml.Unmarshal([]byte(docs[0]), &policy) != nil || yaml.Unmarshal([]byte(docs[1]), &binding) != nil {
+			t.Fatal("fixture does not parse")
+		}
+		return readVAPs([]map[string]any{policy}, []map[string]any{binding})
+	}
+	set := read(same)
+	for ns, want := range map[string]string{"shop": "ValidatingAdmissionPolicy", "legacy": "", "kube-system": ""} {
+		if got := protects(set, ns); got != want {
+			t.Errorf("protects(%s) = %q, want %q", ns, got, want)
+		}
+	}
+	for name, edit := range map[string]func(string) string{
+		"audit only": func(s string) string { return strings.Replace(s, "[Deny]", "[Audit, Warn]", 1) },
+		"another policy": func(s string) string {
+			return strings.Replace(s, "policyName: deny-node-access", "policyName: other", 1)
+		},
+		"not about pods": func(s string) string {
+			return strings.Replace(s, `resources: ["pods"]`, `resources: ["configmaps"]`, 1)
+		},
+		"scoped by a label":   func(s string) string { return strings.Replace(s, "kubernetes.io/metadata.name", "team", 1) },
+		"hostPath still open": func(s string) string { return strings.Replace(s, "hostPath", "emptyDir", -1) },
+	} {
+		if got := protects(read(edit), "shop"); got != "" {
+			t.Errorf("%s: shop reads as protected by %s", name, got)
+		}
+	}
+}

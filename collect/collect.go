@@ -66,16 +66,17 @@ type step struct {
 }
 
 type collector struct {
-	ctx      context.Context
-	s        *snapshot.Snapshot
-	wl       map[string]*snapshot.Workload
-	cp       map[string]bool   // control plane node names
-	policies map[string]int    // namespace -> network policies
-	cluster  bool              // a cluster-wide network policy exists
-	noToken  map[string]bool   // service accounts ("ns/name") with automountServiceAccountToken: false
-	external []external        // selectors of Services published outside the cluster
-	ingress  map[string]string // "ns/service" -> the Ingress or route that sends outside traffic to it
-	engines  []podPolicy       // enforcing Kyverno and Gatekeeper policies about node access
+	ctx               context.Context
+	s                 *snapshot.Snapshot
+	wl                map[string]*snapshot.Workload
+	cp                map[string]bool   // control plane node names
+	policies          map[string]int    // namespace -> network policies
+	cluster           bool              // a cluster-wide network policy exists
+	noToken           map[string]bool   // service accounts ("ns/name") with automountServiceAccountToken: false
+	external          []external        // selectors of Services published outside the cluster
+	ingress           map[string]string // "ns/service" -> the Ingress or route that sends outside traffic to it
+	engines           []podPolicy       // enforcing Kyverno and Gatekeeper policies about node access
+	vaps, vapBindings []map[string]any  // ValidatingAdmissionPolicy objects, resolved together once both are read
 }
 
 type external struct {
@@ -243,6 +244,15 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 				}
 			}})
 	}
+	// Kubernetes' own admission policies: a binding only means something next to its policy, so both are kept until the end.
+	const adm = "admissionregistration.k8s.io"
+	for resource, into := range map[string]*[]map[string]any{"validatingadmissionpolicies": &c.vaps, "validatingadmissionpolicybindings": &c.vapBindings} {
+		steps = append(steps, step{coll: "policies", optional: true,
+			list: func(ctx context.Context, o metav1.ListOptions) (runtime.Object, error) {
+				return dc.Resource(schema.GroupVersionResource{Group: adm, Version: "v1", Resource: resource}).List(ctx, o)
+			},
+			each: func(o runtime.Object) { *into = append(*into, o.(*unstructured.Unstructured).Object) }})
+	}
 	if includeSecrets {
 		delete(c.s.Collected, "secrets")
 		steps = append(steps, step{coll: "secrets", list: meta(schema.GroupVersionResource{Version: "v1", Resource: "secrets"}), each: c.secret})
@@ -272,6 +282,7 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 	}
 	sort.Slice(c.s.Workloads, func(i, j int) bool { return c.s.Workloads[i].Ref < c.s.Workloads[j].Ref })
 	home, legacyRuns := engineHomes(c.s.Workloads)
+	c.engines = append(c.engines, readVAPs(c.vaps, c.vapBindings)...)
 	if !legacyRuns {
 		c.engines = slices.DeleteFunc(c.engines, func(p podPolicy) bool { return p.legacy })
 	}

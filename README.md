@@ -97,7 +97,7 @@ flowchart LR
 | **Three viewpoints** | A read-only auditor (kubeconfig), a compromised pod (`--pod`), an outsider without credentials (`--remote`). They merge into one graph. |
 | **Known vulnerabilities** | CVEs for the running Kubernetes version, and advisories for about twenty add-ons (Cilium, Istio, Argo CD, CoreDNS, ingress-nginx, ...) matched by image tag. The data is embedded; a scan contacts nothing but the cluster. |
 | **Exposure** | Workloads published by a NodePort or LoadBalancer Service, an Ingress, a Gateway API route or an Istio VirtualService are listed first. |
-| **Policy engines** | Namespaces protected by enforcing Kyverno policies or Gatekeeper constraints count as protected, like Pod Security Admission. |
+| **Policy engines** | Namespaces where enforcing Kyverno policies, Gatekeeper constraints or Kubernetes ValidatingAdmissionPolicy bindings deny node access count as protected, like Pod Security Admission. |
 | **Reports** | Table, JSON, Markdown, HTML, SARIF, JUnit, Mermaid, DOT, and a CycloneDX image inventory. |
 | **CI and air-gapped use** | `--fail-on`, `--baseline`, `diff`; `collect` on site and `analyze` elsewhere. |
 
@@ -230,10 +230,11 @@ What it cannot see or does not do:
   are permissions granted outside RBAC, such as cloud IAM.
 - **Exposure** means a Service, Ingress or route points at the workload. Whether the gateway behind
   it is internal-only is not checked.
-- **Policy engines** are recognised by the fields their policies mention, not evaluated rule by
-  rule. A namespace counts as protected only when enforcing policies deny privileged containers,
-  hostPath volumes and host namespaces there. Policies scoped by label selectors, policy exceptions
-  and Kubernetes ValidatingAdmissionPolicy are not counted. `--ignore-policies` gives the strict view.
+- **Admission policies** (Kyverno, Gatekeeper, Kubernetes ValidatingAdmissionPolicy) are recognised
+  by the fields they mention, not evaluated rule by rule. A namespace counts as protected only when
+  enforcing policies deny privileged containers, hostPath volumes and host namespaces there.
+  Policies scoped by label selectors are not counted; policy exceptions, match conditions and
+  parameters are not evaluated. `--ignore-policies` gives the strict view.
 - **Add-on vulnerabilities** are matched by the version in the image tag against advisories from
   [OSV](https://osv.dev/). An image tagged `latest` or built in-house is not judged; a vendor build
   that backports fixes under the same tag still matches; an advisory about an optional feature

@@ -27,7 +27,7 @@ means, needs a new version.
 | `hiddenSystemPaths` | paths that start from system components and were not listed (`--all` lists them) |
 | `chokePoints[]` | `cause` (the object to fix) and `blocks` (reported paths left with no other route) |
 | `findings[]` | `check`, `title`, `severity`, `status`, `subject`, `namespace`, `resource`, `evidence`, `reproduce`, `remediation`, `fingerprint`, `paths` |
-| `policyProtectedNamespaces` | namespace → policy engine (`Kyverno`, `Gatekeeper`) taken to deny node access there; absent when none |
+| `policyProtectedNamespaces` | namespace → policy engine (`Kyverno`, `Gatekeeper`, `ValidatingAdmissionPolicy`) taken to deny node access there; absent when none |
 | `requests[]` | every network probe sent outside the Kubernetes API: `level`, `method`, `url`, `status` |
 
 ## Exit codes

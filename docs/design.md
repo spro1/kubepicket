@@ -103,17 +103,19 @@ Not verified:
 - Collection time on a large cluster. Analysis of a synthetic 5,000-pod snapshot takes under 0.1 s.
 
 Policy engines: where Pod Security Admission is not set, a namespace still counts as protected when
-enforcing Kyverno policies or Gatekeeper constraints deny privileged containers, hostPath volumes and
-host namespaces there. Policies are recognized by the fields they mention, not evaluated. Audit-mode policies, policies
+enforcing Kyverno policies, Gatekeeper constraints or Kubernetes ValidatingAdmissionPolicy bindings
+(action `Deny`) deny privileged containers, hostPath volumes and host namespaces there. A namespace
+selector that only names namespaces (`kubernetes.io/metadata.name`) is followed; any other selector
+leaves the policy uncounted. Policies are recognized by the fields they mention, not evaluated. Audit-mode policies, policies
 scoped by label selectors, system namespaces and the engine's own namespace never count. On Kyverno
 1.20 and later the `kyverno.io` ClusterPolicy and Policy kinds are not counted either: that version
 keeps them readable but no longer executes them.
 
 The reading was compared with what admission really does, by server-side dry run of a privileged, a
 hostPath and a host-namespace pod on a kind cluster: Kyverno 1.14 (ClusterPolicy), Kyverno 1.20
-(ValidatingPolicy, NamespacedValidatingPolicy) and Gatekeeper 3.24 (the library's pod security
-constraints), each in audit and in enforcing mode. Every namespace reported as protected denied all
-three pods, and none reported as unprotected did. Policy exceptions and policies with conditions
+(ValidatingPolicy, NamespacedValidatingPolicy), Gatekeeper 3.24 (the library's pod security
+constraints) and a ValidatingAdmissionPolicy on Kubernetes 1.37, each in audit and in enforcing mode. Every namespace reported as protected denied all
+three pods, and none reported as unprotected did. Policy exceptions, match conditions and parameters
 were not part of that comparison. `--ignore-policies` gives the strict view.
 
 `--verify` asks the API server (SubjectAccessReview) whether the permissions behind each path
@@ -125,8 +127,7 @@ that RBAC was read correctly, not that the technique built on the permission wor
 subject that loses its route to cluster-admin may still reach a lesser target, which is only listed
 once the greater one is gone.
 
-Known limits: group membership and permissions granted outside RBAC are invisible; Kubernetes
-ValidatingAdmissionPolicy is not read; every Gateway and Ingress is taken as reachable from outside,
+Known limits: group membership and permissions granted outside RBAC are invisible; every Gateway and Ingress is taken as reachable from outside,
 including internal-only ones; pod mode reviews permissions per namespace.
 
 Out of scope: scanning image contents (add-ons are matched by image tag only), full CIS compliance, runtime detection, admission control.

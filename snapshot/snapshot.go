@@ -96,7 +96,7 @@ type Namespace struct {
 	Name             string `json:"name"`
 	PSAEnforce       string `json:"psaEnforce"` // pod-security.kubernetes.io/enforce label, "" if unset
 	AllowsPrivileged bool   `json:"allowsPrivileged"`
-	PodPolicy        string `json:"podPolicy"`       // policy engine whose enforcing policies deny node access here ("Kyverno", "Gatekeeper"), read heuristically
+	PodPolicy        string `json:"podPolicy"`       // policy engine whose enforcing policies deny node access here ("Kyverno", "Gatekeeper", "ValidatingAdmissionPolicy"), read heuristically
 	NetworkPolicies  int    `json:"networkPolicies"` // Kubernetes, Cilium and Calico policies in this namespace
 	ClusterPolicy    bool   `json:"clusterPolicy"`   // a cluster-wide policy exists, so 0 above proves nothing
 	System           bool   `json:"system"`

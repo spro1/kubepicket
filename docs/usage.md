@@ -34,7 +34,7 @@ Reads the cluster as a read-only auditor. The rights it needs are in
 | `--include-secrets` | also collect the metadata of service account token Secrets, so paths can pass through a long-lived token (R12). Values are never requested |
 | `--node-configz` | read each kubelet's live configuration instead of the ConfigMap kubeadm publishes. Needs get on `nodes/proxy` |
 | `--verify` | ask the API server, with SubjectAccessReview, whether the permissions behind each path hold; paths are marked `confirmed` or `denied`. Live scans only |
-| `--ignore-policies` | judge namespaces by Pod Security Admission only, as if no Kyverno or Gatekeeper policy existed |
+| `--ignore-policies` | judge namespaces by Pod Security Admission only, as if no Kyverno, Gatekeeper or ValidatingAdmissionPolicy policy existed |
 
 ### Pod mode
 
