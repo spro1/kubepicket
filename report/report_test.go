@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	"github.com/spro1/kubepicket/check"
+	"github.com/spro1/kubepicket/graph"
+	"github.com/spro1/kubepicket/snapshot"
 )
 
 func TestGroupedMergesSubjectsOfOneRole(t *testing.T) {
@@ -28,5 +30,19 @@ func TestGroupedMergesSubjectsOfOneRole(t *testing.T) {
 	}
 	if len(r.Findings[0].Paths) != 1 {
 		t.Errorf("grouping must not change the findings themselves")
+	}
+}
+
+func TestAddOnLabel(t *testing.T) {
+	s := &snapshot.Snapshot{Workloads: []snapshot.Workload{
+		{Ref: "Deployment/velero/velero", Namespace: "velero", ServiceAccount: "velero/velero-server", Images: []string{"registry.example/velero/velero:v1.16.1"}},
+		{Ref: "Deployment/shop/web", Namespace: "shop", ServiceAccount: "shop/default", Images: []string{"registry.example/shop/web:1.0.0"}},
+	}}
+	r := New(s, []check.Finding{
+		{Check: "R01", Status: check.Open, Severity: "high", Subject: "ServiceAccount/velero/velero-server"},
+		{Check: "R01", Status: check.Open, Severity: "high", Subject: "ServiceAccount/shop/default"},
+	}, graph.Result{Paths: []graph.Path{{From: "Deployment/velero/velero"}, {From: "Deployment/shop/web"}}})
+	if r.Findings[0].AddOn != "velero" || r.Findings[1].AddOn != "" || r.Paths[0].AddOn != "velero" || r.Paths[1].AddOn != "" {
+		t.Errorf("findings %q %q paths %q %q", r.Findings[0].AddOn, r.Findings[1].AddOn, r.Paths[0].AddOn, r.Paths[1].AddOn)
 	}
 }

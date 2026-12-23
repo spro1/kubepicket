@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/spro1/kubepicket/check"
+	"github.com/spro1/kubepicket/cve"
 	"github.com/spro1/kubepicket/graph"
 	"github.com/spro1/kubepicket/snapshot"
 )
@@ -69,8 +70,22 @@ func New(s *snapshot.Snapshot, findings []check.Finding, res graph.Result) *Repo
 			}
 		}
 	}
+	// Well-known add-ons, by image: their workloads and the service accounts those run as.
+	addOn := map[string]string{}
+	for _, w := range s.Workloads {
+		for _, img := range w.Images {
+			if name := cve.AddOn(img); name != "" {
+				addOn[w.Ref], addOn["ServiceAccount/"+w.ServiceAccount] = name, name
+				break
+			}
+		}
+	}
+	for i := range r.Paths {
+		r.Paths[i].AddOn = addOn[r.Paths[i].From]
+	}
 	for i := range findings {
 		f := &findings[i]
+		f.AddOn = addOn[f.Subject]
 		switch f.Status {
 		case check.Open:
 			r.Summary[f.Severity]++
@@ -178,6 +193,18 @@ func (r *Report) Table(w io.Writer, minSeverity string, maxPaths int) {
 		fmt.Fprintln(w, "\n"+r.t("Summary   Critical %d   High %d   Medium %d   Low %d   Unknown %d   (suppressed %d)",
 			r.Summary["critical"], r.Summary["high"], r.Summary["medium"], r.Summary["low"], r.Summary["unknown"], r.Summary["suppressed"]))
 	}
+	serious, addOns := 0, 0
+	for _, f := range r.Findings {
+		if f.Status == check.Open && check.Rank(f.Severity) >= check.Rank("high") {
+			serious++
+			if f.AddOn != "" {
+				addOns++
+			}
+		}
+	}
+	if addOns > 0 {
+		fmt.Fprintln(w, r.t("          %d of the %d critical and high findings belong to well-known add-ons; the other %d are your own", addOns, serious, serious-addOns))
+	}
 	fmt.Fprint(w, "\n"+r.t("Privilege escalation paths  (%d", len(r.Paths)))
 	if r.Hidden > 0 {
 		fmt.Fprint(w, r.t(", %d starting from system components hidden: --all", r.Hidden))
@@ -191,6 +218,9 @@ func (r *Report) Table(w io.Writer, minSeverity string, maxPaths int) {
 		fmt.Fprintf(w, "  %s  %s → %s  (%s)  %s\n", p.ID, r.Label(p.From), r.Label(p.Target), r.t("%d steps", len(p.Edges)), p.Fingerprint)
 		if len(p.Exposed) > 0 {
 			fmt.Fprintln(w, "      "+r.t("reachable from outside the cluster: %s", strings.Join(p.Exposed, ", ")))
+		}
+		if p.AddOn != "" {
+			fmt.Fprintln(w, "      "+r.t("starts at a well-known add-on (%s): its rights are often by design, so harden the add-on rather than expect them gone", p.AddOn))
 		}
 		if len(p.Vulnerable) > 0 {
 			fmt.Fprintln(w, "      "+r.t("runs a version with known vulnerabilities: %s", strings.Join(p.Vulnerable, ", ")))
@@ -283,6 +313,9 @@ func (r *Report) grouped(minSeverity string) (out []group, total int) {
 // subjects names up to three subjects of a group and counts the rest.
 func (r *Report) subjects(g group) string {
 	if len(g.Subjects) == 1 {
+		if g.AddOn != "" {
+			return r.Label(g.Subject) + r.t("  (add-on: %s)", g.AddOn)
+		}
 		return r.Label(g.Subject)
 	}
 	var names []string

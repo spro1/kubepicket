@@ -288,3 +288,26 @@ func TestVulnerableWorkloadsComeNext(t *testing.T) {
 		t.Errorf("vulnerable workload should follow: %+v", second)
 	}
 }
+
+// Removing the object behind an edge is the "what if this were fixed" view.
+func TestRemove(t *testing.T) {
+	g := Build(demo())
+	before, _ := g.Analyze("", "", true)
+	if len(before.Chokes) == 0 {
+		t.Skip("demo has no choke point")
+	}
+	if g.Remove("ClusterRoleBinding/does-not-exist") {
+		t.Error("an unknown object was reported as removed")
+	}
+	if !g.Remove(before.Chokes[0].Cause) {
+		t.Fatal("the first choke point causes no edge")
+	}
+	after, _ := g.Analyze("", "", true)
+	for _, p := range after.Paths {
+		for _, e := range p.Edges {
+			if e.Cause == before.Chokes[0].Cause {
+				t.Errorf("a path still goes through the removed object: %+v", p)
+			}
+		}
+	}
+}

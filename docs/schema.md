@@ -23,7 +23,7 @@ means, needs a new version.
 | --- | --- |
 | `cluster` | `context`, `mode`, `uid`, `version`, `nodes`, `pods`, `collectedAt`, `collected` (collection → `ok`, `forbidden`, `absent`, `skipped`) |
 | `summary` | count of OPEN findings per severity, plus `unknown` and `suppressed` |
-| `paths[]` | `id`, `fingerprint`, `from`, `target`, `tier`, `vulnerable` (add-on versions with known vulnerabilities the starting workload runs), `verified` (set by `--verify`), `exposed` (Services that publish the starting workload outside the cluster), `edges[]` (`type`, `from`, `to`, `check`, `cause`) |
+| `paths[]` | `id`, `fingerprint`, `from`, `target`, `tier`, `addOn` (the starting workload is this well-known add-on, named by its image), `vulnerable` (add-on versions with known vulnerabilities the starting workload runs), `verified` (set by `--verify`), `exposed` (Services that publish the starting workload outside the cluster), `edges[]` (`type`, `from`, `to`, `check`, `cause`) |
 | `hiddenSystemPaths` | paths that start from system components and were not listed (`--all` lists them) |
 | `chokePoints[]` | `cause` (the object to fix) and `blocks` (reported paths left with no other route) |
 | `findings[]` | `check`, `title`, `severity`, `status`, `subject`, `namespace`, `resource`, `evidence`, `reproduce`, `remediation`, `fingerprint`, `paths` |

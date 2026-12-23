@@ -5,6 +5,7 @@ package graph
 import (
 	"crypto/sha256"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -355,6 +356,7 @@ type Path struct {
 	Tier        int      `json:"tier"`
 	Exposed     []string `json:"exposed,omitempty"`    // Services that publish the starting workload outside the cluster
 	Vulnerable  []string `json:"vulnerable,omitempty"` // add-on versions with known vulnerabilities the starting workload runs
+	AddOn       string   `json:"addOn,omitempty"`      // the starting workload is this well-known add-on, named by its image
 	Verified    string   `json:"verified,omitempty"`   // --verify: "confirmed", or "denied: ..." when the API server disagrees
 	Edges       []*Edge  `json:"edges"`
 }
@@ -371,6 +373,17 @@ type Result struct {
 }
 
 // walk is a reverse BFS from target: next[n] is the first edge of a shortest path n -> target.
+// Remove drops every edge the given object causes, as if it had been fixed, and reports whether there was one.
+func (g *Graph) Remove(cause string) bool {
+	found := false
+	for to, edges := range g.in {
+		kept := slices.DeleteFunc(edges, func(e *Edge) bool { return e.Cause == cause })
+		found = found || len(kept) != len(edges)
+		g.in[to] = kept
+	}
+	return found
+}
+
 func (g *Graph) walk(target, skipCause string) map[string]*Edge {
 	next := map[string]*Edge{target: nil}
 	for q := []string{target}; len(q) > 0; q = q[1:] {

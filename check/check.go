@@ -68,6 +68,7 @@ type Finding struct {
 	Remediation string   `json:"remediation"`
 	Fingerprint string   `json:"fingerprint"`
 	Paths       []string `json:"paths,omitempty"`
+	AddOn       string   `json:"addOn,omitempty"` // the subject belongs to this well-known add-on (named by its image): broad rights are often by design
 }
 
 // inputs maps a collection name to its item type and accessor.

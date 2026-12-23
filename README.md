@@ -59,6 +59,7 @@ kubepicket scan --namespace shop,payments              # only what belongs to th
 kubepicket explain R06                                 # what a check looks for and how to fix it
 kubepicket images                                      # container images in use, and the add-ons recognised among them
 kubepicket images --format json > images.cdx.json      # the same as a CycloneDX inventory for an image scanner
+kubepicket scan --assume-fixed ClusterRoleBinding/ops   # which paths are left if this object were fixed
 kubepicket scan --verify                               # have the API server confirm the permissions behind each path
 kubepicket scan --ignore-policies                      # trust Pod Security Admission only, not Kyverno or Gatekeeper
 kubepicket scan --baseline report.json --fail-on high  # CI: fail only on new high findings
@@ -146,6 +147,9 @@ To add one, see [docs/checks.md](docs/checks.md). `--checks-dir` loads checks fr
   version in their image tag against advisories from [OSV](https://osv.dev/). An image tagged `latest`
   or built in-house is not judged; a vendor build that backports fixes under the same tag still
   matches; an advisory about an optional feature matches whether or not the feature is on.
+- Findings and paths that belong to a well-known add-on (Argo CD, Velero, Flux, Prometheus operator
+  and others, named by image path) are marked as such, not hidden: their broad rights are often by
+  design. The name comes from the image path, so it is a label, never a reason to trust the workload.
 - `images --format json` lists images, not the packages inside them: kubepicket never pulls an image.
 - Built for self-managed clusters. Default-install noise was verified on kubeadm (kind, Kubernetes 1.34 to 1.37)
   and k3s. Other installers and managed services (EKS, GKE, AKS) are not covered: their own components may be

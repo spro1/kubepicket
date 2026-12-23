@@ -89,6 +89,10 @@ really hold and marks the path `confirmed` or `denied`. It is the second and las
 request kubepicket can send, only on request; the server answers it and stores nothing. It confirms
 that RBAC was read correctly, not that the technique built on the permission works.
 
+`--assume-fixed` removes the named objects from the graph and reports the paths left, per target: a
+subject that loses its route to cluster-admin may still reach a lesser target, which is only listed
+once the greater one is gone.
+
 Known limits: group membership and permissions granted outside RBAC are invisible; Kubernetes
 ValidatingAdmissionPolicy is not read; every Gateway and Ingress is taken as reachable from outside,
 including internal-only ones; pod mode reviews permissions per namespace.

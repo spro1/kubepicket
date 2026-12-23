@@ -55,11 +55,11 @@ func main() {
 }
 
 type options struct {
-	kubeconfig, kctx, remote, namespaces, baseline, cveFeed, from, to   string
-	only                                                                []string        // --namespace
-	ignore                                                              map[string]bool // fingerprints accepted in the config file
-	secrets, pod, active, yes, all, nodeConfigz, ignorePolicies, verify bool
-	checks                                                              []*check.Check
+	kubeconfig, kctx, remote, namespaces, baseline, cveFeed, from, to, assume string
+	only                                                                      []string        // --namespace
+	ignore                                                                    map[string]bool // fingerprints accepted in the config file
+	secrets, pod, active, yes, all, nodeConfigz, ignorePolicies, verify       bool
+	checks                                                                    []*check.Check
 }
 
 // run returns the exit code: 0 ok, 1 --fail-on matched, 2 error.
@@ -86,6 +86,7 @@ func run(args []string, out io.Writer) (int, error) {
 	fs.BoolVar(&o.ignorePolicies, "ignore-policies", false, "judge namespaces by Pod Security Admission only, as if Kyverno and Gatekeeper policies were absent")
 	fs.BoolVar(&o.all, "all", false, "also show paths that start from system components")
 	fs.StringVar(&o.from, "from", "", "paths: start subject (e.g. ServiceAccount/ci/ci-bot)")
+	fs.StringVar(&o.assume, "assume-fixed", "", "show the paths left if these objects were fixed (comma separated, as named under \"Cut here first\": ClusterRoleBinding/name, Deployment/ns/name, ...)")
 	fs.StringVar(&o.to, "to", "", "paths: target cluster-admin|node-root|all-secrets")
 	nsFilter := fs.String("namespace", "", "report only findings and paths of these namespaces (comma separated); cluster-scoped findings are left out")
 	format := fs.String("format", "table", "output format: table|json|markdown|sarif|junit|html|mermaid|dot")
@@ -547,9 +548,39 @@ func (o *options) analyze(s *snapshot.Snapshot) (*report.Report, error) {
 			return len(p) != 3 || !slices.Contains(o.only, p[1])
 		})
 	}
+	var before *graph.Result
+	if o.assume != "" {
+		b, err := g.Analyze(o.from, o.to, o.all)
+		if err != nil {
+			return nil, err
+		}
+		before = &b
+		for _, c := range strings.Split(o.assume, ",") {
+			if !g.Remove(c) {
+				return nil, fmt.Errorf("--assume-fixed: no path step depends on %q (use a name from \"Cut here first\" or a finding's subject)", c)
+			}
+		}
+	}
 	res, err := g.Analyze(o.from, o.to, o.all)
 	if err != nil {
 		return nil, err
+	}
+	if before != nil {
+		// Counted per target: a subject that loses its route to cluster-admin may still reach a lesser
+		// target, which the report only lists once the greater one is gone.
+		note := "assuming fixed: " + o.assume + ". Paths"
+		for _, t := range graph.Targets {
+			n := func(l []graph.Path) (c int) {
+				for _, p := range l {
+					if p.Target == t {
+						c++
+					}
+				}
+				return c
+			}
+			note += fmt.Sprintf("  %s %d → %d", strings.TrimPrefix(t, "Target/"), n(before.Paths), n(res.Paths))
+		}
+		fmt.Fprintln(os.Stderr, note+".  Findings are listed as they are today.")
 	}
 	return report.New(s, findings, res), nil
 }

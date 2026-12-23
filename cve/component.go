@@ -39,6 +39,16 @@ var Components = []struct {
 	{"longhorn", []string{"longhornio/longhorn-manager"}, []string{"github.com/longhorn/longhorn-manager"}},
 	{"dashboard", []string{"kubernetesui/dashboard"}, []string{"github.com/kubernetes/dashboard"}},
 	{"external-secrets", []string{"external-secrets/external-secrets"}, []string{"github.com/external-secrets/external-secrets"}},
+	// Recognised by name only, to mark their findings as an add-on's: no advisory source is wired up.
+	{"prometheus-operator", []string{"prometheus-operator/prometheus-operator"}, nil},
+	{"kube-state-metrics", []string{"kube-state-metrics/kube-state-metrics"}, nil},
+	{"node-exporter", []string{"prometheus/node-exporter"}, nil},
+	{"alloy", []string{"grafana/alloy"}, nil},
+	{"opentelemetry-operator", []string{"opentelemetry-operator/opentelemetry-operator", "open-telemetry/opentelemetry-operator/opentelemetry-operator"}, nil},
+	{"cloudnative-pg", []string{"cloudnative-pg/cloudnative-pg"}, nil},
+	{"external-dns", []string{"external-dns/external-dns"}, nil},
+	{"metrics-server", []string{"metrics-server/metrics-server"}, nil},
+	{"flux-notification-controller", []string{"fluxcd/notification-controller"}, nil},
 }
 
 // ParseImage splits an image reference into repository (registry included), tag and digest.
@@ -50,21 +60,30 @@ func ParseImage(image string) (repo, tag, digest string) {
 	return repo, tag, digest
 }
 
-// Component names the known add-on an image belongs to and its version, or "" when it is not one
-// or the tag is not a version (latest, a branch, a digest only).
-func Component(image string) (name, version string) {
-	repo, tag, _ := ParseImage(image)
-	if _, ok := parse(tag); !ok {
-		return "", ""
-	}
+// AddOn names the known add-on an image belongs to, or "". The name comes from the image path,
+// which anyone can choose: it is a label for the reader, never a reason to trust the workload.
+func AddOn(image string) string {
+	repo, _, _ := ParseImage(image)
 	for _, c := range Components {
 		for _, suffix := range c.Images {
 			if repo == suffix || strings.HasSuffix(repo, "/"+suffix) {
-				return c.Name, tag
+				return c.Name
 			}
 		}
 	}
-	return "", ""
+	return ""
+}
+
+// Component is AddOn with the version, or "" when the tag is not a version (latest, a branch, a digest only).
+func Component(image string) (name, version string) {
+	_, tag, _ := ParseImage(image)
+	if _, ok := parse(tag); !ok {
+		return "", ""
+	}
+	if name = AddOn(image); name == "" {
+		return "", ""
+	}
+	return name, tag
 }
 
 // MatchImages returns one entry per installed add-on version that has known vulnerabilities.
