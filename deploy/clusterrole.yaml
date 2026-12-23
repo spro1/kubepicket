@@ -23,7 +23,7 @@ rules:
   # Policy engines: whether Kyverno or Gatekeeper denies privileged pods where Pod Security Admission is not set.
   # Unused where they are not installed. Without these lines such namespaces are reported as unprotected.
   - {apiGroups: [kyverno.io], resources: [clusterpolicies, policies], verbs: [get, list]}
-  - {apiGroups: [policies.kyverno.io], resources: [validatingpolicies], verbs: [get, list]}
+  - {apiGroups: [policies.kyverno.io], resources: [validatingpolicies, namespacedvalidatingpolicies], verbs: [get, list]}
   - {apiGroups: [constraints.gatekeeper.sh], resources: ["*"], verbs: [get, list]}
 ---
 # C03, C04: the one ConfigMap in which kubeadm publishes the kubelet configuration.

@@ -104,9 +104,17 @@ Not verified:
 
 Policy engines: where Pod Security Admission is not set, a namespace still counts as protected when
 enforcing Kyverno policies or Gatekeeper constraints deny privileged containers, hostPath volumes and
-host namespaces there. Policies are recognized by the fields they mention (tested against the
-published Kyverno and Gatekeeper sample libraries), not evaluated. Audit-mode policies, policies
-scoped by label selectors and system namespaces never count. `--ignore-policies` gives the strict view.
+host namespaces there. Policies are recognized by the fields they mention, not evaluated. Audit-mode policies, policies
+scoped by label selectors, system namespaces and the engine's own namespace never count. On Kyverno
+1.20 and later the `kyverno.io` ClusterPolicy and Policy kinds are not counted either: that version
+keeps them readable but no longer executes them.
+
+The reading was compared with what admission really does, by server-side dry run of a privileged, a
+hostPath and a host-namespace pod on a kind cluster: Kyverno 1.14 (ClusterPolicy), Kyverno 1.20
+(ValidatingPolicy, NamespacedValidatingPolicy) and Gatekeeper 3.24 (the library's pod security
+constraints), each in audit and in enforcing mode. Every namespace reported as protected denied all
+three pods, and none reported as unprotected did. Policy exceptions and policies with conditions
+were not part of that comparison. `--ignore-policies` gives the strict view.
 
 `--verify` asks the API server (SubjectAccessReview) whether the permissions behind each path
 really hold and marks the path `confirmed` or `denied`. It is the second and last write-shaped

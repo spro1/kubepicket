@@ -232,8 +232,8 @@ What it cannot see or does not do:
   it is internal-only is not checked.
 - **Policy engines** are recognised by the fields their policies mention, not evaluated rule by
   rule. A namespace counts as protected only when enforcing policies deny privileged containers,
-  hostPath volumes and host namespaces there. Policies scoped by label selectors and Kubernetes
-  ValidatingAdmissionPolicy are not counted. `--ignore-policies` gives the strict view.
+  hostPath volumes and host namespaces there. Policies scoped by label selectors, policy exceptions
+  and Kubernetes ValidatingAdmissionPolicy are not counted. `--ignore-policies` gives the strict view.
 - **Add-on vulnerabilities** are matched by the version in the image tag against advisories from
   [OSV](https://osv.dev/). An image tagged `latest` or built in-house is not judged; a vendor build
   that backports fixes under the same tag still matches; an advisory about an optional feature

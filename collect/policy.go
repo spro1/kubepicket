@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"path"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/spro1/kubepicket/snapshot"
@@ -24,6 +25,7 @@ type podPolicy struct {
 	denies           int
 	include, exclude []string // namespace names or globs; empty include means every namespace
 	selector         bool     // scoped by labels, which a name list cannot answer
+	legacy           bool     // kyverno.io ClusterPolicy or Policy, which Kyverno 1.20 and later no longer executes
 }
 
 // readPolicy interprets one policy object. ok is false when it is not enforcing or not about node access.
@@ -44,7 +46,7 @@ func readPolicy(obj map[string]any) (p podPolicy, ok bool) {
 		p.include, p.exclude = strs(match["namespaces"]), strs(match["excludedNamespaces"])
 		p.selector = match["namespaceSelector"] != nil || match["labelSelector"] != nil
 	case "kyverno.io":
-		p.engine = "Kyverno"
+		p.engine, p.legacy = "Kyverno", true
 		enforce := false
 		walk(spec, "", func(key, parent string, v any) {
 			s, _ := v.(string)
@@ -71,6 +73,9 @@ func readPolicy(obj map[string]any) (p podPolicy, ok bool) {
 		}
 		mc, _ := spec["matchConstraints"].(map[string]any)
 		p.selector = mc["namespaceSelector"] != nil || mc["objectSelector"] != nil
+		if ns, _ := meta["namespace"].(string); kind == "NamespacedValidatingPolicy" {
+			p.include = []string{ns}
+		}
 	default:
 		return p, false
 	}
@@ -111,6 +116,30 @@ func protects(policies []podPolicy, ns string) string {
 		return ""
 	}
 	return strings.Join(engines, "+")
+}
+
+// engineHomes are the namespaces a policy engine itself runs in. Both engines leave their own namespace
+// out of admission by default (Kyverno's webhook selector, Gatekeeper's ignore label), whatever the policies say.
+// legacyRuns is false when the Kyverno found is 1.20 or later, which keeps kyverno.io ClusterPolicy and
+// Policy objects readable but no longer executes them.
+// shortcut: found by the upstream image path and tag, so a renamed in-house build is missed; upgrade by
+// reading the webhook configurations if that matters.
+func engineHomes(workloads []snapshot.Workload) (homes map[string]bool, legacyRuns bool) {
+	homes, legacyRuns = map[string]bool{}, true
+	for _, w := range workloads {
+		for _, image := range w.Images {
+			if _, tag, ok := strings.Cut(image, "kyverno/kyverno:v1."); ok {
+				homes[w.Namespace] = true
+				minor, _, _ := strings.Cut(tag, ".")
+				if n, err := strconv.Atoi(minor); err == nil && n >= 20 {
+					legacyRuns = false
+				}
+			} else if strings.Contains(image, "kyverno/kyverno") || strings.Contains(image, "openpolicyagent/gatekeeper") {
+				homes[w.Namespace] = true
+			}
+		}
+	}
+	return homes, legacyRuns
 }
 
 func matches(globs []string, ns string) bool {

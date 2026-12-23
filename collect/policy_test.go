@@ -1,6 +1,7 @@
 package collect
 
 import (
+	"github.com/spro1/kubepicket/snapshot"
 	"os"
 	"strings"
 	"testing"
@@ -68,5 +69,21 @@ func TestPolicyEngines(t *testing.T) {
 	})
 	if got := protects([]podPolicy{gk[0], gk[1], excluded}, "shop"); got != "" {
 		t.Errorf("shop is excluded from one of the three: %q", got)
+	}
+}
+
+func TestEngineHomes(t *testing.T) {
+	old := snapshot.Workload{Namespace: "kyverno", Images: []string{"reg.kyverno.io/kyverno/kyverno:v1.14.4"}}
+	homes, legacyRuns := engineHomes([]snapshot.Workload{old,
+		{Namespace: "gk", Images: []string{"mirror.local/openpolicyagent/gatekeeper:v3.20.0"}},
+		{Namespace: "app", Images: []string{"nginx:1.29"}},
+	})
+	if !homes["kyverno"] || !homes["gk"] || homes["app"] || !legacyRuns {
+		t.Fatalf("homes = %v, legacyRuns = %v", homes, legacyRuns)
+	}
+	// Kyverno 1.20 keeps kyverno.io policies readable but no longer executes them.
+	old.Images = []string{"reg.kyverno.io/kyverno/kyverno:v1.20.0"}
+	if _, legacyRuns := engineHomes([]snapshot.Workload{old}); legacyRuns {
+		t.Fatal("legacy policies must not count on Kyverno 1.20")
 	}
 }

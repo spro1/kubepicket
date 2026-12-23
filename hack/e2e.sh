@@ -19,14 +19,14 @@ echo "== $(kubectl version -o json | grep -m1 -A8 serverVersion | grep gitVersio
 kubectl apply -f deploy/clusterrole.yaml >/dev/null
 
 echo "== default install: no unsuppressed high finding, no path"
-# C07 is skipped: a CVE in the cluster's own version is a true finding, not a false positive.
-$K scan --include-secrets --skip C07 --fail-on high --format json -o /tmp/kp-default.json || fail "default install has high findings"
+# C07 and C13 are skipped: a CVE in the cluster's own version, or in the CoreDNS and etcd it ships, is a true finding, not a false positive.
+$K scan --include-secrets --skip C07,C13 --fail-on high --format json -o /tmp/kp-default.json || fail "default install has high findings"
 grep -q '"paths": \[\]' /tmp/kp-default.json || fail "default install has paths"
 
 echo "== demo: expected paths"
 kubectl apply -f demo/vulnerable.yaml >/dev/null
 kubectl wait --for=condition=Ready pod --all -A --timeout=180s >/dev/null
-set +e; $K scan --include-secrets --skip C07 --fail-on high > /tmp/kp-demo.txt; code=$?; set -e
+set +e; $K scan --include-secrets --skip C07,C13 --fail-on high > /tmp/kp-demo.txt; code=$?; set -e
 [ "$code" = 1 ] || fail "demo scan exit code $code, want 1"
 for want in "ServiceAccount ci/ci-bot → cluster-admin" "User system:anonymous → cluster-admin" "Deployment shop/web → cluster-admin" \
             "Pod ops/backup-0 → cluster-admin" "TOKEN_OF (R12)" "Namespace monitoring"; do
@@ -45,7 +45,7 @@ KUBECONFIG=$LP kubectl config set-cluster c --server="$SERVER" --certificate-aut
 KUBECONFIG=$LP kubectl config set-credentials u --token="$TOKEN" >/dev/null
 KUBECONFIG=$LP kubectl config set-context c --cluster=c --user=u >/dev/null
 KUBECONFIG=$LP kubectl config use-context c >/dev/null
-$K scan --kubeconfig "$LP" --skip C07 --format json -o /tmp/kp-least.json || fail "scan with the minimal ClusterRole failed"
+$K scan --kubeconfig "$LP" --skip C07,C13 --format json -o /tmp/kp-least.json || fail "scan with the minimal ClusterRole failed"
 # Without --include-secrets R12 is the only check that cannot be answered; nothing else may be UNKNOWN.
 unknown=$(grep -B3 '"status": "UNKNOWN"' /tmp/kp-least.json | grep '"check"' | tr -d ' ,\n')
 [ "$unknown" = '"check":"R12"' ] || fail "minimal ClusterRole leaves checks UNKNOWN: $unknown"

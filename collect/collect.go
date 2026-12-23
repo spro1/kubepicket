@@ -22,6 +22,7 @@ import (
 	"k8s.io/client-go/dynamic"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/metadata"
+	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
 	"k8s.io/client-go/tools/pager"
 	"sigs.k8s.io/yaml"
@@ -117,6 +118,8 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 		}
 	}
 	cfg.QPS, cfg.Burst = 50, 100
+	// Deprecation notices about the APIs read are the cluster's business and would only clutter the report.
+	cfg.WarningHandler = rest.NoWarnings{}
 	// Protobuf is several times smaller and faster to decode than JSON; the pod list dominates a large cluster.
 	cfg.ContentType, cfg.AcceptContentTypes = "application/vnd.kubernetes.protobuf", "application/vnd.kubernetes.protobuf,application/json"
 	cfg.Wrap(func(rt http.RoundTripper) http.RoundTripper { return Guard{RT: rt} })
@@ -216,6 +219,11 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 		{Group: "kyverno.io", Version: "v1", Resource: "clusterpolicies"},
 		{Group: "kyverno.io", Version: "v1", Resource: "policies"},
 		{Group: "policies.kyverno.io", Version: "v1", Resource: "validatingpolicies"},
+		// Kyverno 1.14 and 1.15 serve only the earlier versions; a policy read twice counts once.
+		{Group: "policies.kyverno.io", Version: "v1beta1", Resource: "validatingpolicies"},
+		{Group: "policies.kyverno.io", Version: "v1alpha1", Resource: "validatingpolicies"},
+		{Group: "policies.kyverno.io", Version: "v1", Resource: "namespacedvalidatingpolicies"},
+		{Group: "policies.kyverno.io", Version: "v1beta1", Resource: "namespacedvalidatingpolicies"},
 	}
 	if l, err := cs.Discovery().ServerResourcesForGroupVersion("constraints.gatekeeper.sh/v1beta1"); err == nil {
 		for _, r := range l.APIResources {
@@ -263,10 +271,17 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 		c.s.Workloads = append(c.s.Workloads, *w)
 	}
 	sort.Slice(c.s.Workloads, func(i, j int) bool { return c.s.Workloads[i].Ref < c.s.Workloads[j].Ref })
+	home, legacyRuns := engineHomes(c.s.Workloads)
+	if !legacyRuns {
+		c.engines = slices.DeleteFunc(c.engines, func(p podPolicy) bool { return p.legacy })
+	}
 	for i := range c.s.Namespaces {
 		n := &c.s.Namespaces[i]
 		n.NetworkPolicies, n.ClusterPolicy = c.policies[n.Name], c.cluster
-		if n.PodPolicy = protects(c.engines, n.Name); n.PodPolicy != "" {
+		if !home[n.Name] {
+			n.PodPolicy = protects(c.engines, n.Name)
+		}
+		if n.PodPolicy != "" {
 			n.AllowsPrivileged = false
 		}
 	}
