@@ -527,6 +527,13 @@ func workload(p *corev1.Pod) *snapshot.Workload {
 			w.UnpinnedImages = append(w.UnpinnedImages, ct.Image)
 		}
 	}
+	for _, l := range [][]corev1.Container{p.Spec.InitContainers, p.Spec.Containers} {
+		for _, ct := range l {
+			if !slices.Contains(w.Images, ct.Image) {
+				w.Images = append(w.Images, ct.Image)
+			}
+		}
+	}
 	for _, ct := range p.Spec.EphemeralContainers {
 		scs = append(scs, ct.SecurityContext)
 	}

@@ -82,6 +82,7 @@ type Workload struct {
 	NoLimits            bool     `json:"noLimits"`            // a container has no memory limit
 	HostPorts           []int    `json:"hostPorts"`
 	UnpinnedImages      []string `json:"unpinnedImages"` // images without a tag or digest, or tagged latest
+	Images              []string `json:"images"`         // every container image, init containers included
 	System              bool     `json:"system"`
 	Pods                []Pod    `json:"pods"`
 }
@@ -167,6 +168,9 @@ type CVE struct {
 	Summary   string `json:"summary"`
 	FixedIn   string `json:"fixedIn"`
 	URL       string `json:"url"`
+	// Set when the entry stands for an installed add-on version rather than one CVE of Kubernetes itself.
+	IDs       []string `json:"ids,omitempty"`       // every vulnerability known for that version
+	Workloads []string `json:"workloads,omitempty"` // workloads that run it
 }
 
 // SystemNamespace reports namespaces whose contents ship with Kubernetes or the installer.

@@ -328,6 +328,17 @@ func describe(item any) (subject, namespace, resource, evidence, reproduce strin
 		}
 		return v.Ref, "", "", ev, fmt.Sprintf("curl -sk %s://%s:%d/", scheme, v.Host, v.Port), false
 	case snapshot.CVE:
+		if len(v.IDs) > 0 { // an add-on version: one finding however many vulnerabilities it has
+			ids := v.IDs
+			if len(ids) > 5 {
+				ids = append(slices.Clone(ids[:5]), fmt.Sprintf("and %d more", len(v.IDs)-5))
+			}
+			ev := fmt.Sprintf("%d known: %s; run by %s", len(v.IDs), strings.Join(ids, ", "), v.Workloads[0])
+			if n := len(v.Workloads) - 1; n > 0 {
+				ev += fmt.Sprintf(" and %d more", n)
+			}
+			return "Component/" + v.ID, "", "", ev, "https://osv.dev/list?q=" + v.Component, false
+		}
 		ev := v.Summary
 		if v.FixedIn != "" {
 			ev += " (fixed in " + v.FixedIn + ")"

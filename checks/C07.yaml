@@ -3,7 +3,7 @@ title: "Known CVE in the running Kubernetes version"
 severity: high
 input: cves
 match: >
-  item.id != ''
+  item.id != '' && item.ids.size() == 0
 mitre: ["exploitation"]
 owasp: ["K07"]
 remediation: "Upgrade to a release that contains the fix."

@@ -57,6 +57,8 @@ kubepicket scan --node-configz                         # read every kubelet's li
 kubepicket scan --format html -o report.html           # also: json, markdown, sarif, junit, mermaid, dot
 kubepicket scan --namespace shop,payments              # only what belongs to these namespaces
 kubepicket explain R06                                 # what a check looks for and how to fix it
+kubepicket images                                      # container images in use, and the add-ons recognised among them
+kubepicket images --format json > images.cdx.json      # the same as a CycloneDX inventory for an image scanner
 kubepicket scan --verify                               # have the API server confirm the permissions behind each path
 kubepicket scan --ignore-policies                      # trust Pod Security Admission only, not Kyverno or Gatekeeper
 kubepicket scan --baseline report.json --fail-on high  # CI: fail only on new high findings
@@ -64,7 +66,7 @@ kubepicket collect -o snap.json                        # collect in an air-gappe
 kubepicket analyze snap.json                           # ... analyze elsewhere
 kubepicket diff old.json new.json                      # what appeared and what was fixed
 kubepicket paths --from ServiceAccount/ci/ci-bot --to cluster-admin
-kubepicket checks                                      # the 53 built-in checks
+kubepicket checks                                      # the 54 built-in checks
 ```
 
 Pod mode, in a pod you start yourself (kubepicket never creates anything):
@@ -121,7 +123,7 @@ finding, but the path through it exists and `--all` shows it.
 
 ## Checks
 
-53 checks in four areas: RBAC (R), workloads (W), control plane (C), network (N). Each is one YAML
+54 checks in four areas: RBAC (R), workloads (W), control plane (C), network (N). Each is one YAML
 file with a CEL expression, its own test fixtures and an OWASP Kubernetes Top 10 mapping.
 To add one, see [docs/checks.md](docs/checks.md). `--checks-dir` loads checks from outside the binary.
 
@@ -140,9 +142,14 @@ To add one, see [docs/checks.md](docs/checks.md). `--checks-dir` loads checks fr
 - Pod mode reviews permissions per namespace and can usually not list namespaces. Name them with
   `--namespaces` or merge with a kubeconfig snapshot.
 - CVE matching uses the API server's version and each node's kubelet version; other components are assumed to match the API server.
+- Add-ons (Cilium, Istio, Argo CD, CoreDNS, ingress-nginx and about twenty more) are matched by the
+  version in their image tag against advisories from [OSV](https://osv.dev/). An image tagged `latest`
+  or built in-house is not judged; a vendor build that backports fixes under the same tag still
+  matches; an advisory about an optional feature matches whether or not the feature is on.
+- `images --format json` lists images, not the packages inside them: kubepicket never pulls an image.
 - Built for self-managed clusters. Default-install noise was verified on kubeadm (kind, Kubernetes 1.34 to 1.37)
   and k3s. Other installers and managed services (EKS, GKE, AKS) are not covered: their own components may be
   reported, so review the first report and keep it as `--baseline`.
-- Not in scope: image CVE scanning, full CIS compliance, runtime detection, admission control.
+- Not in scope: scanning image contents, full CIS compliance, runtime detection, admission control.
 
 Docs: [docs/](docs/index.md) · Design: [docs/design.md](docs/design.md) · License: Apache 2.0

@@ -1,0 +1,16 @@
+id: C13
+title: "Known vulnerabilities in the installed version of a cluster add-on (version read from the image tag)"
+severity: high
+input: cves
+match: >
+  item.ids.size() > 0
+mitre: ["exploitation"]
+owasp: ["K07"]
+remediation: "Upgrade the add-on. Check each advisory: some only apply when an optional feature is enabled."
+references:
+  - https://osv.dev/
+tests:
+  match:
+    - {"id": "cilium@v1.15.0", "component": "cilium", "version": "v1.15.0", "severity": "high", "ids": ["CVE-2026-0001"], "workloads": ["DaemonSet/kube-system/cilium"]}
+  nomatch:
+    - {"id": "CVE-2026-0001", "component": "kube-apiserver", "version": "v1.37.0", "severity": "high"}

@@ -5,10 +5,12 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
@@ -33,6 +35,97 @@ func get(url string, v any) error {
 		return fmt.Errorf("%s: %s", url, resp.Status)
 	}
 	return json.NewDecoder(resp.Body).Decode(v)
+}
+
+// addon reads the advisories OSV holds for an add-on's Go modules. Only GitHub advisories are kept:
+// they are written against release versions, while the Go vulnerability database uses module
+// versions that for some projects are not the release number.
+func addon(name string, modules []string) ([]cve.Record, error) {
+	byID := map[string]cve.Record{}
+	for _, mod := range modules {
+		body, _ := json.Marshal(map[string]any{"package": map[string]string{"name": mod, "ecosystem": "Go"}})
+		resp, err := (&http.Client{Timeout: 30 * time.Second}).Post("https://api.osv.dev/v1/query", "application/json", bytes.NewReader(body))
+		if err != nil {
+			return nil, err
+		}
+		var r struct {
+			Vulns []struct {
+				ID       string
+				Aliases  []string
+				Summary  string
+				Affected []struct {
+					Package struct{ Name string }
+					Ranges  []struct {
+						Type   string
+						Events []struct{ Introduced, Fixed, Last_affected string }
+					}
+				}
+				Database_specific struct{ Severity string }
+			}
+			Next_page_token string
+		}
+		err = json.NewDecoder(resp.Body).Decode(&r)
+		resp.Body.Close()
+		if err != nil || resp.StatusCode != 200 || r.Next_page_token != "" {
+			return nil, fmt.Errorf("osv %s: status %s, paged %v, %v", mod, resp.Status, r.Next_page_token != "", err)
+		}
+		for _, v := range r.Vulns {
+			if !strings.HasPrefix(v.ID, "GHSA-") {
+				continue
+			}
+			rec := cve.Record{ID: v.ID, Summary: v.Summary, Product: name, URL: "https://osv.dev/vulnerability/" + v.ID,
+				Severity: map[string]string{"LOW": "low", "MODERATE": "medium", "HIGH": "high", "CRITICAL": "critical"}[v.Database_specific.Severity]}
+			if rec.Severity == "" {
+				rec.Severity = "medium"
+			}
+			for _, a := range v.Aliases {
+				if strings.HasPrefix(a, "CVE-") {
+					rec.ID = a
+				}
+			}
+			for _, a := range v.Affected {
+				if a.Package.Name != mod {
+					continue
+				}
+				for _, rg := range a.Ranges {
+					if rg.Type != "SEMVER" && rg.Type != "ECOSYSTEM" {
+						continue
+					}
+					cur := cve.Range{To: "*"}
+					for _, e := range rg.Events {
+						switch {
+						case e.Introduced != "":
+							cur = cve.Range{From: e.Introduced, To: "*"}
+							if cur.From == "0" {
+								cur.From = "0.0.0"
+							}
+						case e.Fixed != "":
+							cur.To = e.Fixed
+							rec.Ranges, cur = append(rec.Ranges, cur), cve.Range{}
+						case e.Last_affected != "":
+							cur.To, cur.Inclusive = e.Last_affected, true
+							rec.Ranges, cur = append(rec.Ranges, cur), cve.Range{}
+						}
+					}
+					if cur.From != "" {
+						rec.Ranges = append(rec.Ranges, cur)
+					}
+				}
+			}
+			if old, dup := byID[rec.ID]; len(rec.Ranges) > 0 {
+				if dup { // the same advisory listed under two module paths (v2, v3)
+					rec.Ranges = append(old.Ranges, rec.Ranges...)
+				}
+				byID[rec.ID] = rec
+			}
+		}
+	}
+	out := make([]cve.Record, 0, len(byID))
+	for _, r := range byID {
+		out = append(out, r)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
+	return out, nil
 }
 
 func main() {
@@ -102,6 +195,15 @@ func main() {
 	}
 	fmt.Fprintf(os.Stderr, "%d feed items: %d cluster component records, %d other products, %d without a cve.org record\n",
 		len(f.Items), len(out.Records), skipped, missing)
+	for _, c := range cve.Components {
+		recs, err := addon(c.Name, c.Modules)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		fmt.Fprintf(os.Stderr, "%s: %d advisories\n", c.Name, len(recs))
+		out.Records = append(out.Records, recs...)
+	}
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", " ")
 	enc.Encode(out)

@@ -1,6 +1,7 @@
-// Package cve matches component versions against Kubernetes CVEs. The data file is built at
-// release time (hack/cvegen) from the official CVE feed plus cve.org version ranges, and is
-// embedded: a scan never fetches anything.
+// Package cve matches component versions against known vulnerabilities: Kubernetes itself by the
+// cluster and kubelet versions, add-ons by the version in their image tag. The data file is built
+// at release time (hack/cvegen) from the official Kubernetes CVE feed, cve.org version ranges and
+// OSV advisories, and is embedded: a scan never fetches anything.
 package cve
 
 import (
@@ -10,6 +11,7 @@ import (
 	"os"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/spro1/kubepicket/snapshot"
@@ -110,6 +112,9 @@ func (d *Data) Match(version string, kubelets []string) []snapshot.CVE {
 	}
 	var out []snapshot.CVE
 	for _, r := range d.Records {
+		if !strings.HasPrefix(r.Product, "kube") { // an add-on: judged by its image tag in MatchImages
+			continue
+		}
 		versions := []string{version}
 		switch r.Product {
 		case "kubelet", "kube-proxy":

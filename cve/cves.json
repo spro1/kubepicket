@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:18:55Z",
+ "generated": "2026-12-23T05:33:44Z",
  "records": [
   {
    "id": "CVE-2026-126533",
@@ -1962,6 +1962,8120 @@
      "from": "unspecified",
      "to": "v1.6.5",
      "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-29178",
+   "summary": "Access to Unix domain socket can lead to privileges escalation in Cilium",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6p8v-8cq8-v2r3",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.11.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.10.0",
+     "to": "1.10.11"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.16"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-29179",
+   "summary": "Improper Privilege Management in Cilium",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fmrf-gvjp-5j5g",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.11.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.10.0",
+     "to": "1.10.11"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.16"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-27593",
+   "summary": "cilium-agent container can access the host via `hostPath` mount",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-4hc4-pgfx-3mrx",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.15"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.8"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-27594",
+   "summary": "Potential network policy bypass when routing IPv6 traffic ",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8fg8-jh2h-f2hc",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.15"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.8"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-27595",
+   "summary": "Cilium eBPF filters may be temporarily removed during agent restart",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-r5x6-w42p-jhpp",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-29002",
+   "summary": "Debug mode leaks confidential data in Cilium",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-pg5p-wwp8-97g8",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.10.0",
+     "inclusive": true
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.11.16"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.9"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-30851",
+   "summary": "Potential HTTP policy bypass when using header rules in Cilium",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-2h44-x2wx-49f4",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.16"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.9"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-34242",
+   "summary": "Cilium vulnerable to information leakage via incorrect ReferenceGrant handling",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-r7wr-4w5q-55m6",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.13.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-39347",
+   "summary": "Kubernetes users may update Pod labels to bypass network policy",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gj2r-phwg-6rww",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.2"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.12.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-41332",
+   "summary": "Specific Cilium configurations vulnerable to DoS via Kubernetes annotations",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-24m5-r6hv-ccgp",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.2"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.12.14"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-41333",
+   "summary": "Cilium vulnerable to bypass of namespace restrictions in CiliumNetworkPolicy ",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-4xp2-w642-7mcx",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.2"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.12.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-25630",
+   "summary": "Unencrypted ingress/health traffic when using Wireguard transparent encryption",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7496-fgv9-xw82",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-25631",
+   "summary": "Unencrypted traffic between pods when using Wireguard and an external kvstore",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-x989-52fc-4vr4",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-28248",
+   "summary": "Intermittent HTTP policy bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-68mj-9pjq-mc85",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.13.9",
+     "to": "1.13.13"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.8"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-28249",
+   "summary": "Unencrypted traffic between nodes when using IPsec and L7 policies",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-j89h-qrvr-xc36",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.13"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.8"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-28250",
+   "summary": "Unencrypted traffic between nodes when using WireGuard and L7 policies",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v6q2-4qr3-5cw6",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.8"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-28860",
+   "summary": "Cilium has insecure IPsec transport encryption",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-pwqm-x5x6-5586",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.4.0",
+     "to": "1.13.14"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.9"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-37307",
+   "summary": "Cilium leaks sensitive information in cilium-bugtool",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-wh78-7948-358j",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.13.17"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.12"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-42486",
+   "summary": "Cilium leaks information via incorrect ReferenceGrant update logic in Gateway API",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-vwf8-q6fw-4wcm",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.16.0",
+     "to": "1.16.1"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-42487",
+   "summary": "Gateway API route matching order contradicts specification",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qcm3-7879-xcww",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.16.0",
+     "to": "1.16.1"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-42488",
+   "summary": "Policy bypass for Host Firewall policy due to race condition in Cilium agent",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q7w8-72mr-vpgw",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.14"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-47825",
+   "summary": "Cilium's CIDR deny policies may not take effect when a more narrow CIDR allow is present",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3wwx-63fv-pfq6",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.15.0",
+     "to": "1.15.10"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.16"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-52529",
+   "summary": "Cilium's Layer 7 policy enforcement may not occur in policies with wildcarded port ranges",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xg58-75qf-9r67",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.16.0",
+     "to": "1.16.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-23028",
+   "summary": "DoS in Cilium agent DNS proxy from crafted DNS responses",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9m5p-c77c-f9j7",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.18"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.12"
+    },
+    {
+     "from": "1.16.0",
+     "to": "1.16.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-23047",
+   "summary": "Cilium has an information leakage via insecure default Hubble UI CORS header",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h78m-j95m-5356",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.14.19"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.13"
+    },
+    {
+     "from": "1.16.0",
+     "to": "1.16.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-30162",
+   "summary": "Cilium East-west traffic not subject to egress policy enforcement for requests via Gateway API load balancers",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-24qp-4xx8-3jvj",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.16.0",
+     "to": "1.16.8"
+    },
+    {
+     "from": "1.17.0",
+     "to": "1.17.2"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.15"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-30163",
+   "summary": "Cilium node based network policies may incorrectly allow workload traffic",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-c6pf-2v8j-96mc",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.16.0",
+     "to": "1.16.8"
+    },
+    {
+     "from": "1.17.0",
+     "to": "1.17.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-32793",
+   "summary": "In Cilium, packets from terminating endpoints may not be encrypted in Wireguard-enabled clusters",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-5vxx-c285-pcq4",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.15.16"
+    },
+    {
+     "from": "1.16.0",
+     "to": "1.16.9"
+    },
+    {
+     "from": "1.17.0",
+     "to": "1.17.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-64715",
+   "summary": "Cilium with misconfigured toGroups in policies can lead to unrestricted egress traffic",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-38pp-6gcp-rqvm",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.18.0",
+     "to": "1.18.4"
+    },
+    {
+     "from": "1.17.0",
+     "to": "1.17.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.16.17"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-26963",
+   "summary": "Cilium may not enforce host firewall policies when Native Routing, WireGuard and Node Encryption are enabled",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-5r23-prx4-mqg3",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.18.0",
+     "to": "1.18.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33726",
+   "summary": "Cilium L7 proxy may bypass Kubernetes NetworkPolicy for same-node traffic",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hxv8-4j4r-cqgv",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.14"
+    },
+    {
+     "from": "1.18.0",
+     "to": "1.18.8"
+    },
+    {
+     "from": "1.19.0",
+     "to": "1.19.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41520",
+   "summary": "Cillium exposes sensitive information included in the cilium-bugtool debug archive",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-gj49-89wh-h4gj",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.15"
+    },
+    {
+     "from": "1.18.0",
+     "to": "1.18.9"
+    },
+    {
+     "from": "1.19.0",
+     "to": "1.19.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-49445",
+   "summary": "Cilium vulnerable to sensitive information disclosure and cluster disruption via local Envoy admin socket access",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-3fcv-jvfp-m4q9",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.19.0",
+     "to": "1.19.2"
+    },
+    {
+     "from": "1.18.0",
+     "to": "1.18.8"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.17.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-53935",
+   "summary": "CiliumLocalRedirectPolicy addressMatcher allows cross-namespace service traffic hijacking and can break service translation",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q6h5-q3q6-f87x",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.19.0",
+     "to": "1.19.4"
+    },
+    {
+     "from": "1.18.2",
+     "to": "1.18.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.17.16"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-56742",
+   "summary": "Cilium: Namespaced HTTPRoutes can redirect traffic to other namespaces",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-w7c2-w76w-5hmj",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.17"
+    },
+    {
+     "from": "1.19.0",
+     "to": "1.19.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-56743",
+   "summary": "Cilium may unexpectedly allow ingress traffic from the local namespace when a Kubernetes NetworkPolicy is configured with an ipBlock match",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-fm8w-2m5w-9j7r",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.19.0",
+     "to": "1.19.5"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c66w-hq56-4q97",
+   "summary": "Network policy may be bypassed by some ICMP Echo Requests",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-c66w-hq56-4q97",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "1.7.8",
+     "to": "1.7.15"
+    },
+    {
+     "from": "1.8.3",
+     "to": "1.8.8"
+    },
+    {
+     "from": "1.9.0",
+     "to": "1.9.5"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pfhr-pccp-hwmh",
+   "summary": "Network Policies \u0026 (Clusterwide) Cilium Network Policies with namespace label selectors may unexpectedly select pods with maliciously crafted labels",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-pfhr-pccp-hwmh",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.14"
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.11.8"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.1"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wc5v-r48v-g4vh",
+   "summary": "Cilium host policy bypass in endpoint-routes mode with dual-stack",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-wc5v-r48v-g4vh",
+   "product": "cilium",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.13"
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.11.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-13597",
+   "summary": "Exposure of Sensitive Information to an Unauthorized Actor and Insertion of Sensitive Information Into Sent Data in Calico",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-pf59-j7c2-rh6x",
+   "product": "calico",
+   "ranges": [
+    {
+     "from": "3.14.0",
+     "to": "3.14.1"
+    },
+    {
+     "from": "3.13.0",
+     "to": "3.13.4"
+    },
+    {
+     "from": "3.12.0",
+     "to": "3.12.2"
+    },
+    {
+     "from": "3.11.0",
+     "to": "3.11.3"
+    },
+    {
+     "from": "3.10.0",
+     "to": "3.10.4"
+    },
+    {
+     "from": "3.9.0",
+     "to": "3.9.6"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.8.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-28224",
+   "summary": "Calico vulnerable to pod route hijacking",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9394-xfq9-6qrp",
+   "product": "calico",
+   "ranges": [
+    {
+     "from": "3.22.0",
+     "to": "3.22.2"
+    },
+    {
+     "from": "3.21.0",
+     "to": "3.21.5"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.20.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-41378",
+   "summary": "Calico Typha denial of service vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5r5h-q934-cccp",
+   "product": "calico",
+   "ranges": [
+    {
+     "from": "3.26.0",
+     "to": "3.26.3"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.25.1",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-33522",
+   "summary": "Calico privilege escalation vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6362-gv4m-53ww",
+   "product": "calico",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.26.5"
+    },
+    {
+     "from": "3.27.0",
+     "to": "3.27.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41184",
+   "summary": "Calico Inserts Sensitive Information into Log File",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9p7w-w5q6-mxj3",
+   "product": "calico",
+   "ranges": [
+    {
+     "from": "2.0.0",
+     "to": "3.31.6"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.11.0-cni-plugin.0.20260417001138-cd73bc2cea0f"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41185",
+   "summary": "Calico Inserts Sensitive Information into Log File",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-m67g-87rx-v42c",
+   "product": "calico",
+   "ranges": [
+    {
+     "from": "2.0.0",
+     "to": "3.31.6"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.11.0-cni-plugin.0.20260417001138-cd73bc2cea0f"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1002104",
+   "summary": "Kubernetes ingress exposes sensitive information",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-p3x5-5xpx-9phm",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8553",
+   "summary": "ingress-nginx component for Kubernetes allows file overwrite",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hhpm-74pm-hf35",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.28.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25745",
+   "summary": "Improper Input Validation in k8s.io/ingress-nginx",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-pvmg-xgmx-9mxh",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.2.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-25748",
+   "summary": "Ingress-nginx `path` sanitization can be bypassed with newline character",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-863x-868h-968x",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.2.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-4886",
+   "summary": "Ingress-nginx path sanitization can be bypassed",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-gvrm-w2f9-f77q",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-5043",
+   "summary": "Ingress nginx annotation injection causes arbitrary command execution",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5wj4-wffq-3378",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-5044",
+   "summary": "Ingress-nginx code injection via nginx.ingress.kubernetes.io/permanent-redirect annotation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fp9f-44c2-cw27",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-1097",
+   "summary": "ngress-nginx controller - configuration injection via unsanitized auth-tls-match-cn annotation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-823x-fv5p-h7hw",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.12.0-beta.0",
+     "to": "1.12.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-1098",
+   "summary": "ingress-nginx controller - configuration injection via unsanitized mirror annotations",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-vg63-w3p9-jc9m",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.12.0-beta.0",
+     "to": "1.12.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-1974",
+   "summary": "ingress-nginx admission controller RCE escalation",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-mgvx-rpfc-9mpv",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.12.0-beta.0",
+     "to": "1.12.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-24513",
+   "summary": "ingress-nginx controller - auth secret file path traversal vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-242m-6h72-7hgp",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.12.0-beta.0",
+     "to": "1.12.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-24514",
+   "summary": "ingress-nginx controller - configuration injection via unsanitized auth-url annotation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fwwp-xcxw-39vq",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.5"
+    },
+    {
+     "from": "1.12.0-beta.0",
+     "to": "1.12.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-1580",
+   "summary": "ingress-nginx's `nginx.ingress.kubernetes.io/auth-method` Ingress annotation can be used to inject configuration into nginx",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-9h3p-52vh-959w",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-24512",
+   "summary": "ingress-nginx's `rules.http.paths.path` Ingress field can be used to inject configuration into nginx",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jx8c-56mg-h6vp",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-24513",
+   "summary": "ingress-nginx has Improper Check for Unusual or Exceptional Conditions",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-4g2f-xcph-2335",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-24514",
+   "summary": "ingress-nginx vulnerable to Allocation of Resources Without Limits or Throttling ",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-2pf9-vr92-6h3v",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-4342",
+   "summary": "ingress-nginx comment-based nginx configuration injection",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-f53h-mxv9-cp98",
+   "product": "ingress-nginx",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.0.0-20260319175635-5183b7d86137"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-15598",
+   "summary": "Traefik Missing Authentication",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-2cjc-rgmp-x649",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "1.6.0",
+     "to": "1.6.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-12452",
+   "summary": "Containous Traefik Exposes Password Hashes",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r3fq-cmmw-cpmm",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.7.12"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-20894",
+   "summary": "Improper Authentication",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-q9mp-79cp-9g8j",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.2.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-15129",
+   "summary": "Traefik vulnerable to Open Redirect via handling of X-Forwarded-Prefix header",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6qq8-5wq3-86rp",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "1.5.0-rc5",
+     "to": "1.7.26"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.3.0-rc6"
+    },
+    {
+     "from": "2.3.0-rc1",
+     "to": "2.3.0-rc6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-9321",
+   "summary": "Traefik has an Improper Certificate Handling issue",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7h6j-2268-fhcm",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.1.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-32813",
+   "summary": "Header dropping in traefik",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-m697-4v8f-55qg",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.30",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.4.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-23469",
+   "summary": "Traefik may display authorization header in the debug logs",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-h2ph-vhm7-g4hp",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.9.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-23632",
+   "summary": "Skip the router TLS configuration when the host header is an FQDN",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-hrhx-6h34-j5hc",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.6.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39271",
+   "summary": "Traefik HTTP/2 connections management could cause a denial of service",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-c6hx-pjc3-7fqr",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.8.8"
+    },
+    {
+     "from": "2.9.0-rc1",
+     "to": "2.9.0-rc5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-46153",
+   "summary": "Traefik routes exposed with an empty TLSOption",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-468w-8x39-gj5v",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.9.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-29013",
+   "summary": "Traefik HTTP header parsing could cause a denial of service ",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7hj9-rv74-5g92",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.9.10"
+    },
+    {
+     "from": "2.10.0-rc1",
+     "to": "2.10.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-47106",
+   "summary": "Traefik incorrectly processes fragment in the URL, leads to Authorization Bypass",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-fvhj-4qfh-q2hm",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.10.6"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.0-beta5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-47124",
+   "summary": "Traefik vulnerable to potential DDoS via ACME HTTPChallenge",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8g85-whqh-cr2f",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.10.6"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.0-beta5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-47633",
+   "summary": "Traefik docker container using 100% CPU",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6fwg-jrfw-ff7p",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.10.6"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.0-beta5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-54365",
+   "summary": "Traefik vulnerable to HTTP/2 request causing denial of service ",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7v4p-328v-8v5g",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.10.5"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.0.0-beta4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-28869",
+   "summary": "Traefik vulnerable to denial of service with Content-length header",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-4vwx-54mw-vqfw",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.2"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.2"
+    },
+    {
+     "from": "3.0.0-beta3",
+     "to": "3.0.0-rc5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-39321",
+   "summary": "Bypassing IP allow-lists in traefik via HTTP/3 early data requests in QUIC 0-RTT handshakes",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-gxrv-wf35-62w9",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.6"
+    },
+    {
+     "from": "3.0.0-beta3",
+     "to": "3.0.4"
+    },
+    {
+     "from": "3.1.0-rc1",
+     "to": "3.1.0-rc3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-45410",
+   "summary": "HTTP client can manipulate custom HTTP headers that are added by Traefik",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-62c8-mh53-4cqv",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.9"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.9"
+    },
+    {
+     "from": "3.0.0-beta3",
+     "to": "3.1.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-52003",
+   "summary": "Traefik's X-Forwarded-Prefix Header still allows for Open Redirect",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h924-8g65-j9wg",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.14"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.2.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-32431",
+   "summary": "Traefik has a possible vulnerability with its path matchers",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6p68-w45g-48j7",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.23"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.6"
+    },
+    {
+     "from": "3.4.0-rc1",
+     "to": "3.4.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-47952",
+   "summary": "Traefik allows path traversal using url encoding",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-vrch-868g-9jx5",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.25"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.4.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-54386",
+   "summary": "Traefik Client Plugin's Path Traversal Vulnerability Allows Arbitrary File Overwrite and Remote Code Execution",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-q6gg-9f92-r9wg",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.28"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.4.5"
+    },
+    {
+     "from": "3.5.0-rc1",
+     "to": "3.5.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-66490",
+   "summary": "Path Normalization Bypass in Traefik Router + Middleware Rules",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gm3x-23wp-hc2c",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.32"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-66491",
+   "summary": "Traefik Inverted TLS Verification Logic in ingress-nginx Provider",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7vww-mvcr-x6vj",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.5.0",
+     "to": "3.6.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-121966",
+   "summary": "Traefik: ForwardAuth authentication-server connection reuse allows cross-client NTLM/Negotiate impersonation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-hrpp-p4fc-wwf8",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.60"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.7.16"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-22045",
+   "summary": "Traefik's ACME TLS-ALPN fast path lacks timeouts and close on handshake stall",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-cwjm-3f7h-9hwq",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.35"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-25949",
+   "summary": "Traefik: TCP readTimeout bypass via STARTTLS on Postgres",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-89p3-4642-cr2w",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.6.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-26998",
+   "summary": "Traefik has unbounded io.ReadAll on auth server response body that causes OOM DOS",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-fw45-f5q2-2p4x",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.38"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-26999",
+   "summary": "Traefik: tcp router clears read deadlines before tls forwarding, enabling stalled handshakes (Slowloris DOS)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-xw98-5q62-jx94",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.38"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-29054",
+   "summary": "traefik CVE-2024-45410 fix bypass: lowercase `Connection` tokens can delete traefik-managed forwarded identity headers (for example, `X-Real-Ip`)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-92mv-8f8w-wq52",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "2.11.9",
+     "to": "2.11.38"
+    },
+    {
+     "from": "3.1.3",
+     "to": "3.6.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-29777",
+   "summary": "Traefik: kubernetes gateway rule injection via unescaped backticks in HTTPRoute match values",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8q2w-wr49-whqj",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.40",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-32305",
+   "summary": "Traefik has a Potential mTLS Bypass via Fragmented TLS ClientHello Causing Pre-SNI Sniff Fallback to Default Non-mTLS TLS Config",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-wvvq-wgcr-9q48",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.41"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-ea.2"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.11"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-32595",
+   "summary": "Traefik Affected by BasicAuth Middleware Timing Attack Allows Username Enumeration",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-g3hg-j4jv-cwfr",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.41"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.11"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-ea.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-32695",
+   "summary": "Traefik has Knative Ingress Rule Injection that Allows Host Restriction Bypass",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-67jx-r9pv-98rj",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.42",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.11"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-ea.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33433",
+   "summary": "Traefik Vulnerable to BasicAuth/DigestAuth Identity Spoofing via Non-Canonical headerField",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qr99-7898-vr7c",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.42"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.6.12"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-ea.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-35051",
+   "summary": "Traefik's ForwardAuth trustForwardHeader=false allows spoofed X-Forwarded-Prefix to bypass authentication",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6384-m2mw-rf54",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.43"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-rc.2"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.6.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-39858",
+   "summary": "Traefik: Pre-authentication decision bypass due to forwarded alias spoofing",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5m6w-wvh7-57vm",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.43"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-rc.2"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.6.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-40912",
+   "summary": "Traefik has an StripPrefixRegex Middleware Authorization Bypass via Path/RawPath Desync",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6jwx-7vp4-9847",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.43"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-rc.2"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.6.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41174",
+   "summary": "Traefik Kubernetes CRD allows unauthorized cross-namespace middleware binding",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xhjw-95fp-8vgq",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.43"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-rc.2"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.6.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41181",
+   "summary": "Traefik's errors middleware forwards Authorization and Cookie headers to separate error page service",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-p6hg-qh38-555r",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.44"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.15"
+    },
+    {
+     "from": "3.7.0-rc.0",
+     "to": "3.7.0-rc.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41263",
+   "summary": "Traefik: A timing side-channel vulnerability allows for valid username enumeration via BasicAuth middleware",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6x2q-h3cr-8j2h",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.43"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-rc.2"
+    },
+    {
+     "from": "3.0.0-beta1",
+     "to": "3.6.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-44774",
+   "summary": "Traefik: Gateway API TraefikService backend accepts rest@internal, allowing unauthorized exposure of the REST provider despite providers.rest.insecure=false",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-96qj-4jj5-wcjc",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.46"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.1"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.17"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-48020",
+   "summary": "Traefik has a StripPrefix Route-Level Auth Bypass via Path Normalization",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-xf64-8mw2-4gr2",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.48"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.19"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-48491",
+   "summary": "Traefik: SNICheck ignores wildcard TLSOptions mappings, allowing domain-fronted mTLS bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5r4w-85f3-pw66",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.48"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-53622",
+   "summary": "Traefik: HTTP/3 mTLS bypass via exact SNI TLSOptions lookup for wildcard and mixed-case hosts",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-9cr8-q42q-g8m7",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.51"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.3"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.18"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54761",
+   "summary": "Traefik: Kubernetes Gateway crossProviderNamespaces bypass allows HTTPRoute outside the allowlist to expose internal Traefik services",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3g6v-2r68-prfc",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.50",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.21"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54762",
+   "summary": "Traefik Kubernetes Ingress NGINX provider fails open when auth-secret resolution fails",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-4mr2-fg2p-w63c",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54763",
+   "summary": "Traefik: Incomplete fix for CVE-2026-33433 + CVE-2026-39858 cross-cohort: headerField underscore-variant identity spoofing in BasicAuth / DigestAuth / ForwardAuth",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-x677-9fxg-v5c5",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.51"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.22"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54764",
+   "summary": "Traefik: ForwardAuth middleware leaks X-Forwarded-Port spoofing via untrusted X-Forwarded-Proto when trustForwardHeader=false",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3q9r-p662-5j8m",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.51"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.22"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54765",
+   "summary": "Traefik: Gateway HTTPRoute backendRef filters can leak backend context across routes sharing a Service:port",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6p8f-p8j2-rqmv",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.7.0",
+     "to": "3.7.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-65600",
+   "summary": "Traefik: Authentication Bypass via Path Traversal in ReplacePathRegex Middleware",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-cxjq-mrr5-89rv",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.52"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.23"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-65602",
+   "summary": "Traefik CRD IngressRouteTCP ServersTransport Cross-Provider Namespace Bypass",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-42cj-m3vj-89wv",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.6.0",
+     "to": "3.6.23"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-67309",
+   "summary": "Traefik: Kubernetes Ingress NGINX RewriteTarget Path Traversal Allows Route-Level Authentication Bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-8rxv-jg7p-wvg3",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.7.0",
+     "to": "3.7.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-71324",
+   "summary": "Traefik: Cross-user response poisoning via proxied CONNECT on Traefik's shared backend keep-alive pool",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3ccp-42pg-hgv6",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.53"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.24"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-71325",
+   "summary": "Traefik: `allowCrossNamespace=false` bypass via `@kubernetescrd` TraefikService backendRef",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-62fc-8686-hfmq",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.54"
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.6.25"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-71326",
+   "summary": "Traefik: BasicAuth singleflight key collision allows authenticated identity spoofing",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-6765-c87h-8mrf",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.6.11",
+     "to": "3.6.25"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-71327",
+   "summary": "Traefik: Gateway API route identity collision allows cross-namespace backend hijacking",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fgjj-px3w-67xx",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.0.0",
+     "to": "3.6.25"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88004",
+   "summary": "Traefik entrypoint header-name sanitization bypassed via request trailers",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-v67p-phpq-fc8x",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "3.2.0",
+     "to": "3.7.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88007",
+   "summary": "Traefik HTTP/3 Backend NTLM Connection Reuse",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-qqjf-53cj-pwvv",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "2.11.0",
+     "to": "2.11.57"
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.7.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88008",
+   "summary": "Traefik: Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling') and Incorrect Authorization",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-w4v4-9rw7-5326",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "2.11.26",
+     "to": "2.11.57"
+    },
+    {
+     "from": "3.4.2",
+     "to": "3.7.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88009",
+   "summary": "Traefik: Rootless HTTP/1 request-target routes as \"/\" but is forwarded verbatim, bypassing path-scoped routing, middleware guards and access logging",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-f52w-8j3h-j724",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.57"
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.7.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88010",
+   "summary": "Traefik: BasicAuth singleflight coalescing reintroduces an unauthenticated username-enumeration timing oracle",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8fcf-v89g-xpg6",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "*"
+    },
+    {
+     "from": "3.6.11",
+     "to": "3.7.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88878",
+   "summary": "Traefik: respondingTimeouts.readTimeout is not applied to HTTP/3, leaving slow-body uploads unbounded",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7ghq-v6jf-g56c",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "2.8.2",
+     "to": "2.11.56"
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.7.12"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-88879",
+   "summary": "Traefik: ForwardAuth identity spoofing via dot-form header alias",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-rf44-j88r-hh8c",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.56"
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.7.12"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3wqc-mwfx-672p",
+   "summary": "Traefik affected by Go oauth2/jws Improper Validation of Syntactic Correctness of Input vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3wqc-mwfx-672p",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.24"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.6"
+    },
+    {
+     "from": "3.4.0-rc1",
+     "to": "3.4.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-46wh-3698-f2cx",
+   "summary": "Traefik: Deny Rule Bypass via Unauthenticated Malicious gRPC Requests in gRPC-Go Dependency (CVE-2026-33186)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-46wh-3698-f2cx",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.42"
+    },
+    {
+     "from": "3.0.0-beta3",
+     "to": "3.6.12"
+    },
+    {
+     "from": "3.7.0-ea.1",
+     "to": "3.7.0-ea.3"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4hjq-9h5c-252j",
+   "summary": "Traefik: HTTP/2 frames can cause a running server to panic",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-4hjq-9h5c-252j",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.40"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.10"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5423-jcjm-2gpv",
+   "summary": "Traefik affected by Go HTTP Request Smuggling Vulnerability",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-5423-jcjm-2gpv",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.24"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.6"
+    },
+    {
+     "from": "3.4.0-rc1",
+     "to": "3.4.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7f4j-64p6-5h5v",
+   "summary": "Traefik affected by HTTP/2 CONTINUATION flood in net/http",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7f4j-64p6-5h5v",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.2"
+    },
+    {
+     "from": "3.0.0-rc1",
+     "to": "3.0.0-rc5"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7jmw-8259-q9jx",
+   "summary": "Traefik has unexpected behavior with IPv4-mapped IPv6 addresses",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7jmw-8259-q9jx",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.4"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.4"
+    },
+    {
+     "from": "3.0.0-beta3",
+     "to": "3.0.2"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f7cq-5v43-8pwp",
+   "summary": "Traefik vulnerable to GO issue allowing malformed DNS message to cause infinite loop",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-f7cq-5v43-8pwp",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.3"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.1"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gv8r-9rw9-9697",
+   "summary": "Traefik affected by TLS ClientAuth Bypass on HTTP/3",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-gv8r-9rw9-9697",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.34",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.37"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.8"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hxr6-2p24-hf98",
+   "summary": "Traefik affected by CVE-2024-53259",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hxr6-2p24-hf98",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.15"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.2.2"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rvj4-q8q5-8grf",
+   "summary": "ACME DNS: Azure Identity Libraries Elevation of Privilege Vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-rvj4-q8q5-8grf",
+   "product": "traefik",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.11.5"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-12243",
+   "summary": "Istio may not check inbound TCP connections against istio-policy",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6g5f-f5pm-mjrg",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "1.1.0",
+     "to": "1.1.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-14993",
+   "summary": "Istio ReDoS Vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-qcvw-82hh-gq38",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.1.13"
+    },
+    {
+     "from": "1.2.0",
+     "to": "1.2.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-18817",
+   "summary": "Istio vulnerable to denial of service",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-vc7h-cmp3-4hw5",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "1.3.0",
+     "to": "1.3.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-16844",
+   "summary": "Authorization bypass in Istio",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-82mm-ffjr-h86c",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "1.5.0",
+     "to": "1.5.9"
+    },
+    {
+     "from": "1.6.0",
+     "to": "1.6.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-39155",
+   "summary": "Authorization Policy Bypass Due to Case Insensitive Host Comparison",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7774-7vr3-cc8j",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.8"
+    },
+    {
+     "from": "1.10.0",
+     "to": "1.10.4"
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.11.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-39156",
+   "summary": "Istio Fragments in Path May Lead to Authorization Policy Bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-hqxw-mm44-gc4r",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.8"
+    },
+    {
+     "from": "1.10.0",
+     "to": "1.10.4"
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.11.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-23635",
+   "summary": "Unauthenticated control plane denial of service attack in Istio",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-856q-xv3c-7f2f",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.4"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.11.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31045",
+   "summary": "Ill-formed headers may lead to unexpected behavior in Istio",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xwx5-5c9g-x68x",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.12.18"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.5"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39388",
+   "summary": "Istio may allow identity impersonation if user has localhost access",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6c6p-h79f-g6p4",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "1.15.0-beta.0",
+     "to": "1.15.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-144418",
+   "summary": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qm8v-g4f9-qhjx",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20251015190908-65bd03319f07",
+     "to": "0.0.0-20260916131226-4b210ceabf41"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-144419",
+   "summary": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-w44g-8m76-8gc5",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20251015190908-65bd03319f07",
+     "to": "0.0.0-20261020195841-fd5cd63c869d"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-144420",
+   "summary": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7p2q-4xvg-vxc6",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20251015190908-65bd03319f07",
+     "to": "0.0.0-20261019151659-6b4910717df4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-144421",
+   "summary": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8jw7-82jp-wr2c",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261107225427-1556b352b64d"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145236",
+   "summary": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7m6f-j3gp-2r53",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261107225437-4f9c89717ca8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145237",
+   "summary": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gf6w-6mxv-5fj4",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261107225448-c8e9b6aa7312"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145238",
+   "summary": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-635j-qv98-9275",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261106204328-1c37c1e13cf2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145239",
+   "summary": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9gqj-583v-mpqp",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261104183325-d9fa8b0cb2f6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145240",
+   "summary": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-cxwg-46mx-q8hf",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261107053927-dd6f272a9f0d"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145364",
+   "summary": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-rr2c-p22p-6r9r",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261106211527-30de921835cb"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145366",
+   "summary": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jjv7-h974-mjch",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261202212950-4c5fb90c6cb8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145367",
+   "summary": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-2crx-44xc-8wq7",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261202191158-a07a301441fc"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145368",
+   "summary": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r567-vfff-9c27",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261203004201-f36614deb086"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145369",
+   "summary": "Istio Gateway can bypass strict gateway merging via internal annotations",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-94hp-7c48-x2x3",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261202224500-02f27003a69d"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145370",
+   "summary": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7vw6-2xxx-fch6",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261202224451-323fcd3afbb9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145371",
+   "summary": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-g435-phf9-7g5m",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261203004151-e22a6713da06"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145372",
+   "summary": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-vwc3-94w5-r373",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20260112152740-3af7534ca9a9",
+     "to": "0.0.0-20261203004201-f36614deb086"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-39350",
+   "summary": "Istio: AuthorizationPolicy serviceAccounts regex injection via unescaped dots",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9gcg-w975-3rjh",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0-20241024090207-0bf27d49ba4b",
+     "to": "0.0.0-20260403004500-692e460c342d"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41413",
+   "summary": "Istio: SSRF via RequestAuthentication jwksUri",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-fgw5-hp8f-xfhc",
+   "product": "istio",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.0.0-20260410004459-189832a289c1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-2835",
+   "summary": "coreDNS vulnerable to Improper Restriction of Communication Channel to Intended Endpoints",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-ch7v-37xg-75ph",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.3",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-2837",
+   "summary": "coreDNS vulnerable to Improper Restriction of Communication Channel to Intended Endpoints",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h828-v5pv-33qx",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.3",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-28452",
+   "summary": "CoreDNS vulnerable to TuDoor Attacks",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-hfmw-7g3m-gj6q",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-30464",
+   "summary": "CoreDNS Cache Poisoning via a birthday attack",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h92q-fgpp-qhrq",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.1",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-0874",
+   "summary": " CoreDNS may return invalid cache entries",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-m9w6-wp3h-vq8g",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-47950",
+   "summary": "CoreDNS Vulnerable to DoQ Memory Exhaustion via Stream Amplification",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-cvx7-x8pj-x2gw",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.12.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-58063",
+   "summary": "CoreDNS: DNS Cache Pinning via etcd Lease ID Confusion",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-93mf-426m-g6x9",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "1.2.0",
+     "to": "1.12.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-68151",
+   "summary": "CoreDNS gRPC/HTTPS/HTTP3 servers lack resource limits, enabling DoS via unbounded connections and oversized messages",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-527x-5wrf-22m2",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-26017",
+   "summary": "CoreDNS ACL Bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-c9v3-4pv7-87pr",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-26018",
+   "summary": "CoreDNS Loop Detection Denial of Service Vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-h75p-j8xm-m278",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-32934",
+   "summary": "CoreDNS' DoQ worker pool does not bound stream backlog",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-2wpx-qpw2-g5h5",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-32936",
+   "summary": "CoreDNS DoH GET oversized dns= query parameter causes pre-validation CPU and memory amplification",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-63cw-r7xf-jmwr",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33190",
+   "summary": "CoreDNS has TSIG authentication bypass on DoT, DoH, DoH3, DoQ, and gRPC",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-qhmp-q7xh-99rh",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33489",
+   "summary": "CoreDNS' transfer stanza selection uses lexicographic compare (subzone ACL bypass)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-h8mm-c463-wjq3",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-35579",
+   "summary": "CoreDNS has TSIG authentication bypass on gRPC and QUIC transports",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-vp29-5652-4fw9",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-62994",
+   "summary": "CoreDNS `k8s_external` headless AXFR can emit an empty transfer batch that panics the `transfer` plugin",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-74w3-63xv-x9mv",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "1.9.4",
+     "to": "1.14.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-82399",
+   "summary": "CoreDNS: Unauthenticated memory exhaustion in custom transports",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-mrg3-qvqr-jw29",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-86003",
+   "summary": "CoreDNS DoH/DoQ/gRPC bypass UPDATE rejection enforced on UDP/TCP",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-9gm5-9rfh-m6vx",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.7"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gv9j-4w24-q7vx",
+   "summary": "Improper random number generation in github.com/coredns/coredns",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gv9j-4w24-q7vx",
+   "product": "coredns",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.6.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1098",
+   "summary": "etcd Cross-site Request Forgery (CSRF)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5gjm-fj42-x983",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.4.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1099",
+   "summary": "DNS Rebinding in etcd",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-wf43-55jj-vwq8",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.4.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-16886",
+   "summary": "go.etcd.io/etcd Authentication Bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-h6xx-pmxh-3wgp",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.5.0-alpha.5.0.20190108173120-83c051b701d3"
+    },
+    {
+     "from": "3.2.0",
+     "to": "3.2.26"
+    },
+    {
+     "from": "3.3.0",
+     "to": "3.3.11"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-15112",
+   "summary": "etcd's WAL `ReadAll`  method vulnerable to an entry with large index causing panic",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-m332-53r6-2w93",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.5.0-alpha.5.0.20200423152442-f4b650b51dc4"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    },
+    {
+     "from": "3.4.0",
+     "to": "3.4.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-15114",
+   "summary": "Etcd Gateway can include itself as an endpoint resulting in resource exhaustion",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-2xhq-gv6c-p224",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.4.0-rc.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-15136",
+   "summary": "Etcd Gateway TLS authentication only applies to endpoints detected in DNS SRV records",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-wr2v-9rpq-c35q",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.4.0-rc.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33343",
+   "summary": "etcd: Nested etcd transactions bypass RBAC authorization checks",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-rfx7-8w68-q57q",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.3.27",
+     "inclusive": true
+    },
+    {
+     "from": "3.6.0-alpha.0",
+     "to": "3.6.9"
+    },
+    {
+     "from": "3.5.0-alpha.0",
+     "to": "3.5.28"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.4.42"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33413",
+   "summary": "etcd: Authorization bypasses in multiple APIs",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-q8m4-xhhv-38mg",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.3.27",
+     "inclusive": true
+    },
+    {
+     "from": "3.6.0-alpha.0",
+     "to": "3.6.9"
+    },
+    {
+     "from": "3.5.0-alpha.0",
+     "to": "3.5.28"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.4.42"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-44283",
+   "summary": "etcd RBAC bypass allows unauthorized data access via PrevKv/lease attachment in nested transaction Put requests",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-x35m-3gp4-4fh5",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.4.44"
+    },
+    {
+     "from": "3.6.0",
+     "to": "3.6.11"
+    },
+    {
+     "from": "3.5.0",
+     "to": "3.5.30"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-59818",
+   "summary": "etcd: CRL enforcement bypass on gRPC listener when `--listen-client-http-urls` is configured",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3wh4-j44w-pg92",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.5.32"
+    },
+    {
+     "from": "3.6.0-alpha.0",
+     "to": "3.6.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-73499",
+   "summary": "etcd: Watch API authorization bypass via open-ended range requests",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-xg4h-6gfc-h4m8",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.7.0-alpha.0",
+     "to": "3.7.1"
+    },
+    {
+     "from": "3.6.0",
+     "to": "3.6.14"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.5.33"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-73500",
+   "summary": "etcd: `tlsListener.acceptLoop` spawns unbounded handshake goroutines with no deadline",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6vch-q96h-7gc3",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.7.0-alpha.0",
+     "to": "3.7.1"
+    },
+    {
+     "from": "3.6.0",
+     "to": "3.6.14"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.5.33"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-h8g9-6gvh-5mrc",
+   "summary": "etcd vulnerable to TOCTOU of gateway endpoint authentication",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-h8g9-6gvh-5mrc",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.4.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-j86v-2vjr-fg8f",
+   "summary": "Etcd Gateway TLS endpoint validation only confirms TCP reachability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-j86v-2vjr-fg8f",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.4.0-rc.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pm3m-32r3-7mfh",
+   "summary": "Etcd embed auto compaction retention negative value causing a compaction loop or a crash",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-pm3m-32r3-7mfh",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.4.0-rc.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vjg6-93fv-qv64",
+   "summary": "Etcd auth Inaccurate logging of authentication attempts for users with CN-based auth only",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-vjg6-93fv-qv64",
+   "product": "etcd",
+   "ranges": [
+    {
+     "from": "3.4.0-rc.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.3.23"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-21034",
+   "summary": "Argo Exposure of Sensitive Information ",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xj7v-c82w-92q2",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.5.0-rc1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-11576",
+   "summary": "Observable Discrepancy in Argo",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-vj54-cjrx-x696",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.5.0",
+     "to": "1.5.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8827",
+   "summary": "Improper Restriction of Excessive Authentication Attempts in Argo API",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-xcqr-9h24-vrgw",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.5.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-8828",
+   "summary": "Argo CD Insecure default administrative password",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-h8jc-jmrf-9h8f",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-23347",
+   "summary": "Possible XSS when using SSO with the CLI in github.com/argoproj/argo-cd/v2",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qq5v-f4c3-395c",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.13"
+    },
+    {
+     "from": "1.8.0",
+     "to": "1.8.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24348",
+   "summary": "Path traversal and dereference of symlinks in Argo CD",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-63qx-x74g-jcr7",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.1.9"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.9"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24730",
+   "summary": "Path traversal and improper access control allows leaking out-of-bound files from Argo CD repo-server",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r9cr-hvjj-496v",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.3.0",
+     "to": "2.1.11"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.6"
+    },
+    {
+     "from": "2.3.0-rc1",
+     "to": "2.3.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24731",
+   "summary": "Path traversal allows leaking out-of-bound files from Argo CD repo-server",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h6h5-6fmq-rh28",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.5.0",
+     "to": "2.1.11"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.6"
+    },
+    {
+     "from": "2.3.0-rc1",
+     "to": "2.3.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24768",
+   "summary": "Argo CD improper access control bug can allow malicious user to escalate privileges to admin level",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-96jv-vj39-x4j6",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.5.0",
+     "to": "2.1.14"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.8"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.2"
+    },
+    {
+     "from": "0.5.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.14"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.8"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24904",
+   "summary": "Symlink following allows leaking out-of-bound manifests and JSON files from Argo CD repo-server",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6gcg-hp2x-q54h",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.1.15"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.9"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24905",
+   "summary": "Argo CD: Login screen allows message spoofing if SSO is enabled",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xmg8-99r8-jc2j",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.1.15"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.4"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.9"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.1.15"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-29165",
+   "summary": "Argo CD will blindly trust JWT claims if anonymous access is enabled",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-r642-gv9p-2wjj",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.1.15"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.4"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.9"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.15"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31016",
+   "summary": "DoS through large manifest files in Argo CD",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-jhqp-vf4w-rpwq",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.7.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.10"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.5"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31034",
+   "summary": "Insecure entropy in Argo CD's PKCE/Oauth2/OIDC params",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-2m7h-86qq-fp4v",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.11.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.10"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.5"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31035",
+   "summary": "Argo CD's external URLs for Deployments can include JavaScript",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-h4w9-6x78-8vrj",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.10"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.5"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31036",
+   "summary": "Symlink following allows leaking out-of-bounds YAML files from Argo CD repo-server",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q4w5-4gq2-98vm",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.3.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.1.16"
+    },
+    {
+     "from": "2.2.0",
+     "to": "2.2.10"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.5"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31102",
+   "summary": "Argo CD SSO users vulnerable to Cross-site Scripting",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-pmjg-52h9-72qv",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.3.0",
+     "to": "2.3.6"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31105",
+   "summary": "Argo CD certificate verification is skipped for connections to OIDC providers",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7943-82jg-wmw5",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.4.0",
+     "to": "2.2.11"
+    },
+    {
+     "from": "2.3.0",
+     "to": "2.3.6"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-41354",
+   "summary": "Argo CD authenticated but unauthorized users may enumerate Application names via the API",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-2q5c-qw9c-fmvq",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.5.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.16"
+    },
+    {
+     "from": "2.6.0",
+     "to": "2.6.7"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.4.28"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-22482",
+   "summary": "JWT audience claim is not verified",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-q9hr-j4rf-8fjc",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.8.2",
+     "to": "2.3.14"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.20"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.8"
+    },
+    {
+     "from": "2.6.0-rc1",
+     "to": "2.6.0-rc5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-22736",
+   "summary": "Controller reconciles apps outside configured namespaces when sharding is enabled",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6p4m-hw2h-6gmw",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.5.0-rc1",
+     "to": "2.5.8"
+    },
+    {
+     "from": "2.6.0-rc4",
+     "to": "2.6.0-rc5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-23947",
+   "summary": "Users with any cluster secret update access may update out-of-bounds cluster secrets",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-3jfq-742w-xg8j",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.3.0",
+     "to": "2.3.17"
+    },
+    {
+     "from": "2.4.0",
+     "to": "2.4.23"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.11"
+    },
+    {
+     "from": "2.6.0",
+     "to": "2.6.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-25163",
+   "summary": "Argo CD leaks repository credentials in user-facing error messages and in logs",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-mv6w-j4xc-qpfw",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.6.0-rc1",
+     "to": "2.6.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-40025",
+   "summary": "Argo CD web terminal session doesn't expire",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-c8xw-vjgf-94hr",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.6.0",
+     "to": "2.6.14"
+    },
+    {
+     "from": "2.7.0",
+     "to": "2.7.12"
+    },
+    {
+     "from": "2.8.0",
+     "to": "2.8.1"
+    },
+    {
+     "from": "2.0.0-20230718200744-12a5a7a70d6e",
+     "to": "2.0.0-20230821201509-e047efa8f951"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-40026",
+   "summary": "Path traversal allows leaking out-of-bound Helm charts from Argo CD repo-server",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6jqw-jwf5-rp8h",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.3.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-40029",
+   "summary": "Argo CD cluster secret might leak in cluster details page",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-fwr2-64vr-xv9m",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.2.0",
+     "to": "2.6.15"
+    },
+    {
+     "from": "2.7.0",
+     "to": "2.7.14"
+    },
+    {
+     "from": "2.8.0",
+     "to": "2.8.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-40584",
+   "summary": "Argo CD repo-server  Denial of Service vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-g687-f2gx-6wm8",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.4.0",
+     "to": "2.6.15"
+    },
+    {
+     "from": "2.7.0",
+     "to": "2.7.14"
+    },
+    {
+     "from": "2.8.0",
+     "to": "2.8.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-50726",
+   "summary": "Users with `create` but not `override` privileges can perform local sync",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-g623-jcgg-mhmm",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.2.0-rc1",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.8"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.3"
+    },
+    {
+     "from": "2.0.0-rc3",
+     "to": "2.8.12"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-21661",
+   "summary": "Denial of Service (DoS) Vulnerability Due to Unsafe Array Modification in Multi-threaded Environment",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6v85-wr92-q4p7",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.8.13"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.9"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-21662",
+   "summary": "Bypassing Brute Force Protection via Application Crash and In-Memory Data Loss",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-x32m-mvfj-52xv",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.8.13"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.9"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.4"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.8.13"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.9"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-22424",
+   "summary": "github.com/argoproj/argo-cd Cross-Site Request Forgery vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-92mw-q256-5vwg",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.1.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.7.16"
+    },
+    {
+     "from": "2.8.0-rc1",
+     "to": "2.8.8"
+    },
+    {
+     "from": "2.9.0-rc1",
+     "to": "2.9.4"
+    },
+    {
+     "from": "2.10.0-rc1",
+     "to": "2.10-rc2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-28175",
+   "summary": "Cross-site scripting on application summary component",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-jwv5-8mqv-g387",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.8"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.3"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.8.12"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-29893",
+   "summary": "ArgoCD's repo server has Uncontrolled Resource Consumption vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-jhwx-mhww-rgc3",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.4.0",
+     "to": "2.8.14"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.10"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-31989",
+   "summary": "ArgoCD Vulnerable to Use of Risky or Missing Cryptographic Algorithms in Redis Cache",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-9766-5277-j5hr",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.8.19"
+    },
+    {
+     "from": "2.9.0-rc1",
+     "to": "2.9.15"
+    },
+    {
+     "from": "2.10.0-rc1",
+     "to": "2.10.10"
+    },
+    {
+     "from": "2.11.0-rc1",
+     "to": "2.11.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-31990",
+   "summary": "Argo CD's API server does not enforce project sourceNamespaces",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-2gvw-w6fj-7m3c",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.4.0",
+     "to": "2.8.16"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.12"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-32476",
+   "summary": "Argo CD vulnerable to a Denial of Service via malicious jqPathExpressions in ignoreDifferences",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9m6p-x4h2-6frq",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.10.0",
+     "to": "2.10.8"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.13"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.8.17"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-36106",
+   "summary": "Argo-cd authenticated users can enumerate clusters by name",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3cqf-953p-h5cp",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.11.0",
+     "to": "2.9.17"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.12"
+    },
+    {
+     "from": "2.11.0",
+     "to": "2.11.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-37152",
+   "summary": "Unauthenticated Access to sensitive settings in Argo CD",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-87p9-x75h-p4j2",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.9.3",
+     "to": "2.9.17"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.12"
+    },
+    {
+     "from": "2.11.0",
+     "to": "2.11.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-40634",
+   "summary": "Argo CD Unauthenticated Denial of Service (DoS) Vulnerability via /api/webhook Endpoint",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jmvp-698c-4x3w",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.9.20"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.15"
+    },
+    {
+     "from": "2.11.0",
+     "to": "2.11.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-41666",
+   "summary": "The Argo CD web terminal session does not handle the revocation of user permissions properly",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v8wx-v5jq-qhhw",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.6.0",
+     "to": "2.9.21"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.16"
+    },
+    {
+     "from": "2.11.0",
+     "to": "2.11.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-23216",
+   "summary": "Argo CD does not scrub secret values from patch errors",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-47g2-qmh2-749v",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.13.0",
+     "to": "2.13.4"
+    },
+    {
+     "from": "2.12.0",
+     "to": "2.12.10"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.11.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-47933",
+   "summary": "Argo CD allows cross-site scripting on repositories page",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-2hj5-g64g-fp6p",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.2.0-rc1",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.0.0-rc3",
+     "to": "2.13.8"
+    },
+    {
+     "from": "2.14.0-rc1",
+     "to": "2.14.13"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-55190",
+   "summary": "Argo CD's Project API Token Exposes Repository Credentials",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-786q-9hcg-v9ff",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.13.0",
+     "to": "2.13.9"
+    },
+    {
+     "from": "2.14.0",
+     "to": "2.14.16"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.0.14"
+    },
+    {
+     "from": "3.1.0-rc1",
+     "to": "3.1.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-55191",
+   "summary": "Repository Credentials Race Condition Crashes Argo CD Server",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-g88p-r42r-ppp9",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.1.0",
+     "to": "2.14.20"
+    },
+    {
+     "from": "3.2.0-rc1",
+     "to": "3.2.0-rc2"
+    },
+    {
+     "from": "3.1.0-rc1",
+     "to": "3.1.8"
+    },
+    {
+     "from": "3.0.0-rc1",
+     "to": "3.0.19"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-59531",
+   "summary": "Unauthenticated argocd-server panic via a malicious Bitbucket-Server webhook payload",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-f9gq-prrc-hrhc",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.2.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.0.0-rc1",
+     "to": "2.14.20"
+    },
+    {
+     "from": "3.2.0-rc1",
+     "to": "3.2.0-rc2"
+    },
+    {
+     "from": "3.1.0-rc1",
+     "to": "3.1.8"
+    },
+    {
+     "from": "3.0.0-rc1",
+     "to": "3.0.19"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-59537",
+   "summary": "argo-cd vulnerable unauthenticated DoS via malformed Gogs webhook payload",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-wp4p-9pxh-cgx2",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "1.2.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "2.0.0-rc1",
+     "to": "2.14.20"
+    },
+    {
+     "from": "3.2.0-rc1",
+     "to": "3.2.0-rc2"
+    },
+    {
+     "from": "3.1.0-rc1",
+     "to": "3.1.8"
+    },
+    {
+     "from": "3.0.0-rc1",
+     "to": "3.0.19"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-59538",
+   "summary": "Argo CD Unauthenticated Remote DoS via malformed Azure DevOps git.push webhook",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-gpx4-37g2-c8pv",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.9.0-rc1",
+     "to": "2.14.20"
+    },
+    {
+     "from": "3.2.0-rc1",
+     "to": "3.2.0-rc2"
+    },
+    {
+     "from": "3.1.0-rc1",
+     "to": "3.1.8"
+    },
+    {
+     "from": "3.0.0-rc1",
+     "to": "3.0.19"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-43824",
+   "summary": "ArgoCD ServerSideDiff is vulnerable to Kubernetes Secret Extraction",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-3v3m-wc6v-x4x3",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "3.2.0",
+     "to": "3.2.11"
+    },
+    {
+     "from": "3.3.0",
+     "to": "3.3.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-45737",
+   "summary": "Argo CD: Kubernetes Secret Extraction via ArgoCD ServerSideDiff via sensitive annotations",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-rg3g-4rw9-gqrp",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "3.2.0",
+     "to": "3.2.12"
+    },
+    {
+     "from": "3.3.0-rc1",
+     "to": "3.3.10"
+    },
+    {
+     "from": "3.4.0-rc1",
+     "to": "3.4.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-45738",
+   "summary": "Argo CD: Stored XSS in application link annotations enables developer-to-admin privilege escalation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-h98r-wv3h-fr38",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.8.7",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.14.21",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.2.12"
+    },
+    {
+     "from": "3.3.0-rc1",
+     "to": "3.3.10"
+    },
+    {
+     "from": "3.4.0-rc1",
+     "to": "3.4.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-55797",
+   "summary": "Argo CD repo-server command injection via crafted SSH repository SOCKS5 proxy URL",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-j6cw-g6p4-7hch",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.11.0",
+     "to": "2.14.21",
+     "inclusive": true
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.3.15"
+    },
+    {
+     "from": "3.4.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "3.5.0",
+     "to": "3.5.4"
+    },
+    {
+     "from": "3.6.0-rc1",
+     "to": "3.6.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-77459",
+   "summary": "Argo CD: AppProject destination-namespace and resource restrictions bypassed by PreDelete/PostDelete resource hooks",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-fmxq-cgp8-87wp",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "2.10.0",
+     "to": "2.14.21",
+     "inclusive": true
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.3.15"
+    },
+    {
+     "from": "3.4.0",
+     "to": "3.4.10"
+    },
+    {
+     "from": "3.5.0",
+     "to": "3.5.4"
+    },
+    {
+     "from": "3.6.0-rc1",
+     "to": "3.6.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6w87-g839-9wv7",
+   "summary": "Helm OCI credentials leaked into Argo CD logs",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6w87-g839-9wv7",
+   "product": "argo-cd",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.14"
+    },
+    {
+     "from": "1.8.0",
+     "to": "1.8.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-37914",
+   "summary": "Workflow re-write vulnerability using input parameter",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h563-xh25-x54q",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.1.0",
+     "to": "3.1.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-29164",
+   "summary": "Malicious HTML+XHR Artifact Privilege Escalation in Argo Workflows",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-cmv8-6362-r5w9",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "2.6.0",
+     "to": "3.2.11"
+    },
+    {
+     "from": "3.3.0",
+     "to": "3.3.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-47827",
+   "summary": "Argo Workflows Controller: Denial of Service via malicious daemon Workflows",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-ghjw-32xw-ffwr",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.6.0-rc1",
+     "to": "3.6.0-rc2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-53862",
+   "summary": "Access to Archived Argo Workflows with Fake Token in `client` mode",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h36c-m3rf-34h9",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.5.7",
+     "to": "3.5.13"
+    },
+    {
+     "from": "3.6.0",
+     "to": "3.6.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-62156",
+   "summary": "Argo Workflow has a Zipslip Vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-p84v-gxvw-73pf",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.6.12"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-62157",
+   "summary": "Argo Workflow may expose artifact repository credentials",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-c2hv-4pfj-mm2r",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.7.0",
+     "to": "3.7.3"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.12"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-66626",
+   "summary": " RCE via ZipSlip and symbolic links in argoproj/argo-workflows",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-xrqc-7xgx-c9vh",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.7.0",
+     "to": "3.7.5"
+    },
+    {
+     "from": "0.0.0",
+     "to": "3.6.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-23960",
+   "summary": "Argo Workflows affected by stored XSS in the artifact directory listing",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-cv78-6m8q-ph82",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.6.17"
+    },
+    {
+     "from": "3.7.0",
+     "to": "3.7.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-28229",
+   "summary": "Unauthorized access to Argo Workflows Template",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-56px-hm34-xqj5",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.7.0",
+     "to": "3.7.11"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-31892",
+   "summary": "Argo Workflows: WorkflowTemplate Security Bypass via podSpecPatch in Strict/Secure Reference Mode",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3wf5-g532-rcrr",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.7.11"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-40886",
+   "summary": "Argo Workflows: Unchecked annotation parsing in pod informer crashes Argo Workflows Controller",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5jv8-h7qh-rf5p",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.7.0",
+     "to": "3.7.14"
+    },
+    {
+     "from": "3.6.5",
+     "to": "3.6.19",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-42294",
+   "summary": "Argo Vulnerable to Unauthenticated Memory Exhaustion (DoS) in Webhook Interceptor",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jcc8-g2q4-9fxq",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.7.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-42296",
+   "summary": "Argo has incomplete fix for CVE-2026-31892: hostNetwork, securityContext, serviceAccountName bypass templateReferencing Strict/Secure",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3775-99mw-8rp4",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.7.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54526",
+   "summary": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-48p8-g2fx-3wwm",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "3.7.15"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6c73-2v8x-qpvm",
+   "summary": "Argo Server TLS requests could be forged by attacker with network access",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6c73-2v8x-qpvm",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.0.0",
+     "to": "3.0.9"
+    },
+    {
+     "from": "3.1.0",
+     "to": "3.1.6"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-prqf-xr2j-xf65",
+   "summary": "Potential privilege escalation on Kubernetes \u003e= v1.19 when the Argo Sever is run with `--auth-mode=client`",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-prqf-xr2j-xf65",
+   "product": "argo-workflows",
+   "ranges": [
+    {
+     "from": "3.0.0",
+     "to": "3.0.9"
+    },
+    {
+     "from": "3.1.0",
+     "to": "3.1.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39272",
+   "summary": "Improper use of metav1.Duration allows for Denial of Service",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-f4p5-x4vc-mh4v",
+   "product": "flux-source-controller",
+   "ranges": [
+    {
+     "from": "0.0.1-alpha-1",
+     "to": "0.30.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-31216",
+   "summary": "source-controller leaks Azure Storage SAS token into logs",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v554-xwgw-hc3w",
+   "product": "flux-source-controller",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.2.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-47680",
+   "summary": "Source controller: Improper path handling allows traversal",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-jjrm-hr5f-673x",
+   "product": "flux-source-controller",
+   "ranges": [
+    {
+     "from": "0.0.17",
+     "to": "1.8.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-41254",
+   "summary": "Privilege escalation to cluster admin on multi-tenant environments",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-35rf-v2jv-gfg7",
+   "product": "flux-kustomize-controller",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.15.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24817",
+   "summary": "Improper kubeconfig validation allows arbitrary code execution",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-vvmq-fwmg-2gjc",
+   "product": "flux-kustomize-controller",
+   "ranges": [
+    {
+     "from": "0.1.0",
+     "to": "0.23.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24877",
+   "summary": "Improper path handling in kustomization files allows path traversal",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-j77r-2fxf-5jrw",
+   "product": "flux-kustomize-controller",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.24.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24878",
+   "summary": "Improper path handling in Kustomization files allows for denial of service",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-7pwf-jg34-hxwp",
+   "product": "flux-kustomize-controller",
+   "ranges": [
+    {
+     "from": "0.16.0",
+     "to": "0.24.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39272",
+   "summary": "Improper use of metav1.Duration allows for Denial of Service",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-f4p5-x4vc-mh4v",
+   "product": "flux-kustomize-controller",
+   "ranges": [
+    {
+     "from": "0.0.1-alpha-1",
+     "to": "0.29.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-24817",
+   "summary": "Improper kubeconfig validation allows arbitrary code execution",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-vvmq-fwmg-2gjc",
+   "product": "flux-helm-controller",
+   "ranges": [
+    {
+     "from": "0.2.0",
+     "to": "0.19.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-36049",
+   "summary": "Helm Controller denial of service",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-p2g7-xwvr-rrw3",
+   "product": "flux-helm-controller",
+   "ranges": [
+    {
+     "from": "0.0.4",
+     "to": "0.23.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39272",
+   "summary": "Improper use of metav1.Duration allows for Denial of Service",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-f4p5-x4vc-mh4v",
+   "product": "flux-helm-controller",
+   "ranges": [
+    {
+     "from": "0.0.1-alpha-1",
+     "to": "0.24.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-12401",
+   "summary": "cert-manager ha a potential slowdown / DoS when parsing specially crafted PEM inputs",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-r4pg-vg54-wxx4",
+   "product": "cert-manager",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.12.14"
+    },
+    {
+     "from": "1.13.0-alpha.0",
+     "to": "1.15.4"
+    },
+    {
+     "from": "1.16.0-alpha.0",
+     "to": "1.16.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-25518",
+   "summary": "cert-manager-controller DoS via Specially Crafted DNS Response",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gx3x-vq4p-mhhv",
+   "product": "cert-manager",
+   "ranges": [
+    {
+     "from": "1.18.0",
+     "to": "1.18.5"
+    },
+    {
+     "from": "1.19.0",
+     "to": "1.19.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-62290",
+   "summary": "cert-manager: Direct ACME Challenge resources can bypass Issuer DNS01 solver policy and use ClusterIssuer DNS credentials",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-8rvj-mm4h-c258",
+   "product": "cert-manager",
+   "ranges": [
+    {
+     "from": "1.18.0",
+     "to": "1.19.6"
+    },
+    {
+     "from": "1.20.0-alpha.0",
+     "to": "1.20.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-32637",
+   "summary": "Velero vulnerable to file path traversal when extracting from backup's tarball",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-j2g6-362q-6qc6",
+   "product": "velero",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.18.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-47633",
+   "summary": "kyverno verifyImages rule bypass possible with malicious proxy/registry",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-m3cq-xcx9-3gvm",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.8.3",
+     "to": "1.8.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-33191",
+   "summary": "kyverno seccomp control can be circumvented",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-33hq-f2mf-jm3c",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.9.2",
+     "to": "1.9.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-34091",
+   "summary": "Kyverno resource with a deletionTimestamp may allow policy circumvention",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hq4m-4948-64cc",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-47630",
+   "summary": "Attacker can cause Kyverno user to unintentionally consume insecure image",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3hfq-cx9j-923w",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-54356",
+   "summary": "Kyverno vulnerable due to usage of insecure cipher",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hgv6-w7r3-w4qw",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-48921",
+   "summary": "Kyverno's PolicyException objects can be created in any namespace by default",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-qjvc-p88j-j9rm",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-15613",
+   "summary": "Kyverno vulnerable to SSRF via Service Calls",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-459x-q9hg-4gpq",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.4",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-29778",
+   "summary": "Kyverno ignores subjectRegExp and IssuerRegExp",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-46mp-8w32-6g94",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.14.0-alpha.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-46342",
+   "summary": "Kyverno vulnerable to bypass of policy rules that use namespace selectors in match statements",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jrr2-x33p-6hvc",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.5"
+    },
+    {
+     "from": "1.14.0-alpha.1",
+     "to": "1.14.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-47281",
+   "summary": "Kyverno's Improper JMESPath Variable Evaluation Lead to Denial of Service",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r5p3-955p-5ggq",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.14.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-22039",
+   "summary": "Kyverno Cross-Namespace Privilege Escalation via Policy apiCall",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-8p9x-46gm-qfx2",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.15.3"
+    },
+    {
+     "from": "1.16.0-rc.1",
+     "to": "1.16.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-23881",
+   "summary": "Kyverno Denial of Service via Context Variable Amplification in Policy Engine",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r2rj-wwm5-x6mq",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.15.3"
+    },
+    {
+     "from": "1.16.0-rc.1",
+     "to": "1.16.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-40868",
+   "summary": "kyverno apicall servicecall implicit bearer token injection leaks kyverno serviceaccount token",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-q93q-v844-jrqp",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41068",
+   "summary": "Kyverno: Cross-Namespace Read Bypasses RBAC Isolation (CVE-2026-22039 Incomplete Fix)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-cvq5-hhx3-f99p",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.1",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41323",
+   "summary": "Kyverno: ServiceAccount token leaked to external servers via apiCall service URL",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-f9g8-6ppc-pqq4",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-41485",
+   "summary": "Kyverno Controller Denial of Service via forEach Mutation Panic",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fpjq-c37h-cqcv",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.16.4"
+    },
+    {
+     "from": "1.17.0-rc.1",
+     "to": "1.17.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-4789",
+   "summary": "Kyverno has SSRF via CEL http.Get/http.Post in NamespacedValidatingPolicy allows cross-namespace data access",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-rggm-jjmc-3394",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.16.0",
+     "to": "1.17.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-54523",
+   "summary": "Kyverno's NamespacedGeneratingPolicy generator.apply() namespace argument unvalidated -- background controller creates RoleBindings in any namespace including kube-system",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-79gf-7frw-68m9",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.18.0",
+     "to": "1.18.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-84195",
+   "summary": "Kyverno apiCall automatically forwards ServiceAccount token to external endpoints (credential leak)",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-8wfp-579w-6r25",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-84196",
+   "summary": "Kyverno has unrestricted outbound requests in Kyverno apiCall enabling SSRF",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-qr4g-8hrp-c4rw",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.17.1",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-84199",
+   "summary": "Kyverno APICall SSRF Vulnerability Leading to Multi-Tenant Isolation Breach",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fmqp-4wfc-w3v7",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.16.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-84200",
+   "summary": "Bypassing Kyverno Policies via Double Policy Exceptions",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-gg4x-fgg2-h9w9",
+   "product": "kyverno",
+   "ranges": [
+    {
+     "from": "1.9.0",
+     "to": "1.13.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-1000816",
+   "summary": "Grafana XSS Vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-x5fh-fvvr-892f",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "5.3.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-12099",
+   "summary": "Grafana Cross-site Scripting (XSS)",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v5gq-qvjq-8p53",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "5.2.0-beta1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-15727",
+   "summary": "Grafana Authentication Bypass",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-rgjg-66cx-5x9m",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "4.6.4"
+    },
+    {
+     "from": "5.0.0",
+     "to": "5.2.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-18623",
+   "summary": "Grafana XSS in Dashboard Text Panel",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-cmq2-j8v8-2q44",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "6.0.0-beta1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-18624",
+   "summary": "Grafana XSS via a column style",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9hv8-4frf-cprf",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "7.0.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2018-18625",
+   "summary": "Grafana XSS via adding a link in General feature",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6wh2-8hw7-jw94",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "6.0.0-beta1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-13068",
+   "summary": "Grafana Cross-site Scripting vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7phr-6cc9-4m5q",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "6.2.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-19499",
+   "summary": "Grafana Arbitrary File Read",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-4pwp-cx67-5cpx",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "6.4.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-11110",
+   "summary": "Grafana stored XSS",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xr3x-62qw-vc4w",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "6.7.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-12245",
+   "summary": "Grafana XSS in header column rename",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-ccmg-w4xm-p28v",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "6.7.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-12458",
+   "summary": "Grafana information disclosure",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3jq7-8ph8-63xm",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "7.2.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-12459",
+   "summary": "Grafana world readable configuration files",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-m25m-5778-fm22",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "6.0.0-beta1",
+     "to": "7.2.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-13379",
+   "summary": "Server Side Request Forgery in Grafana",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-wc9w-wvq2-ffm9",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "3.0.1",
+     "to": "6.7.4"
+    },
+    {
+     "from": "7.0.0",
+     "to": "7.0.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-13430",
+   "summary": "Grafana XSS via the OpenTSDB datasource",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7m2x-qhrq-rp8h",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "7.0.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-24303",
+   "summary": "Grafana XSS via a query alias for the ElasticSearch datasource",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-mvpr-q6rh-8vrp",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "7.1.0-beta1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-27358",
+   "summary": "Denial of service in Grafana",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h5rh-w6vm-9ghc",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "6.7.3",
+     "to": "7.4.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-39226",
+   "summary": "Authentication bypass for viewing and deletions of snapshots",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-69j6-29vr-p3j9",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "7.5.11"
+    },
+    {
+     "from": "8.0.0",
+     "to": "8.1.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-41244",
+   "summary": "Grafana Fine-grained access control vulnerability",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-mpwp-42x6-4wmx",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.0.0",
+     "to": "8.2.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-43798",
+   "summary": "Grafana path traversal",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-8pjx-jj86-j47p",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.3.0",
+     "to": "8.3.1"
+    },
+    {
+     "from": "8.2.0",
+     "to": "8.2.7"
+    },
+    {
+     "from": "8.1.0",
+     "to": "8.1.8"
+    },
+    {
+     "from": "8.0.0-beta1",
+     "to": "8.0.7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-43815",
+   "summary": "Grafana directory traversal for .cvs files",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7533-c8qv-jm9m",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.0.0-beta3",
+     "to": "8.3.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-21702",
+   "summary": "Grafana proxy Cross-site Scripting",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xc3p-28hw-q24g",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "2.0.0-beta1",
+     "to": "7.5.15"
+    },
+    {
+     "from": "8.0.0",
+     "to": "8.3.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-21713",
+   "summary": "Grafana API IDOR",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-63g3-9jq3-mccv",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "5.0.0-beta1",
+     "to": "7.5.15"
+    },
+    {
+     "from": "8.0.0",
+     "to": "8.3.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31097",
+   "summary": "Grafana Stored Cross-site Scripting in Unified Alerting",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-vw7q-p2qg-4m5f",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.0.0",
+     "to": "9.0.3"
+    },
+    {
+     "from": "8.5.0",
+     "to": "8.5.9"
+    },
+    {
+     "from": "8.4.0",
+     "to": "8.4.10"
+    },
+    {
+     "from": "8.0.0",
+     "to": "8.3.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31107",
+   "summary": "Grafana account takeover via OAuth vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-mx47-6497-3fv2",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "5.3.0-beta1",
+     "to": "8.3.10"
+    },
+    {
+     "from": "8.4.0",
+     "to": "8.4.10"
+    },
+    {
+     "from": "8.5.0",
+     "to": "8.5.9"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.0.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31123",
+   "summary": "Grafana Plugin signature bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-rhxj-gh46-jvw8",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.0.0",
+     "to": "9.1.8"
+    },
+    {
+     "from": "7.0.0",
+     "to": "8.5.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31130",
+   "summary": "Grafana Data source and plugin proxy endpoints leaking authentication tokens to some destination plugins",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-jv32-5578-pxjc",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.0.0",
+     "to": "9.1.8"
+    },
+    {
+     "from": "7.0.0",
+     "to": "8.5.14"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-35957",
+   "summary": "Grafana Escalation from admin to server admin when auth proxy is used",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-ff5c-938w-8c9q",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.1.0",
+     "to": "9.1.6"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.0.9"
+    },
+    {
+     "from": "0.0.0",
+     "to": "8.5.13"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-36062",
+   "summary": "Grafana folders admin only permission privilege escalation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-p978-56hq-r492",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.5.0",
+     "to": "8.5.13"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.0.9"
+    },
+    {
+     "from": "9.1.0",
+     "to": "9.1.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39201",
+   "summary": "Grafana Data source and plugin proxy endpoints could leak the authentication cookie to some destination plugins",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-x744-mm8v-vpgr",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "5.0.0-beta1",
+     "to": "8.5.14"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.1.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39229",
+   "summary": "Grafana when using email as a username can block other users from signing in",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gj7m-853r-289r",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "8.5.14"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.1.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39306",
+   "summary": "Grafana Email addresses and usernames can not be trusted",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-2x6g-h2hg-rq84",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.0.0",
+     "to": "8.5.15"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.2.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39307",
+   "summary": "Grafana User enumeration via forget password",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3p62-42x7-gxg5",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.0.0",
+     "to": "9.2.4"
+    },
+    {
+     "from": "0.0.0",
+     "to": "8.5.15"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39324",
+   "summary": "Grafana Spoofing originalUrl of snapshots",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-4724-7jwc-3fpw",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.0.0",
+     "to": "9.2.8"
+    },
+    {
+     "from": "0.0.0",
+     "to": "8.5.16"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-39328",
+   "summary": "Grafana Race condition allowing privilege escalation",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-vqc4-mpj8-jxch",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.2.0",
+     "to": "9.2.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-0507",
+   "summary": "Grafana vulnerable to Cross-site Scripting",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hjv9-hm2f-rpcj",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.1.0",
+     "to": "8.5.21"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.2.13"
+    },
+    {
+     "from": "9.3.0",
+     "to": "9.3.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-0594",
+   "summary": "Grafana vulnerable to Cross-site Scripting",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xw5p-hw8j-xg4q",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "7.0.0",
+     "to": "8.5.21"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.2.13"
+    },
+    {
+     "from": "9.3.0",
+     "to": "9.3.8"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-1410",
+   "summary": "Grafana Stored Cross-site Scripting in Graphite FunctionDescription tooltip",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qrrg-gw7w-vp76",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.0.0",
+     "to": "8.5.22"
+    },
+    {
+     "from": "9.3.0",
+     "to": "9.3.11"
+    },
+    {
+     "from": "9.4.0",
+     "to": "9.4.7"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.2.15"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-2183",
+   "summary": "Grafana has Broken Access Control in Alert manager: Viewer can send test alerts",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-cvm3-pp2j-chr3",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "8.5.26"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.2.19"
+    },
+    {
+     "from": "9.3.0",
+     "to": "9.3.15"
+    },
+    {
+     "from": "9.4.0",
+     "to": "9.4.12"
+    },
+    {
+     "from": "9.5.0",
+     "to": "9.5.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-22462",
+   "summary": "Grafana vulnerable to Stored Cross-site Scripting in Text plugin",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7rqg-hjwc-6mjf",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.2.0",
+     "to": "9.2.10"
+    },
+    {
+     "from": "9.3.0",
+     "to": "9.3.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-2801",
+   "summary": "Grafana Missing Synchronization vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-x2w4-c67p-g44j",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "9.4.12"
+    },
+    {
+     "from": "9.5.0",
+     "to": "9.5.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-3128",
+   "summary": "Grafana vulnerable to Authentication Bypass by Spoofing",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-mpv3-g8m3-3fjc",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.4.0",
+     "to": "9.4.13"
+    },
+    {
+     "from": "9.3.0",
+     "to": "9.3.16"
+    },
+    {
+     "from": "9.0.0",
+     "to": "9.2.20"
+    },
+    {
+     "from": "0.0.0",
+     "to": "8.5.27"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-4822",
+   "summary": "Grafana privilege escalation vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-fw9c-75hh-89p6",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "10.1.5",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-6152",
+   "summary": "Email Validation Bypass And Preventing Sign Up From Email's Owner",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3hv4-r2fm-h27f",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "2.5.0",
+     "to": "9.5.16"
+    },
+    {
+     "from": "10.0.0",
+     "to": "10.0.11"
+    },
+    {
+     "from": "10.1.0",
+     "to": "10.1.7"
+    },
+    {
+     "from": "10.2.0",
+     "to": "10.2.4"
+    },
+    {
+     "from": "10.3.0",
+     "to": "10.3.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-10452",
+   "summary": "Grafana org admin can delete pending invites in different org",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-66c4-2g2v-54qw",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "10.4.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-11741",
+   "summary": "Grafana Alerting VictorOps integration could be exposed to users with Viewer permission",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-wxcc-2f3q-4h58",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "11.4.0",
+     "to": "11.4.1"
+    },
+    {
+     "from": "11.3.0",
+     "to": "11.3.3"
+    },
+    {
+     "from": "11.2.0",
+     "to": "11.2.6"
+    },
+    {
+     "from": "11.1.0",
+     "to": "11.1.11"
+    },
+    {
+     "from": "11.0.0",
+     "to": "11.0.11"
+    },
+    {
+     "from": "1.9.2",
+     "to": "10.4.15"
+    },
+    {
+     "from": "0.0.0",
+     "to": "0.0.0-20250129224826-70073427041e"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20250129224826-70073427041e"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-1313",
+   "summary": "Grafana: Users outside an organization can delete a snapshot with its key",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-67rv-qpw2-6qrr",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.5.0",
+     "to": "9.5.18"
+    },
+    {
+     "from": "10.0.0",
+     "to": "10.0.13"
+    },
+    {
+     "from": "10.1.0",
+     "to": "10.1.9"
+    },
+    {
+     "from": "10.2.0",
+     "to": "10.2.6"
+    },
+    {
+     "from": "10.3.0",
+     "to": "10.3.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-1442",
+   "summary": "Grafana's users with permissions to create a data source can CRUD all data sources",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-5mxf-42f5-j782",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "8.5.0",
+     "to": "9.5.7"
+    },
+    {
+     "from": "10.0.0",
+     "to": "10.0.12"
+    },
+    {
+     "from": "10.1.0",
+     "to": "10.1.8"
+    },
+    {
+     "from": "10.2.0",
+     "to": "10.2.5"
+    },
+    {
+     "from": "10.3.0",
+     "to": "10.3.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-6322",
+   "summary": "Grafana plugin data sources vulnerable to access control bypass",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hh8p-374f-qgr5",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "11.1.0",
+     "to": "11.1.1"
+    },
+    {
+     "from": "11.1.2",
+     "to": "11.1.3"
+    },
+    {
+     "from": "0.0.0-20240521130516-0072e4a92d89",
+     "to": "0.0.0-20240725142242-c326d865c58b"
+    },
+    {
+     "from": "1.9.2-0.20240521130516-0072e4a92d89",
+     "to": "1.9.2-0.20240725142242-c326d865c58b"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-9264",
+   "summary": "Grafana Command Injection And Local File Inclusion Via Sql Expressions",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-q99m-qcv4-fpm7",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "11.0.0",
+     "to": "11.0.6+security-01"
+    },
+    {
+     "from": "11.1.0",
+     "to": "11.1.7+security-01"
+    },
+    {
+     "from": "11.2.0",
+     "to": "11.2.2+security-01"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-1088",
+   "summary": "Grafana long dashboard title or panel name causes unresponsives",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-crvv-6w6h-cv34",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.1-test",
+     "to": "11.6.2"
+    },
+    {
+     "from": "0.0.0",
+     "to": "0.0.0-20250521211231-e0ba4b480954"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-3260",
+   "summary": "Grafana vulnerable to authenticated users bypassing dashboard, folder permissions",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3px7-c4j3-576r",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0-20250114093457-36d6fad421fb",
+     "to": "0.0.0-20250521183405-c7a690348df7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-3415",
+   "summary": "Grafana's insecure DingDing Alert integration exposes sensitive information",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-46m5-8hpj-p5p5",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20250514160932-04111e9f2afd"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-3454",
+   "summary": "Grafana's datasource proxy API allows authorization checks to be bypassed",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9j65-rv5x-4vrf",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0-20210414170620-dadccdda06e6",
+     "to": "0.0.0-20250424191517-1f707d16ed5d"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-41115",
+   "summary": "Grafana Incorrect Privilege Assignment vulnerability",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-w62r-7c53-fmc5",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "12.0.0",
+     "to": "12.0.7"
+    },
+    {
+     "from": "12.1.0",
+     "to": "12.1.4"
+    },
+    {
+     "from": "12.2.0",
+     "to": "12.2.2"
+    },
+    {
+     "from": "1.9.2-0.20250310110405-e6fdb746f235",
+     "to": "1.9.2-0.20251106142618-ca5d89812015"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-41117",
+   "summary": "Grafana has a Cross-site Scripting issue",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-cqp7-wf4c-3xgc",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "12.2.0",
+     "to": "12.2.5"
+    },
+    {
+     "from": "12.3.0",
+     "to": "12.3.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-4123",
+   "summary": "Grafana Cross-Site-Scripting (XSS) via custom loaded frontend plugin",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-q53q-gxq9-mgrj",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.0.0-20250521183405-c7a690348df7"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6023",
+   "summary": "Grafana is vulnerable to XSS attacks through open redirects and path traversal",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-vqph-p5vc-g644",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20250521205822-0ba0b99665a9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-10601",
+   "summary": "Grafana: Path traversal in the Tempo and Loki data source plugins",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9493-h4f5-633x",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "2.0.0-beta1",
+     "to": "*"
+    },
+    {
+     "from": "12.0.0",
+     "to": "*"
+    },
+    {
+     "from": "12.3.0",
+     "to": "*"
+    },
+    {
+     "from": "13.0.0",
+     "to": "*"
+    },
+    {
+     "from": "12.4.0",
+     "to": "*"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260616075434-82ef13993059"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-21724",
+   "summary": "Grafana OSS: Authorization bypass allows users with Editor role to modify protected webhook URLs without permissions",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7g92-g4vh-hp84",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260323180334-daffe750de85"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-21727",
+   "summary": "Grafana legacy correlations allow cross-tenant disclosure and deletion",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-p5x9-j974-rpfp",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260127141016-e702db6096e0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-27877",
+   "summary": "Grafana public dashboards disclose all direct mode datasources",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-3q27-7qjq-p9c5",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "9.3.0",
+     "to": "*"
+    },
+    {
+     "from": "12.0.0",
+     "to": "*"
+    },
+    {
+     "from": "12.2.0",
+     "to": "*"
+    },
+    {
+     "from": "12.3.0",
+     "to": "*"
+    },
+    {
+     "from": "12.4.0",
+     "to": "*"
+    },
+    {
+     "from": "1.9.2-0.20221116104934-4ee83a5f2bf4",
+     "to": "1.9.2-0.20260325055210-3522153e07b4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33380",
+   "summary": "Grafana: SQL Expressions Read File From Disk",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gxcp-jjxh-rwp4",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260513165311-fb7336fc36c1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-33381",
+   "summary": "Grafana: Users can generate Service Account tokens after permissions removal",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-wfhv-mj62-f5xh",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260513165311-fb7336fc36c1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-42127",
+   "summary": "Grafana: Pre-authentication denial of service in the public dashboard query handler",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3w66-95m3-8jxg",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "2.0.0-beta1",
+     "to": "*"
+    },
+    {
+     "from": "12.0.0",
+     "to": "*"
+    },
+    {
+     "from": "12.3.0",
+     "to": "*"
+    },
+    {
+     "from": "12.4.0",
+     "to": "*"
+    },
+    {
+     "from": "13.0.0",
+     "to": "*"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260616075434-82ef13993059"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-42129",
+   "summary": "Grafana Loki datasource plugin's callResource handler contains a path traversal vulnerability.",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-f74p-cwhp-x2wx",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "2.0.0-beta1",
+     "to": "*"
+    },
+    {
+     "from": "12.0.0",
+     "to": "*"
+    },
+    {
+     "from": "12.3.0",
+     "to": "*"
+    },
+    {
+     "from": "13.0.0",
+     "to": "*"
+    },
+    {
+     "from": "12.4.0",
+     "to": "*"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260616075434-82ef13993059"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-9029",
+   "summary": "Grafana geomap panel's XYZ tile layer has a sanitize-then-interpolate ordering bug",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-9g84-39mm-q4p3",
+   "product": "grafana",
+   "ranges": [
+    {
+     "from": "2.0.0-beta1",
+     "to": "*"
+    },
+    {
+     "from": "13.0.0",
+     "to": "*"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.2-0.20260616075434-82ef13993059"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-16097",
+   "summary": "Missing Authorization in Harbor",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9wvh-ff5f-xjpj",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.9.0-rc1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-19023",
+   "summary": "Privilege Escalation in Cloud Native Computing Foundation Harbor",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q6cj-6jvq-jwmh",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.8.6"
+    },
+    {
+     "from": "1.9.0",
+     "to": "1.9.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-19025",
+   "summary": "Cross-site Request Forgery (CSRF) in Cloud Native Computing Foundation Harbor",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-rffr-c932-cpxv",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.8.6"
+    },
+    {
+     "from": "1.9.0",
+     "to": "1.9.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-19026",
+   "summary": "SQL Injection in Cloud Native Computing Foundation Harbor",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-w4x5-jqq4-qc8x",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.8.6"
+    },
+    {
+     "from": "1.9.0",
+     "to": "1.9.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-19029",
+   "summary": "SQL Injection in Cloud Native Computing Foundation Harbor",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jr34-mff8-pc6f",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.8.6"
+    },
+    {
+     "from": "1.9.0",
+     "to": "1.9.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2019-19030",
+   "summary": "Unauthenticated users can exploit an enumeration vulnerability in Harbor (CVE-2019-19030)",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q9x4-q76f-5h5j",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.10.3"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.0.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-13788",
+   "summary": "Harbor is vulnerable to a limited Server-Side Request Forgery (SSRF) (CVE-2020-13788)",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-33p6-fx42-7rf5",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.8.0",
+     "to": "2.0.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-13794",
+   "summary": "Authenticated users can exploit an enumeration vulnerability in Harbor",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q9p8-33wc-h432",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.0.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-29662",
+   "summary": "\"catalog's registry v2 api exposed on unauthenticated path in Harbor\"",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-38r5-34mr-mvm7",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.0.5"
+    },
+    {
+     "from": "2.1.0",
+     "to": "2.1.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31666",
+   "summary": "Harbor fails to validate the user permissions when viewing Webhook policies",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jf8p-3vjh-pq94",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.10.13"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.4.3"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31667",
+   "summary": " Harbor fails to validate the user permissions when updating a robot account",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-xx9w-464f-7h6f",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.10.13"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.4.3"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31668",
+   "summary": "Harbor fails to validate the user permissions when updating p2p preheat policies",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r864-28pw-8682",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "2.0.0",
+     "to": "2.4.3"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31669",
+   "summary": "Harbor fails to validate the user permissions when updating tag immutability policies",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8c6p-v837-77f6",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.10.13"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.4.3"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31670",
+   "summary": "Harbor fails to validate the user permissions when updating tag retention policies",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-3637-v6vq-xqqw",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.10.13"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.4.3"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-31671",
+   "summary": "Harbor fails to validate the user permissions when reading job execution logs through the P2P preheat execution logs",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-q76q-q8hw-hmpw",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "1.0.0",
+     "to": "1.10.13"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.4.3"
+    },
+    {
+     "from": "2.5.0",
+     "to": "2.5.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-20902",
+   "summary": "Harbor timing attack risk",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-mq6f-5xh5-hgcf",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.18"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.7.3"
+    },
+    {
+     "from": "2.8.0",
+     "to": "2.8.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-22244",
+   "summary": "Open Redirect URL in Harbor",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-5757-v49g-f6r7",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.8.5"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.3"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-22261",
+   "summary": "SQL Injection in Harbor scan log API",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-vw63-824v-qf2j",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.8.6"
+    },
+    {
+     "from": "2.9.0",
+     "to": "2.9.4"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-22278",
+   "summary": "Harbor fails to validate the user permissions when updating project configurations",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-hw28-333w-qxp3",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.9.5"
+    },
+    {
+     "from": "2.10.0",
+     "to": "2.10.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-30086",
+   "summary": "Possible ORM Leak Vulnerability in the Harbor",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-h27m-3qw8-3pw8",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "2.13.0",
+     "to": "2.13.1"
+    },
+    {
+     "from": "2.4.0-rc1.1",
+     "to": "2.12.4"
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.4.0-rc1.0.20250331071157-dce7d9f5cffb"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-32019",
+   "summary": "Harbor repository description page has Cross-site Scripting vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-f9vc-vf3r-pqqq",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "2.12.0-rc1",
+     "to": "2.12.4-rc1"
+    },
+    {
+     "from": "2.13.0-rc1",
+     "to": "2.13.1-rc1"
+    },
+    {
+     "from": "2.4.0-rc1.1",
+     "to": "2.11.2",
+     "inclusive": true
+    },
+    {
+     "from": "0.0.0",
+     "to": "2.4.0-rc1.0.20250421072404-a13a16383a41"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-4404",
+   "summary": "Harbor allows the use of the default password for web UI login",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-hj7x-hmf2-hc2p",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.15.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "GHSA-prh4-vhfh-24mj",
+   "summary": "Harbor: LDAP password and OIDC secret are not redacted in the audit log",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-prh4-vhfh-24mj",
+   "product": "harbor",
+   "ranges": [
+    {
+     "from": "2.13.0",
+     "to": "2.13.5"
+    },
+    {
+     "from": "2.14.0",
+     "to": "2.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-10660",
+   "summary": "HashiCorp Vault Improper Privilege Management",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-m979-w9wj-qfj9",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.9.0",
+     "to": "1.3.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-10661",
+   "summary": "HashiCorp Vault Improper Privilege Management",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-j6vv-vv26-rh7c",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.11.0",
+     "to": "1.3.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-13223",
+   "summary": "Information Disclosure in HashiCorp Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-25xj-89g5-fm6h",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.3.0",
+     "to": "1.3.6"
+    },
+    {
+     "from": "1.4.0",
+     "to": "1.4.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-16250",
+   "summary": "Authentication Bypass by Spoofing and Insufficient Verification of Data Authenticity in Hashicorp Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fp52-qw33-mfmw",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.8.1",
+     "to": "1.2.5"
+    },
+    {
+     "from": "1.3.0",
+     "to": "1.3.8"
+    },
+    {
+     "from": "1.4.0",
+     "to": "1.4.4"
+    },
+    {
+     "from": "1.5.0",
+     "to": "1.5.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-16251",
+   "summary": "HashiCorp Vault Authentication bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-4mp7-2m29-gqxf",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.8.3",
+     "to": "1.2.5"
+    },
+    {
+     "from": "1.3.0",
+     "to": "1.3.8"
+    },
+    {
+     "from": "1.4.0",
+     "to": "1.4.4"
+    },
+    {
+     "from": "1.5.0",
+     "to": "1.5.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-25816",
+   "summary": "Token leases could outlive their TTL in HashiCorp Vault",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-57gg-cj55-q5g2",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.0.0-beta1",
+     "to": "1.5.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-35177",
+   "summary": "Enumeration of users in HashiCorp Vault",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-rpgp-9hmg-j25x",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.5.0",
+     "to": "1.5.6"
+    },
+    {
+     "from": "1.6.0",
+     "to": "1.6.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-7220",
+   "summary": "Improper Resource Shutdown or Release in HashiCorp Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-9vh5-r4qw-v3vv",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.11.0",
+     "to": "1.3.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-3282",
+   "summary": "Improper Authentication in HashiCorp Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-rq95-xf66-j689",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.6.0",
+     "to": "1.6.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-32923",
+   "summary": "Invalid session token expiration ",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-38j9-7pp9-2hjw",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.7.0",
+     "to": "1.7.2"
+    },
+    {
+     "from": "1.6.0",
+     "to": "1.6.5"
+    },
+    {
+     "from": "0.10.0",
+     "to": "1.5.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-38553",
+   "summary": "HashiCorp Vault underlying database had excessively broad filesystem permissions from v1.4.0 until v1.8.0",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-23fq-q7hc-993r",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.4.0",
+     "to": "1.8.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-38554",
+   "summary": "Improper Removal of Sensitive Information Before Storage or Transfer in HashiCorp Vault",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6239-28c2-9mrm",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.6.6"
+    },
+    {
+     "from": "1.7.0",
+     "to": "1.7.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-41802",
+   "summary": "Hashicorp Vault Privilege Escalation Vulnerability",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-qv95-g3gm-x542",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.7.5"
+    },
+    {
+     "from": "1.8.0",
+     "to": "1.8.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-42135",
+   "summary": "Incorrect Privilege Assignment in HashiCorp Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-362v-wg5p-64w2",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.8.0",
+     "to": "1.8.4",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2021-43998",
+   "summary": "HashiCorp Vault Incorrect Permission Assignment for Critical Resource",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-pfmw-vj74-ph8g",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.11.0",
+     "to": "1.7.6"
+    },
+    {
+     "from": "1.8.0",
+     "to": "1.8.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-30689",
+   "summary": "HashiCorp Vault improper configuration of multi factor authentication",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-c5wc-v287-82pc",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.10.0",
+     "to": "1.10.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-40186",
+   "summary": "HashiCorp Vault vulnerable to incorrect metadata access",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-7cgv-v83v-rr87",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.11.0",
+     "to": "1.11.3"
+    },
+    {
+     "from": "1.10.0",
+     "to": "1.10.6"
+    },
+    {
+     "from": "1.8.0",
+     "to": "1.9.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-41316",
+   "summary": "HashiCorp Vault's revocation list not respected",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9mh8-9j64-443f",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.11.0",
+     "to": "1.11.4"
+    },
+    {
+     "from": "1.10.0",
+     "to": "1.10.7"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.9.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-0620",
+   "summary": "HashiCorp Vault’s Microsoft SQL Database Storage Backend Vulnerable to SQL Injection Via Configuration File",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v3hp-mcj5-pg39",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.8.0",
+     "to": "1.11.9"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.5"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-0665",
+   "summary": "HashiCorp Vault's PKI mount vulnerable to denial of service",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-hwc3-3qh6-r4gg",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.9"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.5"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-2121",
+   "summary": "Hashicorp Vault vulnerable to Cross-site Scripting",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gq98-53rq-qr5h",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.11"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.7"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-24999",
+   "summary": "Hashicorp Vault Fails to Verify if Approle SecretID Belongs to Role During a Destroy Operation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-wmg5-g953-qqfw",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.10.11"
+    },
+    {
+     "from": "1.11.0",
+     "to": "1.11.8"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.4"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-25000",
+   "summary": "HashiCorp Vault's implementation of Shamir's secret sharing vulnerable to cache-timing attacks",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-vq4h-9ghm-qmrr",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.11.9"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.12.5"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-3462",
+   "summary": "HashiCorp Vault and Vault Enterprise vulnerable to user enumeration",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-9v3w-w2jh-4hff",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.5"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-4680",
+   "summary": "HashiCorp Vault Improper Input Validation vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v84f-6r39-cpfc",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.6.0",
+     "to": "1.12.11"
+    },
+    {
+     "from": "1.13.0",
+     "to": "1.13.7"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-5077",
+   "summary": "Hashicorp Vault Incorrect Permission Assignment for Critical Resource vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-86c6-3g63-5w64",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-5954",
+   "summary": "HashiCorp Vault Missing Release of Memory after Effective Lifetime vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-4qhc-v8r6-8vwm",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.13.10"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.6"
+    },
+    {
+     "from": "1.15.0",
+     "to": "1.15.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-6337",
+   "summary": "Memory exhaustion in HashiCorp Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6p62-6cg9-f5f5",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.15.0",
+     "to": "1.15.4"
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.8"
+    },
+    {
+     "from": "1.12.0",
+     "to": "1.13.12"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-0831",
+   "summary": "Hashicorp Vault may expose sensitive log information",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-vgh3-mwxq-rcp8",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.15.0",
+     "to": "1.15.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-2048",
+   "summary": "Incorrect TLS certificate auth method in Vault",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r3w7-mfpm-c2vw",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.15.0",
+     "to": "1.15.5"
+    },
+    {
+     "from": "0.0.0",
+     "to": "1.14.10"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-2660",
+   "summary": "HashiCorpVault does not correctly validate OCSP responses",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-j2rp-gmqv-frhv",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.16.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-5798",
+   "summary": "HashiCorp Vault Incorrectly Validated JSON Web Tokens (JWT) Audience Claims",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-32cj-5wx4-gq8p",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.17.0-rc1",
+     "to": "1.17.0"
+    },
+    {
+     "from": "1.16.0-rc1",
+     "to": "1.16.3"
+    },
+    {
+     "from": "0.11.0",
+     "to": "1.15.9"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-6468",
+   "summary": "Hashicorp Vault vulnerable to Improper Check or Handling of Exceptional Conditions ",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-2qmw-pvf7-4mw6",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.10.0",
+     "to": "1.15.12"
+    },
+    {
+     "from": "1.16.0-rc1",
+     "to": "1.16.3"
+    },
+    {
+     "from": "1.17.0-rc1",
+     "to": "1.17.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-7594",
+   "summary": "Vault SSH Secrets Engine Configuration Did Not Restrict Valid Principals By Default",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-jg74-mwgw-v6x3",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.7.7",
+     "to": "1.17.6"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-8185",
+   "summary": "Hashicorp Vault vulnerable to denial of service through memory exhaustion",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-g233-2p4r-3q7v",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.2.0",
+     "to": "1.18.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-8365",
+   "summary": "Vault Leaks Client Token and Token Accessor in Audit Devices",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-jjxf-26c9-77gm",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.17.3",
+     "to": "1.17.5"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-9180",
+   "summary": "Vault Community Edition privilege escalation vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-rr8j-7w34-xp5j",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.18.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-11621",
+   "summary": "HashiCorp Vault and Vault Enterprise's AWS Auth method may be susceptible to authentication bypass",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-9g4h-h484-3578",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.6.0",
+     "to": "1.21.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-12044",
+   "summary": "Hashicorp Vault and Vault Enterprise vulnerable to a denial of service when processing JSON",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-vp5w-xcfc-73wf",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.20.3",
+     "to": "1.21.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-3879",
+   "summary": "Hashicorp Vault Community vulnerable to Incorrect Authorization",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-f9ch-h8j7-8jwg",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.10.0",
+     "to": "1.19.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-4166",
+   "summary": "Hashicorp Vault Community vulnerable to Generation of Error Message Containing Sensitive Information",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-gcqf-f89c-68hv",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.3.0",
+     "to": "1.19.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-4656",
+   "summary": "Vault Community Edition rekey and recovery key operations can cause denial of service",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-fhc2-8qx8-6vj7",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.14.8",
+     "to": "1.20.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-5999",
+   "summary": "Hashicorp Vault has Privilege Escalation Vulnerability",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-6h4p-m86h-hhgh",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.10.4",
+     "to": "1.20.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6000",
+   "summary": "Hashicorp Vault has Code Execution Vulnerability via Plugin Configuration",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-mr4h-qf9j-f665",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.8.0",
+     "to": "1.20.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6004",
+   "summary": "Hashicorp Vault has Lockout Feature Authentication Bypass",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qgj7-fmq2-6cc4",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.13.0",
+     "to": "1.20.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6011",
+   "summary": "Hashicorp Vault has an Observable Discrepancy on Existing and Non-Existing Users",
+   "severity": "low",
+   "url": "https://osv.dev/vulnerability/GHSA-mwgr-84fv-3jh9",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.20.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6013",
+   "summary": "HashiCorp Vault ldap auth method may not have correctly enforced MFA",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-7rx2-769v-hrwf",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.20.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6014",
+   "summary": "Hashicorp Vault's TOTP Secrets Engine Susceptible to Code Reuse ",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-qv3p-fmv3-9hww",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.20.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6015",
+   "summary": "Hashicorp Vault has Login MFA Rate Limit Bypass Vulnerability",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-v6r4-35f9-9rpw",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.10.0",
+     "to": "1.20.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6037",
+   "summary": "Hashicorp Vault has Incorrect Validation for Non-CA Certificates",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-6c5r-4wfc-3mcx",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.20.1"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6203",
+   "summary": "HashiCorp Vault Community Edition Denial of Service Though Complex JSON Payloads",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-8f82-53h8-2p34",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.20.3"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-3605",
+   "summary": "HashiCorp Vault has a KVv2 Metadata and Secret Deletion Policy Bypass that leads to Denial-of-Service",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-m2w4-8ggf-rj47",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.10.0",
+     "to": "1.21.4",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-4525",
+   "summary": "HashiCorp Vault May Expose Tokens to Auth Plugins Due to Incorrect Header Sanitization",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-72gw-fmmr-c4r4",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.11.2",
+     "to": "1.21.4",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-5052",
+   "summary": "HashiCorp Vault has Server-Side Request Forgery in ACME Challenge Validation via Attacker-Controlled DNS",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-8r5m-3f66-qpr3",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "1.14.0",
+     "to": "1.21.4",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-5807",
+   "summary": "HashiCorp Vault Vulnerable to Denial-of-Service via Unauthenticated Root Token Generation/Rekey Operations",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-88v5-9hxc-f85r",
+   "product": "vault",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.21.4",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-45041",
+   "summary": "External Secrets Operator vulnerable to privilege escalation",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-qwgc-rr35-h4x9",
+   "product": "external-secrets",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "0.10.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-55196",
+   "summary": "External Secrets Operator's Missing Namespace Restriction Allows Unauthorized Secret Access",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-fcxq-v2r3-cc8h",
+   "product": "external-secrets",
+   "ranges": [
+    {
+     "from": "0.15.0",
+     "to": "0.19.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-22822",
+   "summary": "External Secrets Operator insecurely retrieves secrets through the getSecretKey templating function",
+   "severity": "critical",
+   "url": "https://osv.dev/vulnerability/GHSA-77v3-r3jw-j2v2",
+   "product": "external-secrets",
+   "ranges": [
+    {
+     "from": "0.20.2",
+     "to": "1.2.0"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-26287",
+   "summary": "External Secrets Operator: label enforcement bypass in webhook generator enables secret exfiltration",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-q7hv-xx6h-q2x8",
+   "product": "external-secrets",
+   "ranges": [
+    {
+     "from": "0.10.0",
+     "to": "1.3.2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-34984",
+   "summary": "External Secrets Operator has DNS-based secret exfiltration via getHostByName in External Secrets v2 template engine",
+   "severity": "high",
+   "url": "https://osv.dev/vulnerability/GHSA-r2pg-r6h7-crf3",
+   "product": "external-secrets",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "1.3.3-0.20260331202714-6800989bdc12"
+    },
+    {
+     "from": "2.0.0",
+     "to": "2.2.0",
+     "inclusive": true
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-42875",
+   "summary": "External Secrets Operator has Namespace Isolation Bypass in CAProvider ConfigMap Resolution for SecretStore",
+   "severity": "medium",
+   "url": "https://osv.dev/vulnerability/GHSA-wv26-88m5-6h59",
+   "product": "external-secrets",
+   "ranges": [
+    {
+     "from": "0.0.0",
+     "to": "2.4.0"
     }
    ]
   }

@@ -92,4 +92,4 @@ Known limits: group membership and permissions granted outside RBAC are invisibl
 ValidatingAdmissionPolicy is not read; every Gateway and Ingress is taken as reachable from outside,
 including internal-only ones; pod mode reviews permissions per namespace.
 
-Out of scope: image CVE scanning, full CIS compliance, runtime detection, admission control.
+Out of scope: scanning image contents (add-ons are matched by image tag only), full CIS compliance, runtime detection, admission control.

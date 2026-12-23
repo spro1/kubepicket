@@ -7,9 +7,11 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"slices"
 	"strings"
+	"text/tabwriter"
 	"time"
 
 	"sigs.k8s.io/yaml"
@@ -35,6 +37,7 @@ const usage = `kubepicket - find what is open in a Kubernetes cluster and how it
   kubepicket analyze a.json [b.json]     analyze saved snapshots offline; several viewpoints merge into one graph
   kubepicket diff old.json new.json      what changed between two snapshots
   kubepicket paths --from <subject> [--to <target>] [snap.json]
+  kubepicket images [snap.json]          container images in use; --format json writes a CycloneDX inventory for an image scanner
   kubepicket checks                      list checks
   kubepicket explain <check-id>          what a check looks for, why it matters and how to fix it
   kubepicket version
@@ -231,6 +234,13 @@ func run(args []string, out io.Writer) (int, error) {
 			return 1, nil
 		}
 		return code(err), err
+	case "images":
+		s, err := o.load(pos)
+		if err != nil {
+			return 2, err
+		}
+		err = images(s, *format == "json", w)
+		return code(err), err
 	case "analyze":
 		if len(pos) == 0 {
 			return 2, fmt.Errorf("analyze needs a snapshot file")
@@ -311,6 +321,51 @@ func (o *options) verifyPaths(s *snapshot.Snapshot, r *report.Report) error {
 		}
 	}
 	return nil
+}
+
+// images lists every container image in use with the add-on it was recognised as. As JSON it is a
+// CycloneDX document of container components: an inventory to hand to an image scanner, not a
+// package-level SBOM, which needs the image contents kubepicket never pulls.
+func images(s *snapshot.Snapshot, cyclonedx bool, w io.Writer) error {
+	users := map[string]int{}
+	for _, wl := range s.Workloads {
+		for _, img := range wl.Images {
+			users[img]++
+		}
+	}
+	names := slices.Sorted(maps.Keys(users))
+	if !cyclonedx {
+		tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+		fmt.Fprintln(tw, "IMAGE\tWORKLOADS\tADD-ON")
+		for _, img := range names {
+			name, ver := cve.Component(img)
+			fmt.Fprintf(tw, "%s\t%d\t%s\n", img, users[img], strings.TrimSpace(name+" "+ver))
+		}
+		return tw.Flush()
+	}
+	type property struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	}
+	type component struct {
+		Type       string     `json:"type"`
+		Name       string     `json:"name"`
+		Version    string     `json:"version,omitempty"`
+		Properties []property `json:"properties"`
+	}
+	comps := []component{}
+	for _, img := range names {
+		repo, tag, digest := cve.ParseImage(img)
+		if digest != "" {
+			tag = digest
+		}
+		comps = append(comps, component{"container", repo, tag, []property{{"kubepicket:image", img}, {"kubepicket:workloads", fmt.Sprint(users[img])}}})
+	}
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", " ")
+	return enc.Encode(map[string]any{"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
+		"metadata":   map[string]any{"timestamp": s.CollectedAt.Format(time.RFC3339), "component": map[string]string{"type": "platform", "name": s.Context, "version": s.ClusterVersion}},
+		"components": comps})
 }
 
 // load reads the given snapshot files, or the cluster when there are none.
@@ -455,7 +510,7 @@ func (o *options) analyze(s *snapshot.Snapshot) (*report.Report, error) {
 				kubelets = append(kubelets, n.KubeletVersion)
 			}
 		}
-		s.CVEs, s.Collected["cves"] = data.Match(s.ClusterVersion, kubelets), snapshot.OK
+		s.CVEs, s.Collected["cves"] = append(data.Match(s.ClusterVersion, kubelets), data.MatchImages(s.Workloads)...), snapshot.OK
 	}
 	if o.ignorePolicies { // policies are recognised heuristically; this is the view that trusts none of them
 		for i := range s.Namespaces {

@@ -14,8 +14,8 @@ func TestBuiltinChecksHaveFixtures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(cs) != 53 {
-		t.Errorf("loaded %d checks, want 53", len(cs))
+	if len(cs) != 54 {
+		t.Errorf("loaded %d checks, want 54", len(cs))
 	}
 	for _, c := range cs {
 		if len(c.Tests.Match) == 0 || len(c.Tests.NoMatch) == 0 {
