@@ -313,5 +313,8 @@ func Load(path string) (*Snapshot, error) {
 	if s.SchemaVersion != SchemaVersion {
 		return nil, fmt.Errorf("%s: snapshot schema %q, this build reads %q", path, s.SchemaVersion, SchemaVersion)
 	}
+	if len(s.Collected) == 0 { // a report carries the same schemaVersion; analysing one would say "no findings"
+		return nil, fmt.Errorf("%s: not a snapshot (no \"collected\" section); is it a report?", path)
+	}
 	return &s, nil
 }

@@ -3,7 +3,7 @@ title: "Dangerous capability added"
 severity: high
 input: workloads
 match: >
-  item.capabilities.exists(c, c in ['ALL', 'SYS_ADMIN', 'SYS_PTRACE', 'SYS_MODULE', 'NET_ADMIN', 'DAC_READ_SEARCH', 'BPF'])
+  item.capabilities.exists(c, c in ['ALL', 'SYS_ADMIN', 'SYS_PTRACE', 'SYS_MODULE', 'DAC_READ_SEARCH', 'BPF'])
 mitre: ["privilege-escalation"]
 owasp: ["K01"]
 remediation: "Remove the capability. Drop ALL, then add only what is needed."
@@ -14,3 +14,4 @@ tests:
     - {"ref": "Pod/m/a", "capabilities": ["SYS_ADMIN"]}
   nomatch:
     - {"ref": "Pod/m/c", "capabilities": ["NET_BIND_SERVICE"]}
+    - {"ref": "Pod/m/mesh", "capabilities": ["NET_ADMIN", "NET_RAW"]}

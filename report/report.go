@@ -209,19 +209,21 @@ func (r *Report) Table(w io.Writer, minSeverity string, maxPaths int) {
 	if r.Findings == nil { // paths command
 		return
 	}
-	fmt.Fprintln(w, "\n"+r.t("Findings"))
+	groups, total := r.grouped(minSeverity)
+	fmt.Fprint(w, "\n"+r.t("Findings"))
+	if total > len(groups) {
+		fmt.Fprint(w, r.t("  (%d, shown as %d: subjects holding the same role are listed together)", total, len(groups)))
+	}
+	fmt.Fprintln(w)
 	shown := 0
-	for _, f := range r.Findings {
-		if f.Status == check.Suppressed || (f.Status == check.Open && check.Rank(f.Severity) < check.Rank(minSeverity)) {
-			continue
-		}
+	for _, f := range groups {
 		shown++
 		sev := strings.ToUpper(f.Severity)
 		if f.Status == check.Unknown {
 			sev = "UNKNOWN"
 		}
 		fmt.Fprintf(w, "  %-8s  %-4s  %s\n", sev, f.Check, f.Title)
-		fmt.Fprintf(w, "                  %s", r.Label(f.Subject))
+		fmt.Fprintf(w, "                  %s", r.subjects(f))
 		if f.Resource != "" {
 			fmt.Fprintf(w, "  ←  %s", r.Label(f.Resource))
 		}
@@ -237,6 +239,55 @@ func (r *Report) Table(w io.Writer, minSeverity string, maxPaths int) {
 		fmt.Fprintln(w, "  "+r.t("none"))
 	}
 	fmt.Fprintln(w, "\n"+r.t("Reproduce commands: --format json   ·   About a check: kubepicket explain <ID>"))
+}
+
+// group is one printed finding: several subjects when they hold the same role and so share check and evidence.
+type group struct {
+	check.Finding
+	Subjects []string
+}
+
+// grouped returns the findings to print, merged where only the subject differs, and how many findings they stand for.
+// JSON, SARIF and baselines keep one finding per subject: fingerprints must stay stable.
+func (r *Report) grouped(minSeverity string) (out []group, total int) {
+	at := map[string]int{}
+	for _, f := range r.Findings {
+		if f.Status == check.Suppressed || (f.Status == check.Open && check.Rank(f.Severity) < check.Rank(minSeverity)) {
+			continue
+		}
+		total++
+		key := f.Status + "|" + f.Check + "|" + f.Evidence
+		i, seen := at[key]
+		if !seen || f.Status != check.Open {
+			at[key] = len(out)
+			out = append(out, group{f, []string{f.Subject}})
+			continue
+		}
+		g := &out[i]
+		g.Subjects, g.Resource = append(g.Subjects, f.Subject), "" // the bindings differ per subject
+		for _, p := range f.Paths {
+			if !slices.Contains(g.Paths, p) {
+				g.Paths = append(g.Paths[:len(g.Paths):len(g.Paths)], p)
+			}
+		}
+	}
+	return out, total
+}
+
+// subjects names up to three subjects of a group and counts the rest.
+func (r *Report) subjects(g group) string {
+	if len(g.Subjects) == 1 {
+		return r.Label(g.Subject)
+	}
+	var names []string
+	for _, s := range g.Subjects[:min(3, len(g.Subjects))] {
+		names = append(names, r.Label(s))
+	}
+	s := r.t("%d subjects: %s", len(g.Subjects), strings.Join(names, ", "))
+	if n := len(g.Subjects) - len(names); n > 0 {
+		s += r.t(" and %d more (--format json)", n)
+	}
+	return s
 }
 
 // Diff is what changed between two analyses of one cluster.

@@ -1,0 +1,18 @@
+id: W13
+title: "NET_ADMIN capability added (service mesh init containers add it by design; anything else can rewrite the pod's network)"
+severity: medium
+input: workloads
+match: >
+  item.capabilities.exists(c, c == 'NET_ADMIN') && !item.capabilities.exists(c, c in ['ALL', 'SYS_ADMIN', 'SYS_PTRACE', 'SYS_MODULE', 'DAC_READ_SEARCH', 'BPF'])
+aggregate: true
+mitre: ["privilege-escalation"]
+owasp: ["K01"]
+remediation: "For a service mesh, use its CNI plugin instead of the init container. Otherwise remove the capability."
+references:
+  - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+tests:
+  match:
+    - {"ref": "Deployment/app/web", "capabilities": ["NET_ADMIN", "NET_RAW"]}
+  nomatch:
+    - {"ref": "Deployment/app/web", "capabilities": ["NET_ADMIN", "SYS_ADMIN"]}
+    - {"ref": "Deployment/app/web", "capabilities": ["NET_BIND_SERVICE"]}

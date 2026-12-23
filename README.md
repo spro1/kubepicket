@@ -63,7 +63,7 @@ kubepicket collect -o snap.json                        # collect in an air-gappe
 kubepicket analyze snap.json                           # ... analyze elsewhere
 kubepicket diff old.json new.json                      # what appeared and what was fixed
 kubepicket paths --from ServiceAccount/ci/ci-bot --to cluster-admin
-kubepicket checks                                      # the 52 built-in checks
+kubepicket checks                                      # the 53 built-in checks
 ```
 
 Pod mode, in a pod you start yourself (kubepicket never creates anything):
@@ -119,7 +119,7 @@ finding, but the path through it exists and `--all` shows it.
 
 ## Checks
 
-52 checks in four areas: RBAC (R), workloads (W), control plane (C), network (N). Each is one YAML
+53 checks in four areas: RBAC (R), workloads (W), control plane (C), network (N). Each is one YAML
 file with a CEL expression, its own test fixtures and an OWASP Kubernetes Top 10 mapping.
 To add one, see [docs/checks.md](docs/checks.md). `--checks-dir` loads checks from outside the binary.
 

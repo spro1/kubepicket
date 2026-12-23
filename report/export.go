@@ -196,15 +196,13 @@ func (r *Report) Markdown(w io.Writer, minSeverity string) {
 		return
 	}
 	fmt.Fprintf(w, "\n## %s\n\n| | ID | %s | | |\n| --- | --- | --- | --- | --- |\n", r.t("Findings"), r.t("Findings"))
-	for _, f := range r.Findings {
-		if f.Status == check.Suppressed || (f.Status == check.Open && check.Rank(f.Severity) < check.Rank(minSeverity)) {
-			continue
-		}
+	groups, _ := r.grouped(minSeverity)
+	for _, f := range groups {
 		sev, fix := strings.ToUpper(f.Severity), r.t("fix: %s", f.Remediation)
 		if f.Status == check.Unknown {
 			sev, fix = "UNKNOWN", ""
 		}
-		subject := r.Label(f.Subject)
+		subject := r.subjects(f)
 		if f.Resource != "" {
 			subject += " ← " + r.Label(f.Resource)
 		}
