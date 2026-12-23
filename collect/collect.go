@@ -118,6 +118,9 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 			kctx = raw.CurrentContext
 		}
 	}
+	if kctx == "" { // no kubeconfig at all: the pod's own service account (deploy/cronjob.yaml)
+		kctx = "in-cluster"
+	}
 	cfg.QPS, cfg.Burst = 50, 100
 	// Deprecation notices about the APIs read are the cluster's business and would only clutter the report.
 	cfg.WarningHandler = rest.NoWarnings{}

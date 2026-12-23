@@ -151,6 +151,28 @@ kubepicket diff yesterday.json today.json --fail-on high       # exit 1 on a new
 
 `UNKNOWN` and `SUPPRESSED` findings never cause exit code 1.
 
+## Scheduled scans in the cluster
+
+[deploy/cronjob.yaml](https://github.com/spro1/kubepicket/blob/main/deploy/cronjob.yaml) runs a
+scan once a day from inside the cluster:
+
+```sh
+make image                                   # build the image, then push it to your registry
+kubectl apply -f deploy/clusterrole.yaml     # the read-only roles
+kubectl apply -f deploy/cronjob.yaml         # after setting the image in it
+kubectl create job first-run --from=cronjob/kubepicket -n kubepicket   # do not wait for the schedule
+kubectl logs job/first-run -n kubepicket
+```
+
+- Without a kubeconfig, `scan` uses the pod's service account. The example binds it to the minimal
+  roles only, and the report names the cluster `in-cluster`.
+- The report goes to the job's log. With `--fail-on` the job fails when such a finding is open, so
+  an existing alert on failed jobs covers it.
+- The pod runs in a namespace that enforces the `restricted` Pod Security Standard: not root, no
+  capabilities, read-only root filesystem.
+- A cluster's own version usually has known CVEs. To be alerted only about configuration, add
+  `--skip C07,C13`, or keep a reviewed baseline.
+
 ## Air-gapped sites
 
 Collection and analysis are separate, and analysis needs no network:

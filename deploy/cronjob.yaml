@@ -1,0 +1,60 @@
+# A scheduled scan from inside the cluster, with the least privilege the scan needs.
+# Apply deploy/clusterrole.yaml first; it defines the two roles bound below.
+# Set the image to one you built (make image) and pushed to your registry.
+#
+# The report goes to the job's log. With --fail-on the job fails when a finding at or above that
+# severity is open, so the alert you already have for failed jobs covers it.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubepicket
+  labels: {pod-security.kubernetes.io/enforce: restricted}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: kubepicket, namespace: kubepicket}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: kubepicket}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: kubepicket}
+subjects:
+  - {kind: ServiceAccount, name: kubepicket, namespace: kubepicket}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: kubepicket-kubelet-config, namespace: kube-system}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: kubepicket-kubelet-config}
+subjects:
+  - {kind: ServiceAccount, name: kubepicket, namespace: kubepicket}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: kubepicket, namespace: kubepicket}
+spec:
+  schedule: "17 3 * * *"          # once a day
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0             # a failed scan is a result, not something to retry
+      template:
+        spec:
+          serviceAccountName: kubepicket
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: kubepicket
+              image: <your-registry>/kubepicket:<version>
+              # Without a kubeconfig, scan uses the pod's service account.
+              args: [scan, --severity, medium, --fail-on, high]
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 50m, memory: 64Mi}
+                limits: {memory: 512Mi}

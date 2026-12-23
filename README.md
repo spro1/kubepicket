@@ -160,6 +160,9 @@ kubepicket diff old.json new.json                             # what appeared an
 kubepicket scan --baseline report.json --fail-on high         # CI: fail only on new high findings
 kubepicket scan --format sarif -o kubepicket.sarif            # code scanning; junit for test reports
 
+# Schedule
+kubectl apply -f deploy/clusterrole.yaml -f deploy/cronjob.yaml   # a daily scan inside the cluster (set the image in cronjob.yaml first)
+
 # Inventory
 kubepicket images                                   # container images in use and the add-ons among them
 kubepicket images --format json > images.cdx.json   # CycloneDX, as input for an image scanner
