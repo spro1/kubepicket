@@ -39,13 +39,14 @@ Reads the cluster as a read-only auditor. The rights it needs are in
 ### Pod mode
 
 ```sh
-kubectl run kubepicket --rm -it --restart=Never --image=<your-registry>/kubepicket -- scan --pod
+kubectl run kubepicket --rm -it --restart=Never --image=ghcr.io/spro1/kubepicket -- scan --pod
 ```
 
 Assumes the pod it runs in is compromised. It asks what the mounted token may do
 (SelfSubjectRulesReview), reads `/proc` to see how isolated the container is, and checks whether the
 node's kubelet, etcd and the cloud metadata address are reachable. You start the pod; kubepicket
-never creates one. `make image` builds the image.
+never creates one. The image is published with every release as `ghcr.io/spro1/kubepicket:<version>` (linux/amd64 and
+linux/arm64, distroless, not root, signed with cosign); `make image` builds it yourself.
 
 A pod can usually not list namespaces, so permissions are reviewed in its own namespace only. Name
 more with `--namespaces a,b`, or merge the result with a kubeconfig snapshot:
@@ -157,9 +158,8 @@ kubepicket diff yesterday.json today.json --fail-on high       # exit 1 on a new
 scan once a day from inside the cluster:
 
 ```sh
-make image                                   # build the image, then push it to your registry
 kubectl apply -f deploy/clusterrole.yaml     # the read-only roles
-kubectl apply -f deploy/cronjob.yaml         # after setting the image in it
+kubectl apply -f deploy/cronjob.yaml         # the daily scan, with the released image
 kubectl create job first-run --from=cronjob/kubepicket -n kubepicket   # do not wait for the schedule
 kubectl logs job/first-run -n kubepicket
 ```

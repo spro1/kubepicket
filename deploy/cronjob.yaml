@@ -1,6 +1,6 @@
 # A scheduled scan from inside the cluster, with the least privilege the scan needs.
 # Apply deploy/clusterrole.yaml first; it defines the two roles bound below.
-# Set the image to one you built (make image) and pushed to your registry.
+# The image is the released one; in an air-gapped site, mirror it or build your own (make image).
 #
 # The report goes to the job's log. With --fail-on the job fails when a finding at or above that
 # severity is open, so the alert you already have for failed jobs covers it.
@@ -48,7 +48,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: kubepicket
-              image: <your-registry>/kubepicket:<version>
+              image: ghcr.io/spro1/kubepicket:0.1.1
               # Without a kubeconfig, scan uses the pod's service account.
               args: [scan, --severity, medium, --fail-on, high]
               securityContext:

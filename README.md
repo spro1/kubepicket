@@ -105,7 +105,8 @@ flowchart LR
 ## Quick start
 
 Download a binary for Linux, macOS or Windows from the
-[releases page](https://github.com/spro1/kubepicket/releases/latest), or install with Go:
+[releases page](https://github.com/spro1/kubepicket/releases/latest), or install with Go.
+The container image is `ghcr.io/spro1/kubepicket`.
 
 ```sh
 go install github.com/spro1/kubepicket/cmd/kubepicket@latest
@@ -165,7 +166,7 @@ kubepicket scan --baseline report.json --fail-on high         # CI: fail only on
 kubepicket scan --format sarif -o kubepicket.sarif            # code scanning; junit for test reports
 
 # Schedule
-kubectl apply -f deploy/clusterrole.yaml -f deploy/cronjob.yaml   # a daily scan inside the cluster (set the image in cronjob.yaml first)
+kubectl apply -f deploy/clusterrole.yaml -f deploy/cronjob.yaml   # a daily scan inside the cluster
 
 # Inventory
 kubepicket images                                   # container images in use and the add-ons among them

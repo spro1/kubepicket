@@ -30,7 +30,7 @@ Or build from source (Go 1.27):
 ```sh
 git clone https://github.com/spro1/kubepicket && cd kubepicket
 make build            # writes bin/kubepicket
-make image            # optional: a distroless container image, for pod mode
+make image            # optional: build the container image yourself
 ```
 
 kubepicket is a single static binary. It needs nothing in the cluster and no network access other
