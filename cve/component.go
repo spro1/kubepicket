@@ -1,6 +1,7 @@
 package cve
 
 import (
+	"regexp"
 	"sort"
 	"strings"
 
@@ -74,10 +75,13 @@ func AddOn(image string) string {
 	return ""
 }
 
-// Component is AddOn with the version, or "" when the tag is not a version (latest, a branch, a digest only).
+var release = regexp.MustCompile(`^v?\d+\.\d+\.\d+`)
+
+// Component is AddOn with the version, or "" when the tag is not a full version (latest, a branch,
+// a digest only, or a floating tag such as "3" or "v2.11").
 func Component(image string) (name, version string) {
 	_, tag, _ := ParseImage(image)
-	if _, ok := parse(tag); !ok {
+	if !release.MatchString(tag) { // "3" or "v2.11" float to the newest patch: matching them as x.0.0 reports CVEs fixed long ago
 		return "", ""
 	}
 	if name = AddOn(image); name == "" {

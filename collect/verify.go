@@ -3,13 +3,11 @@ package collect
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"strings"
 
 	authv1 "k8s.io/api/authorization/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/kubernetes"
-	"k8s.io/client-go/tools/clientcmd"
 
 	"github.com/spro1/kubepicket/snapshot"
 )
@@ -48,16 +46,10 @@ func question(g snapshot.Grant) authv1.SubjectAccessReviewSpec {
 // subject and binding. It sends SubjectAccessReview requests: POSTs that are answered and never stored.
 // It confirms that RBAC was read correctly, not that the technique built on the permission works.
 func Verify(ctx context.Context, kubeconfig, kctx string, grants []snapshot.Grant) (denied map[string]string, err error) {
-	rules := clientcmd.NewDefaultClientConfigLoadingRules()
-	if kubeconfig != "" {
-		rules.ExplicitPath = kubeconfig
-	}
-	cfg, err := clientcmd.NewNonInteractiveDeferredLoadingClientConfig(rules, &clientcmd.ConfigOverrides{CurrentContext: kctx}).ClientConfig()
+	cfg, _, err := restConfig(kubeconfig, kctx, Guard{AccessReview: true})
 	if err != nil {
 		return nil, err
 	}
-	cfg.QPS, cfg.Burst = 50, 100 // one small request per rule; the client default of 5 a second takes half a minute
-	cfg.Wrap(func(rt http.RoundTripper) http.RoundTripper { return Guard{RT: rt, AccessReview: true} })
 	cs, err := kubernetes.NewForConfig(cfg)
 	if err != nil {
 		return nil, err
