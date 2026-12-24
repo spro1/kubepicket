@@ -1,13 +1,21 @@
 package collect
 
 import (
+	"context"
+	"errors"
+	"fmt"
 	"reflect"
+	"slices"
+	"strconv"
 	"testing"
+	"time"
 
 	corev1 "k8s.io/api/core/v1"
 	rbacv1 "k8s.io/api/rbac/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 
 	"github.com/spro1/kubepicket/snapshot"
 )
@@ -112,5 +120,45 @@ func TestKubeletConfigDefaults(t *testing.T) {
 		if got := kubelet(doc); !reflect.DeepEqual(got, want) {
 			t.Errorf("%q:\n got %+v\nwant %+v", doc, got, want)
 		}
+	}
+}
+
+// Kubelets are read a few at a time: slow nodes cost one timeout together, not one each, a node
+// that does not answer is left out, and the result keeps the order of the nodes.
+func TestLiveKubeletsParallelAndOrdered(t *testing.T) {
+	var nodes []string
+	for i := range 24 {
+		nodes = append(nodes, fmt.Sprintf("n%02d", i))
+	}
+	fetch := func(ctx context.Context, node string) ([]byte, error) {
+		if n, _ := strconv.Atoi(node[1:]); n%3 == 0 { // every third node hangs until its deadline
+			<-ctx.Done()
+			return nil, ctx.Err()
+		} else if n%2 == 0 {
+			time.Sleep(time.Duration(24-n) * time.Millisecond) // later nodes answer first
+		}
+		return []byte(`{"kubeletconfig":{"readOnlyPort":10255}}`), nil
+	}
+	start := time.Now()
+	live, err := liveKubelets(context.Background(), nodes, 200*time.Millisecond, fetch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if took := time.Since(start); took > time.Second { // one after another: 8 hung nodes x 200ms = 1.6s
+		t.Errorf("took %v: nodes were not read in parallel", took)
+	}
+	var got []string
+	for _, k := range live {
+		got = append(got, k.Node)
+		if k.ReadOnlyPort != 10255 {
+			t.Errorf("%s: %+v", k.Node, k)
+		}
+	}
+	if !slices.IsSorted(got) || len(got) != 16 {
+		t.Errorf("nodes: %v", got)
+	}
+	forbidden := apierrors.NewForbidden(schema.GroupResource{Resource: "nodes"}, "n00", errors.New("no"))
+	if _, err := liveKubelets(context.Background(), nodes, time.Second, func(context.Context, string) ([]byte, error) { return nil, forbidden }); err == nil {
+		t.Error("a forbidden nodes/proxy must fail the scan")
 	}
 }
