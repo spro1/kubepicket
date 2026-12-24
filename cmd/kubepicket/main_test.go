@@ -385,3 +385,38 @@ func TestConfigFileAndJUnit(t *testing.T) {
 		t.Errorf("junit: %v %+v", err, suite)
 	}
 }
+
+// -o is written only after the command succeeds: a failed run keeps the previous report, and a
+// report can be its own baseline.
+func TestOutputFileSurvivesFailureAndBaseline(t *testing.T) {
+	rep := filepath.Join(t.TempDir(), "report.json")
+	var out bytes.Buffer
+	if code, err := run([]string{"analyze", "testdata/demo.json", "--format", "json", "--skip", "C07", "-o", rep}, &out); code != 0 || err != nil {
+		t.Fatalf("code=%d err=%v", code, err)
+	}
+	first, _ := os.ReadFile(rep)
+	if code, _ := run([]string{"analyze", "testdata/missing.json", "-o", rep}, &out); code != 2 {
+		t.Fatalf("missing snapshot: code=%d", code)
+	}
+	if kept, _ := os.ReadFile(rep); len(first) == 0 || !bytes.Equal(kept, first) {
+		t.Fatal("a failed run changed the report")
+	}
+	fresh := filepath.Join(t.TempDir(), "new.json")
+	if code, _ := run([]string{"analyze", "testdata/missing.json", "-o", fresh}, &out); code != 2 {
+		t.Fatalf("missing snapshot: code=%d", code)
+	}
+	if _, err := os.Stat(fresh); err == nil {
+		t.Error("a failed run left a new, empty report")
+	}
+	// A path that cannot be written is refused before the snapshot is even read.
+	_, err := run([]string{"analyze", "testdata/missing.json", "-o", filepath.Join(t.TempDir(), "no-such-dir", "r.json")}, &out)
+	if err == nil || !strings.Contains(err.Error(), "no-such-dir") {
+		t.Errorf("unwritable -o: %v", err)
+	}
+	if code, err := run([]string{"analyze", "testdata/demo.json", "--format", "json", "--skip", "C07", "--baseline", rep, "--fail-on", "low", "-o", rep}, &out); code != 0 || err != nil {
+		t.Fatalf("report as its own baseline: code=%d err=%v", code, err)
+	}
+	if again, _ := os.ReadFile(rep); !bytes.Contains(again, []byte("SUPPRESSED")) {
+		t.Error("the report was not rewritten with the baseline applied")
+	}
+}

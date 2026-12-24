@@ -100,10 +100,13 @@ var (
 	}
 )
 
-// Kubeconfig collects with the read-only auditor's view (get/list on the API server).
-// nodeConfigz also reads each kubelet's live configuration through nodes/proxy, a permission
-// the minimal ClusterRole deliberately lacks.
-func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, nodeConfigz bool) (*snapshot.Snapshot, error) {
+// requestTimeout bounds each API request. Lists are read in pages, so one request is never the
+// whole cluster; without it an API server that stops answering hangs the scan for good.
+const requestTimeout = time.Minute
+
+// restConfig loads the kubeconfig (or, without one, the pod's service account) behind the guard g,
+// and returns the context it resolved to.
+func restConfig(kubeconfig, kctx string, g Guard) (*rest.Config, string, error) {
 	rules := clientcmd.NewDefaultClientConfigLoadingRules()
 	if kubeconfig != "" {
 		rules.ExplicitPath = kubeconfig
@@ -111,22 +114,34 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 	cc := clientcmd.NewNonInteractiveDeferredLoadingClientConfig(rules, &clientcmd.ConfigOverrides{CurrentContext: kctx})
 	cfg, err := cc.ClientConfig()
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	if kctx == "" {
 		if raw, err := cc.RawConfig(); err == nil {
 			kctx = raw.CurrentContext
 		}
 	}
+	cfg.QPS, cfg.Burst = 50, 100 // the client default of 5 a second makes a scan take minutes
+	cfg.Timeout = requestTimeout
+	cfg.Wrap(func(rt http.RoundTripper) http.RoundTripper { g.RT = rt; return g })
+	return cfg, kctx, nil
+}
+
+// Kubeconfig collects with the read-only auditor's view (get/list on the API server).
+// nodeConfigz also reads each kubelet's live configuration through nodes/proxy, a permission
+// the minimal ClusterRole deliberately lacks.
+func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, nodeConfigz bool) (*snapshot.Snapshot, error) {
+	cfg, kctx, err := restConfig(kubeconfig, kctx, Guard{})
+	if err != nil {
+		return nil, err
+	}
 	if kctx == "" { // no kubeconfig at all: the pod's own service account (deploy/cronjob.yaml)
 		kctx = "in-cluster"
 	}
-	cfg.QPS, cfg.Burst = 50, 100
 	// Deprecation notices about the APIs read are the cluster's business and would only clutter the report.
 	cfg.WarningHandler = rest.NoWarnings{}
 	// Protobuf is several times smaller and faster to decode than JSON; the pod list dominates a large cluster.
 	cfg.ContentType, cfg.AcceptContentTypes = "application/vnd.kubernetes.protobuf", "application/vnd.kubernetes.protobuf,application/json"
-	cfg.Wrap(func(rt http.RoundTripper) http.RoundTripper { return Guard{RT: rt} })
 	cs, err := kubernetes.NewForConfig(cfg)
 	if err != nil {
 		return nil, err
@@ -632,13 +647,14 @@ func unpinned(image string) bool {
 	return !ok || tag == "latest"
 }
 
-// kubelet parses a KubeletConfiguration. Unset fields keep the kubelet's own defaults:
-// anonymous auth on, AlwaysAllow, read-only port off.
+// kubelet parses a KubeletConfiguration file. Unset fields keep the defaults a kubelet applies to a
+// config file (k8s.io/kubelet/config/v1beta1): anonymous auth off, Webhook, read-only port off.
+// The older flag defaults (anonymous on, AlwaysAllow) apply only to a kubelet started without a file.
 func kubelet(doc string) snapshot.Component {
 	var cfg struct {
 		Authentication struct {
 			Anonymous struct {
-				Enabled *bool `json:"enabled"`
+				Enabled bool `json:"enabled"`
 			} `json:"anonymous"`
 		} `json:"authentication"`
 		Authorization struct {
@@ -646,9 +662,11 @@ func kubelet(doc string) snapshot.Component {
 		} `json:"authorization"`
 		ReadOnlyPort int `json:"readOnlyPort"`
 	}
-	_ = yaml.Unmarshal([]byte(doc), &cfg) // an unparsable document reads as "all defaults", the unsafe ones
-	c := snapshot.Component{Name: "kubelet", ReadOnlyPort: cfg.ReadOnlyPort, AuthorizationModes: []string{"AlwaysAllow"},
-		AnonymousAuth: cfg.Authentication.Anonymous.Enabled == nil || *cfg.Authentication.Anonymous.Enabled}
+	if yaml.Unmarshal([]byte(doc), &cfg) != nil { // an unparsable document reads as the unsafe settings
+		return snapshot.Component{Name: "kubelet", AnonymousAuth: true, AuthorizationModes: []string{"AlwaysAllow"}}
+	}
+	c := snapshot.Component{Name: "kubelet", ReadOnlyPort: cfg.ReadOnlyPort, AuthorizationModes: []string{"Webhook"},
+		AnonymousAuth: cfg.Authentication.Anonymous.Enabled}
 	if cfg.Authorization.Mode != "" {
 		c.AuthorizationModes = []string{cfg.Authorization.Mode}
 	}

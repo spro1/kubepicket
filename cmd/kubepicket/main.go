@@ -2,6 +2,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"flag"
@@ -57,14 +58,15 @@ func main() {
 
 type options struct {
 	kubeconfig, kctx, remote, namespaces, baseline, cveFeed, from, to, assume string
+	format, output, severity, failOn                                          string
 	only                                                                      []string        // --namespace
 	ignore                                                                    map[string]bool // fingerprints accepted in the config file
 	secrets, pod, active, yes, all, nodeConfigz, ignorePolicies, verify       bool
-	checks                                                                    []*check.Check
+	checks, allChecks                                                         []*check.Check // those selected by --checks and --skip, and every check loaded
 }
 
 // run returns the exit code: 0 ok, 1 --fail-on matched, 2 error.
-func run(args []string, out io.Writer) (int, error) {
+func run(args []string, out io.Writer) (exit int, err error) {
 	if len(args) == 0 {
 		fmt.Fprint(out, usage)
 		return 2, nil
@@ -90,10 +92,10 @@ func run(args []string, out io.Writer) (int, error) {
 	fs.StringVar(&o.assume, "assume-fixed", "", "show the paths left if these objects were fixed (comma separated, as named under \"Cut here first\": ClusterRoleBinding/name, Deployment/ns/name, ...)")
 	fs.StringVar(&o.to, "to", "", "paths: target cluster-admin|node-root|all-secrets")
 	nsFilter := fs.String("namespace", "", "report only findings and paths of these namespaces (comma separated); cluster-scoped findings are left out")
-	format := fs.String("format", "table", "output format: table|json|markdown|sarif|junit|html|mermaid|dot")
-	output := fs.String("o", "", "output file (default: stdout)")
-	severity := fs.String("severity", "low", "show findings at or above: low|medium|high|critical")
-	failOn := fs.String("fail-on", "", "exit 1 if an OPEN finding at or above this severity exists")
+	fs.StringVar(&o.format, "format", "table", "output format: table|json|markdown|sarif|junit|html|mermaid|dot")
+	fs.StringVar(&o.output, "o", "", "output file (default: stdout)")
+	fs.StringVar(&o.severity, "severity", "low", "show findings at or above: low|medium|high|critical")
+	fs.StringVar(&o.failOn, "fail-on", "", "exit 1 if an OPEN finding at or above this severity exists")
 	only := fs.String("checks", "", "check IDs to run (comma separated)")
 	skip := fs.String("skip", "", "check IDs to skip (comma separated)")
 	checksDir := fs.String("checks-dir", "", "directory with additional check YAML files")
@@ -120,17 +122,16 @@ func run(args []string, out io.Writer) (int, error) {
 			o.only = append(o.only, n)
 		}
 	}
-	if !slices.Contains([]string{"table", "json", "sarif", "junit", "html", "mermaid", "dot", "markdown"}, *format) { // before anything is collected
-		return 2, fmt.Errorf("unknown format %q (table|json|markdown|sarif|junit|html|mermaid|dot)", *format)
+	if !slices.Contains([]string{"table", "json", "sarif", "junit", "html", "mermaid", "dot", "markdown"}, o.format) { // before anything is collected
+		return 2, fmt.Errorf("unknown format %q (table|json|markdown|sarif|junit|html|mermaid|dot)", o.format)
 	}
-	for _, lvl := range []string{*severity, *failOn} {
+	for _, lvl := range []string{o.severity, o.failOn} {
 		if lvl != "" && check.Rank(lvl) < 0 {
 			return 2, fmt.Errorf("unknown severity %q", lvl)
 		}
 	}
 
-	all, err := check.Load(checks.FS)
-	if err != nil {
+	if o.allChecks, err = check.Load(checks.FS); err != nil {
 		return 2, err
 	}
 	if *checksDir != "" {
@@ -139,30 +140,44 @@ func run(args []string, out io.Writer) (int, error) {
 			return 2, err
 		}
 		have := map[string]bool{}
-		for _, c := range all {
+		for _, c := range o.allChecks {
 			have[c.ID] = true
 		}
 		for _, c := range extra {
 			if have[c.ID] {
 				return 2, fmt.Errorf("%s: check ID %s is already taken by a built-in check", *checksDir, c.ID)
 			}
-			all = append(all, c)
+			o.allChecks = append(o.allChecks, c)
 		}
 	}
-	for _, c := range all {
+	for _, c := range o.allChecks {
 		if (*only == "" || listed(*only, c.ID)) && !listed(*skip, c.ID) {
 			o.checks = append(o.checks, c)
 		}
 	}
 
 	w := out
-	if *output != "" && cmd != "collect" {
-		f, err := os.OpenFile(*output, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
-		if err != nil {
-			return 2, err
+	if o.output != "" && cmd != "collect" {
+		// The file is written only once the command has succeeded: a failed run leaves the previous
+		// report alone, and --baseline may name the very file being replaced.
+		// Opened (not truncated) now, so a path that cannot be written fails before a long scan.
+		_, statErr := os.Stat(o.output)
+		f, oerr := os.OpenFile(o.output, os.O_WRONLY|os.O_CREATE, 0o600)
+		if oerr != nil {
+			return 2, oerr
 		}
-		defer f.Close()
-		w = f
+		f.Close()
+		var buf bytes.Buffer
+		w = &buf
+		defer func() {
+			if err == nil && exit != 2 {
+				if werr := os.WriteFile(o.output, buf.Bytes(), 0o600); werr != nil {
+					exit, err = 2, werr
+				}
+			} else if statErr != nil { // the probe above created it: a failed run leaves no empty report
+				os.Remove(o.output)
+			}
+		}()
 	}
 
 	switch cmd {
@@ -174,78 +189,19 @@ func run(args []string, out io.Writer) (int, error) {
 		fmt.Fprintln(out, version)
 		return 0, nil
 	case "checks":
-		if *format == "markdown" { // the check reference in docs/ is generated from this
-			fmt.Fprintln(w, "| ID | Severity | Input | Check | Remediation | OWASP |\n| --- | --- | --- | --- | --- | --- |")
-		}
-		for _, c := range o.checks {
-			title, fix := c.Title, c.Remediation
-			if *format == "markdown" {
-				fmt.Fprintf(w, "| %s | %s | `%s` | %s | %s | %s |\n", c.ID, c.Severity, c.Input, title, fix, strings.Join(c.Owasp, " "))
-			} else {
-				fmt.Fprintf(w, "%-5s %-9s %-11s %s\n", c.ID, c.Severity, c.Input, title)
-			}
-		}
-		return 0, nil
+		return o.listChecks(w)
 	case "explain":
-		for _, c := range all {
-			if len(pos) == 1 && strings.EqualFold(c.ID, pos[0]) {
-				title, fix := c.Title, c.Remediation
-				fmt.Fprintf(w, "%s  %s  [%s]\n\n", c.ID, title, c.Severity)
-				fmt.Fprintf(w, "%-12s %s\n%-12s %s\n%-12s %s\n", "Fix", fix,
-					"Looks at", c.Input, "Rule (CEL)", strings.TrimSpace(c.Match))
-				fmt.Fprintf(w, "%-12s OWASP Kubernetes Top 10 %s · %s\n", "Mapping", strings.Join(c.Owasp, " "), strings.Join(c.Mitre, ", "))
-				for _, ref := range c.References {
-					fmt.Fprintf(w, "%-12s %s\n", "Reference", ref)
-				}
-				return 0, nil
-			}
-		}
-		return 2, fmt.Errorf("explain needs a check ID (see: kubepicket checks)")
+		return o.explain(w, pos)
 	case "collect":
-		if *output == "" {
-			return 2, fmt.Errorf("collect needs -o <file>")
-		}
-		s, err := o.collect()
-		if err != nil {
-			return 2, err
-		}
-		if err := snapshot.Save(*output, s); err != nil {
-			return 2, err
-		}
-		fmt.Fprintln(os.Stderr, fmt.Sprintf("warning: a snapshot describes the cluster's permission structure. Saved with mode 0600: %s", *output))
-		return 0, nil
+		return o.save()
 	case "diff":
-		if len(pos) != 2 {
-			return 2, fmt.Errorf("diff needs two snapshot files: old new")
-		}
-		var reps [2]*report.Report
-		for i, f := range pos {
-			s, err := snapshot.Load(f)
-			if err != nil {
-				return 2, err
-			}
-			if reps[i], err = o.analyze(s); err != nil {
-				return 2, err
-			}
-		}
-		d := report.Compare(reps[0], reps[1])
-		if *format == "json" {
-			enc := json.NewEncoder(w)
-			enc.SetIndent("", " ")
-			err = enc.Encode(d)
-		} else {
-			reps[1].DiffTable(w, d)
-		}
-		if err == nil && *failOn != "" && d.Fails(*failOn) {
-			return 1, nil
-		}
-		return code(err), err
+		return o.diff(w, pos)
 	case "images":
 		s, err := o.load(pos)
 		if err != nil {
 			return 2, err
 		}
-		err = images(s, *format == "json", w)
+		err = images(s, o.format == "json", w)
 		return code(err), err
 	case "analyze":
 		if len(pos) == 0 {
@@ -261,7 +217,89 @@ func run(args []string, out io.Writer) (int, error) {
 		fmt.Fprint(out, usage)
 		return 2, fmt.Errorf("unknown command %q", cmd)
 	}
+	return o.report(cmd, pos, w)
+}
 
+// listChecks is "kubepicket checks".
+func (o *options) listChecks(w io.Writer) (int, error) {
+	if o.format == "markdown" { // the check reference in docs/ is generated from this
+		fmt.Fprintln(w, "| ID | Severity | Input | Check | Remediation | OWASP |\n| --- | --- | --- | --- | --- | --- |")
+	}
+	for _, c := range o.checks {
+		if o.format == "markdown" {
+			fmt.Fprintf(w, "| %s | %s | `%s` | %s | %s | %s |\n", c.ID, c.Severity, c.Input, c.Title, c.Remediation, strings.Join(c.Owasp, " "))
+		} else {
+			fmt.Fprintf(w, "%-5s %-9s %-11s %s\n", c.ID, c.Severity, c.Input, c.Title)
+		}
+	}
+	return 0, nil
+}
+
+// explain is "kubepicket explain <check-id>".
+func (o *options) explain(w io.Writer, pos []string) (int, error) {
+	for _, c := range o.allChecks {
+		if len(pos) == 1 && strings.EqualFold(c.ID, pos[0]) {
+			fmt.Fprintf(w, "%s  %s  [%s]\n\n", c.ID, c.Title, c.Severity)
+			fmt.Fprintf(w, "%-12s %s\n%-12s %s\n%-12s %s\n", "Fix", c.Remediation,
+				"Looks at", c.Input, "Rule (CEL)", strings.TrimSpace(c.Match))
+			fmt.Fprintf(w, "%-12s OWASP Kubernetes Top 10 %s · %s\n", "Mapping", strings.Join(c.Owasp, " "), strings.Join(c.Mitre, ", "))
+			for _, ref := range c.References {
+				fmt.Fprintf(w, "%-12s %s\n", "Reference", ref)
+			}
+			return 0, nil
+		}
+	}
+	return 2, fmt.Errorf("explain needs a check ID (see: kubepicket checks)")
+}
+
+// save is "kubepicket collect -o <file>".
+func (o *options) save() (int, error) {
+	if o.output == "" {
+		return 2, fmt.Errorf("collect needs -o <file>")
+	}
+	s, err := o.collect()
+	if err != nil {
+		return 2, err
+	}
+	if err := snapshot.Save(o.output, s); err != nil {
+		return 2, err
+	}
+	fmt.Fprintf(os.Stderr, "warning: a snapshot describes the cluster's permission structure. Saved with mode 0600: %s\n", o.output)
+	return 0, nil
+}
+
+// diff is "kubepicket diff old.json new.json".
+func (o *options) diff(w io.Writer, pos []string) (int, error) {
+	if len(pos) != 2 {
+		return 2, fmt.Errorf("diff needs two snapshot files: old new")
+	}
+	var reps [2]*report.Report
+	for i, f := range pos {
+		s, err := snapshot.Load(f)
+		if err != nil {
+			return 2, err
+		}
+		if reps[i], err = o.analyze(s); err != nil {
+			return 2, err
+		}
+	}
+	d := report.Compare(reps[0], reps[1])
+	var err error
+	if o.format == "json" {
+		enc := json.NewEncoder(w)
+		enc.SetIndent("", " ")
+		err = enc.Encode(d)
+	} else {
+		reps[1].DiffTable(w, d)
+	}
+	if err == nil && o.failOn != "" && d.Fails(o.failOn) {
+		return 1, nil
+	}
+	return code(err), err
+}
+
+// report is scan, analyze and paths: load or collect, analyze, render.
+func (o *options) report(cmd string, pos []string, w io.Writer) (int, error) {
 	s, err := o.load(pos)
 	if err != nil {
 		return 2, err
@@ -281,10 +319,10 @@ func run(args []string, out io.Writer) (int, error) {
 	if cmd == "paths" {
 		r.Findings = nil
 	}
-	if err := render(r, *format, w, *severity); err != nil {
+	if err := render(r, o.format, w, o.severity); err != nil {
 		return 2, err
 	}
-	if *failOn != "" && r.Fails(*failOn) {
+	if o.failOn != "" && r.Fails(o.failOn) {
 		return 1, nil
 	}
 	return 0, nil
@@ -500,7 +538,7 @@ func (o *options) collect() (*snapshot.Snapshot, error) {
 // analyze runs everything that does not touch the cluster: CVE matching, checks, graph.
 func (o *options) analyze(s *snapshot.Snapshot) (*report.Report, error) {
 	if st, tried := s.Collected["grants"]; s.Mode == "kubeconfig" && tried && st != snapshot.OK {
-		return nil, fmt.Errorf("%s", fmt.Sprintf("cannot read RBAC (%s). The permissions in deploy/clusterrole.yaml are required", st))
+		return nil, fmt.Errorf("cannot read RBAC (%s). The permissions in deploy/clusterrole.yaml are required", st)
 	}
 	if s.ClusterVersion != "" { // matched now, not at collection time, so an old snapshot is judged by current CVE data
 		data, err := cve.Load(o.cveFeed)
@@ -508,7 +546,7 @@ func (o *options) analyze(s *snapshot.Snapshot) (*report.Report, error) {
 			return nil, err
 		}
 		if age := int(time.Since(data.Generated).Hours() / 24); age > 90 {
-			fmt.Fprintln(os.Stderr, fmt.Sprintf("warning: the embedded CVE data is %d days old; pass a newer file with --cve-feed", age))
+			fmt.Fprintf(os.Stderr, "warning: the embedded CVE data is %d days old; pass a newer file with --cve-feed\n", age)
 		}
 		var kubelets []string
 		for _, n := range s.Nodes {
@@ -592,7 +630,7 @@ func (o *options) analyze(s *snapshot.Snapshot) (*report.Report, error) {
 
 // confirm states the scope and asks before any packet leaves: scanning hosts you do not own may be illegal.
 func (o *options) confirm(hosts []string) bool {
-	fmt.Fprintln(os.Stderr, fmt.Sprintf("Connecting to ports %v on %d targets (%s ...).", collect.Ports, len(hosts), hosts[0]))
+	fmt.Fprintf(os.Stderr, "Connecting to ports %v on %d targets (%s ...).\n", collect.Ports, len(hosts), hosts[0])
 	if o.active {
 		fmt.Fprintln(os.Stderr, "--active: one unauthenticated read (GET) is sent to each open endpoint.")
 	}

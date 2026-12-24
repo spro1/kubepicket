@@ -39,6 +39,7 @@ spec:
   jobTemplate:
     spec:
       backoffLimit: 0             # a failed scan is a result, not something to retry
+      activeDeadlineSeconds: 900  # with concurrencyPolicy Forbid, a scan that hangs would block every later one
       template:
         spec:
           serviceAccountName: kubepicket

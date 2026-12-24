@@ -36,6 +36,7 @@ func Pod(ctx context.Context, active bool, namespaces []string) (*snapshot.Snaps
 	if err != nil {
 		return nil, fmt.Errorf("--pod must run inside a pod with a mounted service account token: %w", err)
 	}
+	cfg.Timeout = requestTimeout
 	cfg.Wrap(func(rt http.RoundTripper) http.RoundTripper { return Guard{RT: rt, SelfReview: true} })
 	cs, err := kubernetes.NewForConfig(cfg)
 	if err != nil {
