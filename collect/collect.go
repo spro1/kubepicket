@@ -9,6 +9,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	corev1 "k8s.io/api/core/v1"
@@ -337,24 +338,15 @@ func Kubeconfig(ctx context.Context, kubeconfig, kctx string, includeSecrets, no
 	}
 	if nodeConfigz {
 		// What each kubelet actually runs with beats the cluster-wide default published by kubeadm.
-		var live []snapshot.Component
-		for _, n := range c.s.Nodes {
-			raw, err := core.RESTClient().Get().Resource("nodes").Name(n.Name).SubResource("proxy").Suffix("configz").DoRaw(ctx)
-			if err != nil {
-				if apierrors.IsForbidden(err) {
-					return nil, fmt.Errorf("--node-configz needs get on nodes/proxy: %w", err)
-				}
-				continue // a node that is down says nothing about its configuration
-			}
-			var doc struct {
-				KubeletConfig json.RawMessage `json:"kubeletconfig"`
-			}
-			if json.Unmarshal(raw, &doc) != nil || len(doc.KubeletConfig) == 0 {
-				continue
-			}
-			k := kubelet(string(doc.KubeletConfig))
-			k.Node = n.Name
-			live = append(live, k)
+		names := make([]string, len(c.s.Nodes))
+		for i, n := range c.s.Nodes {
+			names[i] = n.Name
+		}
+		live, err := liveKubelets(ctx, names, nodeTimeout, func(ctx context.Context, node string) ([]byte, error) {
+			return core.RESTClient().Get().Resource("nodes").Name(node).SubResource("proxy").Suffix("configz").DoRaw(ctx)
+		})
+		if err != nil {
+			return nil, err
 		}
 		if len(live) > 0 {
 			kept := c.s.Components[:0]
@@ -645,6 +637,56 @@ func unpinned(image string) bool {
 	name := image[strings.LastIndex(image, "/")+1:] // a colon before the last slash is a registry port
 	_, tag, ok := strings.Cut(name, ":")
 	return !ok || tag == "latest"
+}
+
+// nodeTimeout bounds one kubelet's answer: a node that is down must not hold the scan for the whole
+// request timeout.
+const nodeTimeout = 10 * time.Second
+
+// liveKubelets reads each node's kubelet configuration through fetch, a few nodes at a time, and
+// returns them in the order of nodes. A node that does not answer is left out: it says nothing
+// about its configuration.
+func liveKubelets(ctx context.Context, nodes []string, timeout time.Duration, fetch func(context.Context, string) ([]byte, error)) ([]snapshot.Component, error) {
+	got := make([]*snapshot.Component, len(nodes))
+	errs := make([]error, len(nodes))
+	sem := make(chan struct{}, 8)
+	var wg sync.WaitGroup
+	for i, node := range nodes {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func() {
+			defer func() { <-sem; wg.Done() }()
+			ctx, cancel := context.WithTimeout(ctx, timeout)
+			defer cancel()
+			raw, err := fetch(ctx, node)
+			if err != nil {
+				if apierrors.IsForbidden(err) {
+					errs[i] = fmt.Errorf("--node-configz needs get on nodes/proxy: %w", err)
+				}
+				return
+			}
+			var doc struct {
+				KubeletConfig json.RawMessage `json:"kubeletconfig"`
+			}
+			if json.Unmarshal(raw, &doc) != nil || len(doc.KubeletConfig) == 0 {
+				return
+			}
+			k := kubelet(string(doc.KubeletConfig))
+			k.Node = node
+			got[i] = &k
+		}()
+	}
+	wg.Wait()
+	var live []snapshot.Component
+	for i, k := range got {
+		if errs[i] != nil {
+			return nil, errs[i]
+		}
+		if k != nil {
+			live = append(live, *k)
+		}
+	}
+	return live, nil
 }
 
 // kubelet parses a KubeletConfiguration file. Unset fields keep the defaults a kubelet applies to a
