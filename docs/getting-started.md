@@ -7,6 +7,20 @@ needs, run it, read the result, fix, and check again.
 
 ## Install
 
+Download the archive for your platform from the
+[releases page](https://github.com/spro1/kubepicket/releases/latest) and put `kubepicket` on your PATH.
+Each release carries `checksums.txt`, an SBOM per archive, and a keyless
+[cosign](https://docs.sigstore.dev/) signature of the checksums:
+
+```sh
+sha256sum --check --ignore-missing checksums.txt
+cosign verify-blob checksums.txt --signature checksums.txt.sig --certificate checksums.txt.pem \
+  --certificate-identity-regexp '^https://github.com/spro1/kubepicket/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Or install with Go:
+
 ```sh
 go install github.com/spro1/kubepicket/cmd/kubepicket@latest
 ```

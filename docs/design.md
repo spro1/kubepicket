@@ -96,7 +96,6 @@ Not verified:
 
 - Other installers (kubespray, RKE2) and managed services (EKS, GKE, AKS). On those the
   distribution's own components may be reported; review the first report and keep it as `--baseline`.
-- The release workflow and goreleaser configuration have not been run, so there are no published binaries yet.
 - The escalation edges for Secret creation (R15), webhook configuration (R17), CSR approval (R11),
   namespace relabelling (R18) and hostPath PersistentVolumes (R19) are covered by unit tests, not by
   performing the technique on a cluster. kubepicket never performs them either.

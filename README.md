@@ -104,6 +104,9 @@ flowchart LR
 
 ## Quick start
 
+Download a binary for Linux, macOS or Windows from the
+[releases page](https://github.com/spro1/kubepicket/releases/latest), or install with Go:
+
 ```sh
 go install github.com/spro1/kubepicket/cmd/kubepicket@latest
 

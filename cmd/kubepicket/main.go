@@ -9,6 +9,7 @@ import (
 	"io"
 	"maps"
 	"os"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"text/tabwriter"
@@ -166,6 +167,10 @@ func run(args []string, out io.Writer) (int, error) {
 
 	switch cmd {
 	case "version":
+		// A "go install" build has no -ldflags; the module version it was built from says the same thing.
+		if bi, ok := debug.ReadBuildInfo(); ok && version == "dev" && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+			version = strings.TrimPrefix(bi.Main.Version, "v")
+		}
 		fmt.Fprintln(out, version)
 		return 0, nil
 	case "checks":
