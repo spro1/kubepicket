@@ -1,4 +1,6 @@
-<h1 align="center">kubepicket</h1>
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="kubepicket: find the path to cluster-admin and cut it" width="100%">
+</p>
 
 <p align="center">
   <b>Finds what is open in a Kubernetes cluster and shows how it leads to cluster-admin.</b><br>
@@ -6,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/spro1/kubepicket/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/spro1/kubepicket?color=58a6ff"></a>
   <a href="https://github.com/spro1/kubepicket/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/spro1/kubepicket/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue">
   <img alt="Go 1.27" src="https://img.shields.io/badge/go-1.27-00ADD8">
@@ -15,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://spro1.github.io/kubepicket/"><b>Documentation site</b></a> ·
   <a href="docs/getting-started.md">Getting started</a> ·
   <a href="docs/usage.md">Usage</a> ·
   <a href="docs/check-reference.md">Checks</a> ·
@@ -87,6 +91,12 @@ flowchart LR
 ```
 
 (`kubepicket paths --from ServiceAccount/ci/ci-bot --format mermaid` draws this.)
+
+<details>
+<summary><b>The same scan as one HTML file</b> (<code>--format html</code>)</summary>
+<br>
+<img src="docs/assets/report.png" alt="kubepicket HTML report: escalation paths with the check behind each step" width="820">
+</details>
 
 ## What it does
 
@@ -259,6 +269,8 @@ What it cannot see or does not do:
 Not in scope: scanning image contents, full CIS compliance, runtime detection, admission control.
 
 ## Documentation
+
+The pages below are also published at **[spro1.github.io/kubepicket](https://spro1.github.io/kubepicket/)**.
 
 | Page | For |
 | --- | --- |

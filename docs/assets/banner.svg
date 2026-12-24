@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="kubepicket: find the path to cluster-admin and cut it">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b2e"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#484f58"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="none" stroke="#30363d"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="64" y="118" font-size="64" font-weight="700" fill="#f0f6fc">kube<tspan fill="#58a6ff">picket</tspan></text>
+    <text x="66" y="160" font-size="21" fill="#8b949e">Find the path to cluster-admin. Cut it.</text>
+
+    <!-- one escalation path, with the edge to cut -->
+    <g font-size="15" fill="#c9d1d9" text-anchor="middle">
+      <g stroke-width="2.5" fill="none">
+        <path d="M150 238 H322" stroke="#58a6ff" marker-end="url(#arrow)"/>
+        <path d="M446 238 H618" stroke="#484f58" stroke-dasharray="7 7" marker-end="url(#arrow-cut)"/>
+        <path d="M742 238 H914" stroke="#58a6ff" marker-end="url(#arrow)"/>
+      </g>
+
+      <g fill="#161b22" stroke="#58a6ff" stroke-width="2">
+        <rect x="56" y="214" width="94" height="48" rx="10"/>
+        <rect x="330" y="214" width="116" height="48" rx="10"/>
+        <rect x="626" y="214" width="116" height="48" rx="10"/>
+      </g>
+      <rect x="922" y="214" width="214" height="48" rx="10" fill="#3d1418" stroke="#f85149" stroke-width="2"/>
+
+      <text x="103" y="243">pod</text>
+      <text x="388" y="243">ci-bot</text>
+      <text x="684" y="243">any node</text>
+      <text x="1029" y="243" fill="#ffa198" font-weight="700">cluster-admin</text>
+
+      <g font-size="12" fill="#8b949e">
+        <text x="236" y="226">USES</text>
+        <text x="828" y="226">CONTROLS</text>
+      </g>
+
+      <!-- the cut -->
+      <g stroke="#d29922" stroke-width="3" stroke-linecap="round">
+        <path d="M521 225 L543 251"/>
+        <path d="M543 225 L521 251"/>
+      </g>
+      <text x="532" y="286" font-size="13" fill="#d29922">cut here first</text>
+    </g>
+
+    <g font-size="14" fill="#8b949e" text-anchor="end">
+      <text x="1136" y="96">read-only</text>
+      <text x="1136" y="120">one binary</text>
+      <text x="1136" y="144">nothing installed</text>
+    </g>
+  </g>
+</svg>

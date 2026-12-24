@@ -1,3 +1,5 @@
+![kubepicket: find the path to cluster-admin and cut it](assets/banner.svg)
+
 # kubepicket documentation
 
 kubepicket finds what is open in a Kubernetes cluster and shows how it leads to cluster-admin.
