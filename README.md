@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/spro1/kubepicket/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/spro1/kubepicket/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue">
   <img alt="Go 1.27" src="https://img.shields.io/badge/go-1.27-00ADD8">
   <img alt="Kubernetes 1.34 to 1.37" src="https://img.shields.io/badge/kubernetes-1.34%20to%201.37-326CE5">
